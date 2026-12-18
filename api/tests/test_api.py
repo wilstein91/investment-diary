@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from app import llm, market, observability
+from app import llm, market, observability, prompts
 
 DAY = "2026-12-18"
 
@@ -186,6 +186,45 @@ def test_market_converts_items(monkeypatch):
     assert out["error"] is None and out["as_of"].startswith("2026-12-18")
     assert out["items"][0] == {"id": "kospi", "name": "코스피", "symbol": "^KS11", "value": 2650.5,
                                "change_pct": 1.94, "date": "2026-12-18", "unit": "pt"}
+
+
+class CapturingProvider(llm.FakeProvider):
+    """받은 지시문을 모아 두는 가짜 경로."""
+
+    def __init__(self):
+        super().__init__("openai")
+        self.systems = []
+
+    def complete(self, system, messages, json_mode, task):
+        self.systems.append(system)
+        return super().complete(system, messages, json_mode, task)
+
+
+def test_chat_includes_market_header_and_caches(client, monkeypatch):
+    snap = {"as_of": "2026-12-18T16:00:00+09:00", "error": None, "items": [
+        {"id": "kospi", "name": "코스피", "symbol": "^KS11", "value": 2650.5, "change_pct": -1.2,
+         "date": "2026-12-18", "unit": "pt"}]}
+    calls = []
+    monkeypatch.setattr(market, "_chat_cache", {})
+    monkeypatch.setattr(market, "fetch_market", lambda d: calls.append(d) or snap)
+    cap = CapturingProvider()
+    use_providers(monkeypatch, cap)
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 코스피 어땠어?"})
+    client.post("/api/chat", json={"date": DAY, "message": "환율은?"})
+    assert calls == [DAY]  # 두 번째 턴은 캐시를 써서 Market Lab 을 다시 부르지 않음
+    system = cap.systems[0]
+    assert system.startswith(prompts.CHAT_SYSTEM)
+    assert "[오늘 시장 머리말]" in system and "코스피: 2,650.50 pt (전일 대비 ▼ -1.20%" in system
+    assert "2026-12-18T16:00:00+09:00" in system
+
+
+def test_chat_market_failure_is_stated(client, monkeypatch):
+    monkeypatch.setattr(market, "_chat_cache", {})
+    cap = CapturingProvider()
+    use_providers(monkeypatch, cap)
+    r = client.post("/api/chat", json={"date": DAY, "message": "오늘 시장 어때?"})
+    assert r.status_code == 200
+    assert "받지 못함" in cap.systems[0]
 
 
 # ---------- 일기 ----------

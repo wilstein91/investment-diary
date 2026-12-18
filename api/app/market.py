@@ -6,14 +6,21 @@
 못 받아 오면 items 를 비우고 error 문구를 넣어 돌려준다(일기 작성은 계속된다).
 """
 import logging
+import time
 
 import httpx
 
 from app.config import env
+from app.diary import fmt_number, fmt_pct  # 일기 본문과 같은 숫자 모양을 쓴다
 
 log = logging.getLogger("diary.market")
 
 MARKET_ERROR = "시장 데이터를 가져오지 못했어요"
+
+# 채팅용 짧은 저장(캐시): 채팅 한 턴마다 Market Lab 을 부르지 않게, 받은 값을 잠깐 들고 있는다.
+CHAT_CACHE_SECONDS = 300        # 받아 온 값은 5분 동안 다시 쓴다
+CHAT_CACHE_FAIL_SECONDS = 60    # 못 받았을 때는 1분 뒤 다시 시도한다
+_chat_cache: dict[str, tuple[float, dict]] = {}  # 날짜 → (받은 시각, Market 모양)
 
 
 def _num(value):
@@ -60,3 +67,31 @@ def fetch_market(date: str | None = None) -> dict:
     except Exception as exc:
         log.warning("Market Lab 호출 실패: %s", type(exc).__name__)
         return {"as_of": None, "items": [], "error": MARKET_ERROR}
+
+
+def market_for_chat(date: str) -> dict:
+    """채팅에 넣을 그날 시장 데이터. 위 캐시 시간 안이면 Market Lab 을 다시 부르지 않는다."""
+    now = time.monotonic()
+    hit = _chat_cache.get(date)
+    if hit is not None:
+        saved_at, data = hit
+        ttl = CHAT_CACHE_SECONDS if data.get("items") else CHAT_CACHE_FAIL_SECONDS
+        if now - saved_at < ttl:
+            return data
+    data = fetch_market(date)
+    _chat_cache[date] = (now, data)
+    return data
+
+
+def market_text_for_chat(date: str, market: dict) -> str:
+    """채팅 지시문 끝에 붙일 [오늘 시장 머리말] 칸. 못 받았으면 그 사실을 적는다."""
+    lines = [f"[오늘 시장 머리말] (날짜 {date})"]
+    if not market.get("items"):
+        lines.append("받지 못함 — 오늘은 시장 데이터를 가져오지 못했다.")
+        return "\n".join(lines)
+    lines.append(f"기준 시각: {market.get('as_of') or '알 수 없음'}")
+    for it in market["items"]:
+        unit = f" {it['unit']}" if it.get("unit") else ""
+        when = f", {it['date']} 값" if it.get("date") else ""
+        lines.append(f"- {it['name']}: {fmt_number(it.get('value'))}{unit} (전일 대비 {fmt_pct(it.get('change_pct'))}{when})")
+    return "\n".join(lines)

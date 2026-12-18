@@ -20,7 +20,7 @@ from app.config import app_version, check_date, now_iso
 from app.db import ChatMessage, Diary, DiaryArchive, Trade, get_session, init_db
 from app.diary import (build_body_markdown, clean_diary_parts, clean_trades, diary_user_content,
                        missing_question_for, trade_parse_user_content)
-from app.market import fetch_market
+from app.market import fetch_market, market_for_chat, market_text_for_chat
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("diary")
@@ -143,10 +143,13 @@ def post_chat(body: ChatIn, session: Session = Depends(get_session)):
         select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id.desc()).limit(CHAT_HISTORY_LIMIT)
     ))[::-1]
     messages = [{"role": m.role, "content": m.content} for m in history] + [{"role": "user", "content": text}]
+    # 그날 시장 머리말 값을 지시문 끝에 붙여, 시장 질문에 실제 값으로 답하게 한다(5분 캐시)
+    market = market_for_chat(d)
+    system = prompts.CHAT_SYSTEM + "\n\n" + market_text_for_chat(d, market)
 
-    with observability.trace("chat-turn", d, {"message": text}) as t:
+    with observability.trace("chat-turn", d, {"message": text, "market_ok": bool(market.get("items"))}) as t:
         try:
-            result = llm.call(prompts.CHAT_SYSTEM, messages, task="chat-turn", trace=t)
+            result = llm.call(system, messages, task="chat-turn", trace=t)
         except llm.AllProvidersFailed as exc:
             log.warning("채팅 모델 모두 실패: %s", exc)
             t.finish({"error": exc.errors}, None, "all")
