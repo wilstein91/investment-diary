@@ -41,14 +41,18 @@ def fetch_market(date: str | None = None) -> dict:
         body = resp.json()
         items = []
         for it in body.get("items") or []:
+            value, unit = _num(it.get("value")), it.get("unit")
+            # 엔화는 Market Lab이 '원/1엔'으로 주므로, 익숙한 100엔 기준으로 바꿔 보여 준다
+            if unit == "원/1엔" and value is not None:
+                value, unit = round(value * 100, 2), "원/100엔"
             items.append({
                 "id": str(it.get("id") or it.get("symbol") or ""),
                 "name": str(it.get("name") or ""),
                 "symbol": str(it.get("symbol") or ""),
-                "value": _num(it.get("value")),
+                "value": value,
                 "change_pct": _num(it.get("change_pct")),
                 "date": it.get("date"),
-                "unit": it.get("unit"),
+                "unit": unit,
             })
         if not items:
             return {"as_of": body.get("as_of"), "items": [], "error": MARKET_ERROR}
