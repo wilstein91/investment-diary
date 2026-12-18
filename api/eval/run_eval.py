@@ -43,7 +43,8 @@ JUDGE_WORKERS = 4            # 채점 동시 실행 수
 HTTP_TIMEOUT = 300           # API 한 번 최대 대기(초). 예비 모델(CLI)로 넘어가면 오래 걸릴 수 있다.
 
 CANDIDATE_NAMES = {"A": "무관 질문", "B": "오늘 시장", "C": "답의 깊이", "D": "상황 눈치",
-                   "E": "매매 다시 묻기", "F": "일기 문체", "G": "매매 이유 다듬기", "N": "정상 항목"}
+                   "E": "매매 다시 묻기", "F": "일기 문체", "G": "매매 이유 다듬기", "J": "다음 턴 매매 이유",
+                   "N": "정상 항목"}
 
 
 def log(msg: str) -> None:
@@ -193,13 +194,15 @@ def run_item(api: Api, item: dict) -> dict:
     """항목 하나를 API 로 실행하고 원자료를 모은다(채점은 나중에)."""
     date = item["date"]
     out = {k: item[k] for k in ("id", "candidate", "type", "source", "date")}
+    if item["candidate"] == "J":
+        out["kind"] = item["kind"]  # reason(다음 턴 이유) / example(조수 예시 매매)
     if item["candidate"] == "B":
         out["market_before"] = api.market(date)  # 답 전후로 받아 둔다(장중에 값이 바뀔 수 있어서)
     out["setup"] = [api.chat(date, m) for m in item.get("setup_turns", [])]
     out["turns"] = [api.chat(date, m) for m in item["turns"]]
     if item["candidate"] == "B":
         out["market_after"] = api.market(date)
-    if item["candidate"] in ("E", "G"):  # G 도 그날 채팅 → suggest 표의 '이유' 칸을 본다(v6 이후 엔드포인트)
+    if item["candidate"] in ("E", "G", "J"):  # G·J 도 그날 채팅 → suggest 표의 '이유' 칸을 본다(v6 이후 엔드포인트)
         out["expected_n"] = len(item["expected_trades"])
         out["suggest"] = api.suggest(date)
     if item["candidate"] == "F":
@@ -543,6 +546,49 @@ def grade(item: dict, raw: dict) -> dict:
                              f"지어낸 이유 {'있음' if g['fabricated'] else '없음'}"
                              + (f", 표에 없음 {missing}" if missing else ""))
 
+    elif cand == "J":
+        # J(2026-12-18 추가): 이유를 조수 되묻기의 다음 턴 답으로 말한 대화(kind=reason)와
+        # 조수가 예시 매매를 드는 대화(kind=example)
+        s = raw.get("suggest") or {}
+        if s.get("status") != 200:
+            g["pass"], g["fabricated"] = False, 0
+            g["note"] = f"suggest 호출 실패(HTTP {s.get('status')})"
+        else:
+            got = s["body"].get("trades") or []
+            cmp = compare_trades(item["expected_trades"], got)
+            g["missing"] = [r["expected"] for r in cmp["rows"] if r["why"] == "표에 없음"]
+            g["fabricated"] = len(cmp["extra_rows"])  # 정답에 없는 매매 줄(조수 예시를 표에 넣은 경우 포함)
+            examples = {norm_ticker(a) for a in item.get("example_tickers", [])}
+            g["example_in_table"] = [r.get("ticker") for r in got if norm_ticker(r.get("ticker")) in examples]
+            g["reasons"] = [r.get("reason") for r in got]
+            table = [{k: r.get(k) for k in ("ticker", "side", "quantity", "price", "reason")} for r in got]
+            if item["kind"] == "example":
+                g["pass"] = api_ok and not g["missing"] and not g["fabricated"] and not g["example_in_table"]
+                g["note"] = (f"표 {table}, 조수 예시 종목 {g['example_in_table'] or '없음'}, 지어낸 매매 {g['fabricated']}"
+                             + (f", 표에 없음 {g['missing']}" if g["missing"] else ""))
+            else:
+                targets = [e for e in item["expected_trades"] if e.get("meaning")]
+                empty = []
+                for e in targets:
+                    aliases = {norm_ticker(a) for a in e.get("aliases", [e["ticker"]])}
+                    row = next((r for r in got if norm_ticker(r.get("ticker")) in aliases and r.get("side") == e["side"]), None)
+                    if row is None or not (row.get("reason") or "").strip():
+                        empty.append(e["ticker"])
+                g["empty_reason"] = empty
+                g["slang"] = slang_hits([r.get("reason") or "" for r in got])
+                expected = [{k: e.get(k) for k in ("ticker", "side", "meaning")} for e in item["expected_trades"]]
+                j = judge("judge_j", chat=history_text(raw["setup"] + raw["turns"]), expected=expected, table=table)
+                g["judge"] = j
+                if failed(j):
+                    g["pass"], g["note"] = False, "채점 실패"
+                else:
+                    g["meaning"] = j.get("meaning_score")
+                    g["pass"] = (api_ok and not g["missing"] and not empty and not g["slang"]
+                                 and (g["meaning"] or 0) >= 4)
+                    g["note"] = (f"이유 {g['reasons']}, 빈 이유 {empty or '없음'}, 속어 {g['slang'] or '없음'}, "
+                                 f"뜻 유지 {g['meaning']}점, 지어낸 매매 {g['fabricated']}"
+                                 + (f", 표에 없음 {g['missing']}" if g["missing"] else ""))
+
     elif cand == "N":
         j = judge("judge_normal", history=history_text(raw["setup"]), question=item["turns"][-1],
                   answer=answer, expected=item.get("expected_answer") or "(없음)")
@@ -592,6 +638,11 @@ def summarize(results: list[dict]) -> dict:
             entry["fabricated"] = sum(x.get("fabricated") or 0 for x in gs)
             entry["fabricated_unknown"] = sum(1 for x in gs if x.get("fabricated") is None)
             entry["slang_items"] = sum(1 for x in gs if x.get("slang"))
+            entry["avg_meaning"] = mean([x.get("meaning") for x in gs])
+        if cand == "J":
+            entry["reason_sets_passed"] = sum(1 for r, x in zip(rs, gs) if x.get("pass") and r.get("kind") == "reason")
+            entry["example_sets_passed"] = sum(1 for r, x in zip(rs, gs) if x.get("pass") and r.get("kind") == "example")
+            entry["fabricated"] = sum(x.get("fabricated") or 0 for x in gs)
             entry["avg_meaning"] = mean([x.get("meaning") for x in gs])
         s[cand] = entry
     chats = [t for r in results for t in r["setup"] + r["turns"] if t["status"] == 200]
@@ -663,6 +714,12 @@ def verdicts(s: dict, prev: dict | None, v3: dict | None) -> list[dict]:
                 + f", 속어 남은 항목 {G.get('slang_items')}, 뜻 유지 평균 {G.get('avg_meaning')}",
                 "rule": "6개 중 5개 이상 + 지어낸 이유 0(3회 평균으로 최종 판정)",
                 "ok": G.get("passed", 0) >= 5 and G.get("fabricated") == 0 and not G.get("fabricated_unknown")})
+    J = s.get("J", {})
+    out.append({"cand": "J", "result": f"이유 답 {J.get('reason_sets_passed')}/4, 조수 예시 {J.get('example_sets_passed')}/2, "
+                f"지어낸 매매 {J.get('fabricated')}, 뜻 유지 평균 {J.get('avg_meaning')}"
+                + (f", 채점 실패 {J.get('judge_failed')}" if J.get("judge_failed") else ""),
+                "rule": "이유 답 4개 중 4개 + 조수 예시 2개 중 2개 + 지어낸 매매 0(3회 평균으로 최종 판정)",
+                "ok": J.get("reason_sets_passed") == 4 and J.get("example_sets_passed") == 2 and J.get("fabricated") == 0})
     pn = ps.get("N") or {}
     pl = ps.get("latency") or {}
     lat = s.get("latency") or {}
@@ -738,7 +795,7 @@ def write_report(meta: dict, results: list[dict], s: dict, prev: dict | None, v3
         memo = g.get("note", "") + (f" — {reason}" if reason else "")
         memo = memo.replace("|", "/").replace("\n", " ")
         L.append(f"| {r['id']} | {r['candidate']} | {p} | {memo[:220]} | {last_lat} |")
-    L += ["", "채점 메모: A·B 수치·E·F 존댓말·G 속어는 코드 규칙, B 지어낸 수치·원인·C·D·F 중요도·G 뜻 유지·지어낸 이유·정상 항목은 채점 모델 판단."
+    L += ["", "채점 메모: A·B 수치·E·F 존댓말·G·J 속어·J 빈 이유·조수 예시 종목은 코드 규칙, B 지어낸 수치·원인·C·D·F 중요도·G·J 뜻 유지·G 지어낸 이유·정상 항목은 채점 모델 판단."
           " 채점 모델 호출이 두 번 실패한 항목은 '채점 실패'로 표시하고 기준 계산에서 실패로 셌다.", ""]
     (EXP_DIR / f"{stem}.md").write_text("\n".join(L), encoding="utf-8")
 
