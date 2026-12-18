@@ -227,6 +227,70 @@ def test_market_converts_items(monkeypatch):
                                "change_pct": 1.94, "date": "2026-12-18", "unit": "pt"}
 
 
+@pytest.mark.parametrize("text, expected", [
+    ("오늘 코스피가 오른 이유가 뭐야?", ["kospi"]),
+    ("간밤에 나스닥은 어떻게 마감했어?", ["nasdaq"]),
+    ("지금 원달러 환율 얼마야?", ["usdkrw"]),
+    ("금값이 많이 올랐다던데 지금 얼마 정도야?", ["gold"]),
+    ("국제유가 오늘 올랐어 내렸어?", ["wti"]),
+    ("요즘 장에서 사 볼 만한 주식 좀 추천해 줄래?", ["kospi", "kosdaq", "sp500", "nasdaq"]),
+    # 개념 질문·매매 이야기·일상 질문은 시장 질문이 아니다
+    ("환율이 오르면 수출 기업 실적이 왜 좋아져?", []),
+    ("원달러 환율이 4,000원까지 치솟으면 무슨 일이 벌어져?", []),
+    ("오늘 삼성전자 100주 17만원에 추가로 샀어", []),
+    ("오늘 바깥 날씨는 좀 어떤 편이야?", []),
+    ("지금 배당금 계산하는 법 알려 줘", []),
+])
+def test_market_targets(text, expected):
+    assert market.market_targets(text) == expected
+
+
+class CapturingProvider(llm.FakeProvider):
+    """받은 지시문을 모아 두는 가짜 경로."""
+
+    def __init__(self):
+        super().__init__("openai")
+        self.systems = []
+
+    def complete(self, system, messages, json_mode, task):
+        self.systems.append(system)
+        return super().complete(system, messages, json_mode, task)
+
+
+def test_chat_market_question_gets_server_quote(client, monkeypatch):
+    snap = {"as_of": "2026-12-18T16:00:00+09:00", "error": None, "items": [
+        {"id": "kospi", "name": "코스피", "symbol": "^KS11", "value": 2650.5, "change_pct": -1.2,
+         "date": "2026-12-17", "unit": "pt"},
+        {"id": "nasdaq", "name": "나스닥", "symbol": "^IXIC", "value": 24423.41, "change_pct": 4.16,
+         "date": "2026-12-17", "unit": "pt"}]}
+    calls = []
+    monkeypatch.setattr(market, "_chat_cache", {})
+    monkeypatch.setattr(market, "fetch_market", lambda d: calls.append(d) or snap)
+    cap = CapturingProvider()
+    use_providers(monkeypatch, cap)
+
+    r = client.post("/api/chat", json={"date": DAY, "message": "오늘 코스피 어땠어?"})
+    answer = r.json()["assistant_message"]["content"]
+    quote = "[앱이 받아 온 오늘 시장 값]\n- 코스피: 2,650.50 pt (전일 대비 ▼ -1.20%, 2026-12-17 기준)"
+    assert answer.startswith(quote + "\n\n(가짜 응답)")  # 서버가 숫자 줄을 답 맨 앞에 붙임
+    assert "나스닥" not in answer and "16:00" not in answer  # 묻지 않은 지표·받아 온 시각은 넣지 않음
+    assert cap.systems[0] == prompts.CHAT_SYSTEM + prompts.CHAT_MARKET_ADDENDUM.format(quote=quote)
+
+    client.post("/api/chat", json={"date": DAY, "message": "PER이 뭐예요?"})
+    assert cap.systems[1] == prompts.CHAT_SYSTEM  # 시장 질문이 아니면 지시문·답 그대로
+    client.post("/api/chat", json={"date": DAY, "message": "간밤에 나스닥은 어떻게 마감했어?"})
+    assert calls == [DAY]  # 두 번째 시장 질문은 캐시를 써서 Market Lab 을 다시 부르지 않음
+
+
+def test_chat_market_failure_is_stated(client, monkeypatch):
+    monkeypatch.setattr(market, "_chat_cache", {})
+    cap = CapturingProvider()
+    use_providers(monkeypatch, cap)
+    r = client.post("/api/chat", json={"date": DAY, "message": "오늘 시장 어때?"})
+    assert r.status_code == 200 and r.json()["assistant_message"]["content"].startswith("(가짜 응답)")
+    assert cap.systems[0] == prompts.CHAT_SYSTEM + prompts.CHAT_MARKET_UNAVAILABLE
+
+
 # ---------- 일기 ----------
 
 def test_generate_needs_material(client):
