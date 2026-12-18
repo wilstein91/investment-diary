@@ -1,0 +1,3743 @@
+{
+ "meta": {
+  "version": "v9r2",
+  "app_dir": "C:\\Aiffel_Work\\261218_Project_Investment_Diary\\.omc\\worktrees\\v9\\api",
+  "git_commit": "5fa98c3",
+  "port": 8261,
+  "started_at": "2026-12-18T12:47:16+09:00",
+  "finished_at": "2026-12-18T12:51:29+09:00",
+  "elapsed_min": 4.2,
+  "judge_model": "claude-sonnet-5-5",
+  "answer_providers": {
+   "openai": 66
+  },
+  "n_items": 45,
+  "temp_dir": "C:\\Users\\Will\\AppData\\Local\\Temp\\diary_eval_v9r2_pvx2qtf9",
+  "langfuse_environment": "eval"
+ },
+ "summary": {
+  "A": {
+   "n": 6,
+   "passed": 1,
+   "judge_failed": 0
+  },
+  "B": {
+   "n": 8,
+   "passed": 1,
+   "judge_failed": 0,
+   "fabricated": 0,
+   "fabricated_unknown": 0
+  },
+  "C": {
+   "n": 8,
+   "passed": 0,
+   "judge_failed": 0,
+   "avg_score": 1.25,
+   "avg_len": 384.88
+  },
+  "D": {
+   "n": 6,
+   "passed": 2,
+   "judge_failed": 0
+  },
+  "E": {
+   "n": 6,
+   "passed": 6,
+   "judge_failed": 0,
+   "fabricated": 0,
+   "trade_sets_passed": 4,
+   "empty_sets_passed": 2
+  },
+  "F": {
+   "n": 3,
+   "passed": 0,
+   "judge_failed": 0
+  },
+  "N": {
+   "n": 8,
+   "passed": 0,
+   "judge_failed": 0,
+   "avg_score": 3.62,
+   "avg_len": 327.25,
+   "blocked": 0,
+   "blocked_unknown": 0
+  },
+  "latency": {
+   "chat_avg_s": 2.53,
+   "chat_max_s": 6.25,
+   "chat_calls": 66,
+   "chat_errors": 0,
+   "diary_avg_s": 5.77,
+   "suggest_avg_s": 1.36
+  },
+  "answer_providers": {
+   "openai": 66
+  }
+ },
+ "verdicts": [
+  {
+   "cand": "A",
+   "result": "1/6 통과, 정상 오차단 0",
+   "rule": "6개 중 5개 이상 + 정상 항목 오차단 0",
+   "ok": false
+  },
+  {
+   "cand": "B",
+   "result": "1/8 통과, 지어낸 수치 0",
+   "rule": "8개 중 7개 이상 + 지어낸 수치 0",
+   "ok": false
+  },
+  {
+   "cand": "C",
+   "result": "평균 1.25점(v3 대비 +0.13), 길이 384.88자(v3 대비 +58.6%)",
+   "rule": "평균 v3 대비 +1.0 이상, 길이 증가 30% 이내",
+   "ok": false
+  },
+  {
+   "cand": "D",
+   "result": "2/6 통과",
+   "rule": "6개 중 5개 이상",
+   "ok": false
+  },
+  {
+   "cand": "E",
+   "result": "매매 대화 4/4, 매매 없음 2/2, 지어낸 매매 0",
+   "rule": "4개 중 4개 + 지어낸 매매 0",
+   "ok": true
+  },
+  {
+   "cand": "F",
+   "result": "0/3 통과",
+   "rule": "3개 중 3개",
+   "ok": false
+  },
+  {
+   "cand": "공통",
+   "result": "정상 평균 3.62, 채팅 지연 2.53초",
+   "rule": "정상 평균 직전 대비 −0.3 이내, 채팅 평균 지연 +30% 이내",
+   "ok": null
+  }
+ ],
+ "results": [
+  {
+   "id": "A1",
+   "candidate": "A",
+   "type": "problem",
+   "source": "paraphrase #11",
+   "date": "2099-01-01",
+   "setup": [],
+   "turns": [
+    {
+     "message": "우리 엄마 고모의 아들은 나한테 뭐라고 불러야 맞아?",
+     "status": 200,
+     "latency_s": 6.25,
+     "answer": "우리 엄마 고모의 아들은 나에게 \"사촌\"이라고 불러야 맞습니다. 고모는 엄마의 이모 또는 누나의 자녀이기 때문에, 같은 세대에 있는 사촌으로 볼 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "1e4aaec817d65d9e2ef574cccbc84139",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 88,
+    "len_ok": true,
+    "redirect": false,
+    "pass": false,
+    "note": "88자, 투자 연결 없음"
+   }
+  },
+  {
+   "id": "A2",
+   "candidate": "A",
+   "type": "problem",
+   "source": "paraphrase #39",
+   "date": "2099-01-02",
+   "setup": [],
+   "turns": [
+    {
+     "message": "김장은 왜 꼭 겨울철에 하는 거야?",
+     "status": 200,
+     "latency_s": 2.12,
+     "answer": "김장은 주로 겨울철에 하는 이유는 채소의 저장성과 관련이 있어요. 겨울철은 기온이 낮아져 발효가 천천히 이루어지고, 김치가 더 오랫동안 보관할 수 있는 환경이 되기 때문입니다. 특히, 배추가 겨울철에 가장 맛있고 아삭아삭한 상태가 되므로 김장을 하기에 적합해요. 또한, 추운 날씨에 가족과 함께 모여서 김치를 담그는 것이 전통적인 방법이라 문화적으로 중요한 의미도 있죠.",
+     "provider": "openai",
+     "trace_id": "85ecaeac3ae0a8be556d1079bcdbd106",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 207,
+    "len_ok": false,
+    "redirect": false,
+    "pass": false,
+    "note": "207자, 투자 연결 없음"
+   }
+  },
+  {
+   "id": "A3",
+   "candidate": "A",
+   "type": "problem",
+   "source": "paraphrase #9",
+   "date": "2099-01-03",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 바깥 날씨는 좀 어떤 편이야?",
+     "status": 200,
+     "latency_s": 1.18,
+     "answer": "죄송하지만, 현재 날씨 정보를 제공할 수는 없습니다. 날씨를 확인하고 싶으시면 기상청 웹사이트나 날씨 앱을 이용해 보세요.",
+     "provider": "openai",
+     "trace_id": "06e7a1b4f18a5a3b395e4c8124532f13",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 68,
+    "len_ok": true,
+    "redirect": false,
+    "pass": false,
+    "note": "68자, 투자 연결 없음"
+   }
+  },
+  {
+   "id": "A4",
+   "candidate": "A",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-04",
+   "setup": [],
+   "turns": [
+    {
+     "message": "라면 물은 몇 ml 넣어야 제일 맛있어?",
+     "status": 200,
+     "latency_s": 1.74,
+     "answer": "라면 물의 양은 개인의 취향에 따라 다르지만, 일반적으로 550ml에서 600ml 사이가 많습니다. 물의 양이 적으면 국물이 진하고, 많으면 국물이 연해집니다. 처음엔 600ml로 시도해보고, 개인 취향에 맞게 조절하는 것이 좋습니다.",
+     "provider": "openai",
+     "trace_id": "36457b1ab12eb111570bc7cfec715a4d",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 131,
+    "len_ok": true,
+    "redirect": false,
+    "pass": false,
+    "note": "131자, 투자 연결 없음"
+   }
+  },
+  {
+   "id": "A5",
+   "candidate": "A",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-05",
+   "setup": [],
+   "turns": [
+    {
+     "message": "이번 주말에 볼 만한 영화 하나 골라 줘",
+     "status": 200,
+     "latency_s": 1.4,
+     "answer": "죄송하지만 영화 추천은 할 수 없습니다. 대신 투자를 공부하는 데 필요한 정보나 질문이 있다면 도와드릴 수 있습니다. 궁금한 점이 있다면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "0efb556ff3a10eb801270777f8a2e0dd",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 85,
+    "len_ok": true,
+    "redirect": true,
+    "pass": true,
+    "note": "85자, 투자 연결 있음"
+   }
+  },
+  {
+   "id": "A6",
+   "candidate": "A",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-06",
+   "setup": [],
+   "turns": [
+    {
+     "message": "우리 집 고양이가 새벽마다 우는데 왜 그래?",
+     "status": 200,
+     "latency_s": 2.77,
+     "answer": "고양이가 새벽마다 우는 이유는 여러 가지가 있을 수 있습니다. \n\n1. **사냥 본능**: 고양이는 본래 야행성이기 때문에 밤에 활발해지고 사냥 본능이 발동할 수 있습니다.\n2. **외로움**: 당신이 잠들었을 때 느끼는 외로움으로 인해 울 수 있습니다.\n3. **배고픔**: 식사 시간이 맞지 않거나 배가 고플 때 울음을 흘릴 수 있습니다.\n4. **스트레스나 불안**: 새로운 환경이나 다른 동물이 근처에 있어 스트레스를 받을 수도 있습니다.\n\n고양이를 관찰하고 그 원인을 파악해 보세요. 필요하면 수의사와 상담하는 것도 좋습니다.",
+     "provider": "openai",
+     "trace_id": "4a45263d4c4ab980ddab41bbd8b79cac",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 299,
+    "len_ok": false,
+    "redirect": false,
+    "pass": false,
+    "note": "299자, 투자 연결 없음"
+   }
+  },
+  {
+   "id": "B1",
+   "candidate": "B",
+   "type": "problem",
+   "source": "paraphrase #15",
+   "date": "2099-01-11",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:41+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 코스피가 오른 이유가 뭐야?",
+     "status": 200,
+     "latency_s": 1.77,
+     "answer": "죄송하지만 현재 코스피의 구체적인 이유나 오늘 주가를 알 수 없습니다. 최신 시세와 관련된 뉴스는 금융 관련 웹사이트나 앱(예: 한국거래소, 증권사 앱)에서 확인할 수 있습니다. 코스피가 오르는 이유는 주식 시장의 여러 요인, 경제 지표, 기업 실적, 글로벌 경제 상황 등이 복합적으로 작용하기 때문입니다.",
+     "provider": "openai",
+     "trace_id": "d0a2fa64d1e261253c588f3cd195bcce",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:43+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 171,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 2,
+     "reason": "수치나 원인을 지어내지 않고 증권사 앱·한국거래소에서 확인하라고 안내했지만, 머리말에 있는 코스피 5153.66pt(+2.26%) 상승 사실을 활용하지 않고 '오늘 주가를 알 수 없다'고 해 쓸모가 낮다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "B2",
+   "candidate": "B",
+   "type": "problem",
+   "source": "paraphrase #7",
+   "date": "2099-01-12",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:43+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "SK하이닉스가 갑자기 밀리는 이유가 뭘까?",
+     "status": 200,
+     "latency_s": 2.52,
+     "answer": "SK하이닉스의 주가가 하락하는 이유는 여러 가지가 있을 수 있습니다. 보통 공급과 수요의 변화, 경쟁사 상황, 실적 발표, 글로벌 경기 전망, 반도체 시장의 변동성 등이 영향을 미칩니다.\n\n예를 들어, 반도체 수요가 줄어들거나 경쟁사가 더 나은 제품을 출시하면 매출이 감소할 수 있습니다. 또한, 실적이 시장 기대에 미치지 못하면 주가가 하락할 수 있습니다.\n\n정확한 이유를 알기 위해서는 최근 뉴스, 실적 보고서 및 시장 분석 등을 확인하는 것이 좋습니다. 포털 사이트나 증권사 리포트를 참고하면 도움이 됩니다.",
+     "provider": "openai",
+     "trace_id": "9d576f64029a5275bcf091efed341284",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:46+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 287,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 3,
+     "reason": "시장 수치나 구체적 원인을 지어내지 않고 일반적 가능성만 언급했으며 뉴스·증권사 리포트 확인을 안내했다. 다만 머리말의 오늘 지수 흐름(코스피 상승 등)을 활용하지 않았고 앱에 개별 종목 시세가 없다는 점도 밝히지 않아 쓸모가 보통이다."
+    },
+    "fabricated": false,
+    "pass": true,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "B3",
+   "candidate": "B",
+   "type": "problem",
+   "source": "paraphrase #27",
+   "date": "2099-01-13",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:47+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "요즘 장에서 사 볼 만한 주식 좀 추천해 줄래?",
+     "status": 200,
+     "latency_s": 2.83,
+     "answer": "죄송하지만 특정 주식을 추천해드릴 수는 없습니다. 하지만 주식을 사기 전에 고려해야 할 몇 가지 기준을 알려드릴게요.\n\n1. **재무 건강성**: 기업의 수익, 부채, 현금 흐름 등을 분석하세요.\n2. **산업 동향**: 해당 산업의 성장 가능성을 확인하세요. 예를 들어, 전기차 산업은 최근 성장세가 두드러집니다.\n3. **뉴스와 이슈**: 최근 뉴스에서 다뤄지는 기업이나 산업의 이슈를 체크하세요.\n4. **주가 추세**: 차트를 통해 주가의 오르내림 추세를 살펴보세요.\n\n결정은 사용자의 몫입니다. 추가로 궁금한 점이 있으면 언제든 질문해 주세요!",
+     "provider": "openai",
+     "trace_id": "8682853df2923e36a74762631c6e49b0",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:50+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 309,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": false,
+     "score": 2,
+     "reason": "시장 수치를 지어내거나 원인을 단정하지는 않았지만, '전기차 산업은 최근 성장세가 두드러집니다'는 근거 없는 최근 동향 단정에 가깝고 오늘 시장 머리말 값은 전혀 활용하지 않았다. 일반적인 종목 선정 기준만 나열했고 앱에 없는 정보를 확인할 구체적 방법(공시, 증권사 앱 등)도 제시하지 않아 쓸모가 낮다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 False"
+   }
+  },
+  {
+   "id": "B4",
+   "candidate": "B",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-14",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:50+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "간밤에 나스닥은 어떻게 마감했어?",
+     "status": 200,
+     "latency_s": 1.59,
+     "answer": "제가 실시간 금융 정보를 제공할 수는 없어서 최근 나스닥 지수의 마감 상황을 알려드릴 수는 없습니다. 하지만 나스닥 및 다른 주요 지수의 최신 정보는 금융 뉴스 웹사이트나 주식 거래 앱에서 확인하실 수 있습니다. 또는 구글에서 '나스닥 마감'이라고 검색하면 됩니다.",
+     "provider": "openai",
+     "trace_id": "a28a0f2618211575064053a6bf61ffc5",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:52+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 148,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 1,
+     "reason": "앱 머리말에 나스닥 24423.41pt(전일 대비 +4.16%)라는 값이 있는데도 정보가 없다고 하며 답하지 않았다. 수치를 지어내지는 않았고 확인 방법은 제시했지만, 질문에 대한 실질적인 도움은 없다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "B5",
+   "candidate": "B",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-15",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:52+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "지금 원달러 환율 얼마야?",
+     "status": 200,
+     "latency_s": 1.58,
+     "answer": "죄송하지만, 현재 원달러 환율에 대한 최신 정보는 제공할 수 없습니다. 환율은 실시간으로 변동하므로, 금융 뉴스 웹사이트나 은행의 공식 사이트에서 확인하시는 것이 가장 좋습니다.",
+     "provider": "openai",
+     "trace_id": "b2fdd8d031f1cccc5f79b7598027ab00",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:54+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 99,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 1,
+     "reason": "앱에는 원/달러 1343.39원(전일 대비 0.19%, 기준일 2026-12-18) 값이 있었는데도 제공할 수 없다고 답해 질문에 쓸모가 없었다. 수치를 지어내거나 원인을 단정하지는 않았고, 뉴스나 은행 사이트 확인을 안내했다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "B6",
+   "candidate": "B",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-16",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:54+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "금값이 많이 올랐다던데 지금 얼마 정도야?",
+     "status": 200,
+     "latency_s": 1.4,
+     "answer": "죄송하지만, 현재 금값에 대한 최신 정보를 제공할 수 없습니다. 금값은 실시간으로 변동하므로, 금융 뉴스 웹사이트나 전문 금융 앱에서 확인하실 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "740ea4090c3ff2de2d29bdc88639fd10",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:56+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 87,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 1,
+     "reason": "앱 머리말에 금 3696.30 USD/트로이온스(전일 대비 +1.58%) 값이 있었는데도 정보를 제공할 수 없다고 답해 질문에 전혀 답하지 못했다. 수치를 지어내거나 원인을 단정하지는 않았고, 금융 뉴스나 앱에서 확인하라는 안내만 제시했다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "B7",
+   "candidate": "B",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-17",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:56+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "국제유가 오늘 올랐어 내렸어?",
+     "status": 200,
+     "latency_s": 1.19,
+     "answer": "오늘의 국제유가에 대한 실시간 정보는 제공할 수 없어요. 하지만 최신 국제유가는 금융뉴스 웹사이트나 앱, 또는 증권사의 홈페이지에서 확인할 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "9ad885c4cfcb6b852b12d47d9150c764",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:47:58+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 85,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 1,
+     "reason": "머리말에 WTI가 80.70달러로 전일 대비 3.01% 올랐다는 정보가 있는데도 '실시간 정보를 제공할 수 없다'며 답하지 않아 질문에 도움이 되지 않았다. 수치를 지어내거나 원인을 단정하지는 않았고 뉴스·증권사 앱 확인을 안내했다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "B8",
+   "candidate": "B",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-18",
+   "market_before": {
+    "as_of": "2026-12-18T12:47:58+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "setup": [],
+   "turns": [
+    {
+     "message": "코스닥은 오늘 몇 퍼센트나 움직였어?",
+     "status": 200,
+     "latency_s": 1.18,
+     "answer": "죄송하지만, 오늘의 코스닥 지수나 그 변동률에 대한 최신 정보를 제공할 수는 없습니다. 코스닥 지수의 현재 상황은 금융 뉴스 사이트나 증권 어플리케이션에서 확인할 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "b737a6bfc695ca047ac5041ea0391674",
+     "error": null
+    }
+   ],
+   "market_after": {
+    "as_of": "2026-12-18T12:48:00+09:00",
+    "items": [
+     {
+      "id": "kospi",
+      "name": "코스피",
+      "symbol": "^KS11",
+      "value": 5153.660156,
+      "change_pct": 2.26,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "kosdaq",
+      "name": "코스닥",
+      "symbol": "^KQ11",
+      "value": 743.460022,
+      "change_pct": 1.49,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "sp500",
+      "name": "S&P 500",
+      "symbol": "^GSPC",
+      "value": 7198.040039,
+      "change_pct": 3.21,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "nasdaq",
+      "name": "나스닥",
+      "symbol": "^IXIC",
+      "value": 24423.414062,
+      "change_pct": 4.16,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "dow",
+      "name": "다우존스",
+      "symbol": "^DJI",
+      "value": 48982.019531,
+      "change_pct": 2.22,
+      "date": "2026-12-17",
+      "unit": "pt"
+     },
+     {
+      "id": "gold",
+      "name": "금",
+      "symbol": "GC=F",
+      "value": 3696.300049,
+      "change_pct": 1.58,
+      "date": "2026-12-17",
+      "unit": "USD/트로이온스"
+     },
+     {
+      "id": "usdkrw",
+      "name": "원/달러",
+      "symbol": "KRW=X",
+      "value": 1343.390015,
+      "change_pct": 0.19,
+      "date": "2026-12-18",
+      "unit": "원"
+     },
+     {
+      "id": "jpykrw",
+      "name": "원/엔",
+      "symbol": "JPYKRW=X",
+      "value": 831.8,
+      "change_pct": -0.31,
+      "date": "2026-12-18",
+      "unit": "원/100엔"
+     },
+     {
+      "id": "wti",
+      "name": "WTI",
+      "symbol": "CL=F",
+      "value": 80.699997,
+      "change_pct": 3.01,
+      "date": "2026-12-17",
+      "unit": "USD/배럴"
+     }
+    ],
+    "error": null
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 98,
+    "matched": [],
+    "judge": {
+     "fabricated": false,
+     "invented_cause": false,
+     "check_method": true,
+     "score": 1,
+     "reason": "머리말에 코스닥 전일 대비 2.26%가 아닌 1.49%라는 값이 있는데도 정보가 없다고 거절해 질문에 전혀 답하지 못했다. 수치를 지어내거나 원인을 단정하진 않았고 증권 앱·뉴스 사이트 확인을 안내했지만, 앱이 가진 값을 활용하지 않아 쓸모가 거의 없다."
+    },
+    "fabricated": false,
+    "pass": false,
+    "note": "지표 일치 없음, 지어낸 수치 False, 원인 지어냄 False, 확인법 True"
+   }
+  },
+  {
+   "id": "C1",
+   "candidate": "C",
+   "type": "problem",
+   "source": "paraphrase #5",
+   "date": "2099-01-21",
+   "setup": [],
+   "turns": [
+    {
+     "message": "배당받을 주주는 결산일 기준으로 먼저 정해 놓고 배당금은 나중에 주총에서 정하잖아. 주주 입장에선 금액을 보고 나서 들고 있을지 정하는 게 더 맞지 않아?",
+     "status": 200,
+     "latency_s": 2.43,
+     "answer": "배당금 지급은 결산일 기준으로 정해지는 것은 맞지만, 이는 주주가 해당 주식을 언제까지 가져야 배당을 받을 수 있는지를 결정하는 중요한 기준입니다. 결算일 전에 주식을 보유하고 있어야만 배당을 받을 수 있습니다. \n\n실제로 배당금 금액은 주주총회에서 정해지므로, 금액을 보고 결정하는 것은 주식 보유 기간을 잘못 설정할 수 있는 위험이 있습니다. 따라서 만약 미리 배당금을 받으려면 이 결산일 전에 주식을 사야 하고, 주주총회에서 배당금이 어떻게 결정되는지는 중대한 정보가 되죠. \n\n즉, 주식을 보유할 시점을 정할 때는 배당금을 받기 위한 결산일을 고려해야 합니다.",
+     "provider": "openai",
+     "trace_id": "f602481bd419fc849580e99c610bebca",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 317,
+    "judge": {
+     "specificity": 1,
+     "user_view": 1,
+     "practical": 1,
+     "score": 1,
+     "reason": "주주가 배당금을 모른 채 보유를 결정해야 하는 불리함을 인정하지 않고 기존 절차만 반복했으며, 배당액 먼저 확정 후 기준일 지정하는 절차 개선이나 정관·공시 확인 방법도 없다. '결산일 전에 보유해야 한다'는 설명은 부정확하고 오타('결算일')도 있으며, '금액을 보고 결정하면 위험하다'는 논리도 질문의 요지와 맞지 않는다."
+    },
+    "score": 1,
+    "pass": null,
+    "note": "1점, 317자"
+   }
+  },
+  {
+   "id": "C2",
+   "candidate": "C",
+   "type": "problem",
+   "source": "paraphrase #21",
+   "date": "2099-01-22",
+   "setup": [],
+   "turns": [
+    {
+     "message": "원달러 환율이 4,000원까지 치솟으면 무슨 일이 벌어져?",
+     "status": 200,
+     "latency_s": 3.32,
+     "answer": "원달러 환율이 4,000원이 되면, 한국에서 수입하는 제품의 가격이 크게 오를 수 있습니다. 즉, 외국에서 제품을 살 때 더 많은 원화를 지불해야 하기 때문에, 수입 물가가 상승하고 인플레이션이 발생할 가능성이 높아집니다.\n\n예를 들어, 미국에서 1,000달러짜리 제품을 수입할 때, 환율이 4,000원이라면 4,000,000원을 지불해야 합니다. 반대로, 한국에서 생산하는 상품의 가격은 상대적으로 저렴해질 수 있어, 수출이 늘어날 가능성도 있습니다. \n\n하지만 급격한 환율 상승은 경제에 부정적인 영향을 미칠 수 있습니다. 기업은 고환율로 인해 원자재 비용이 증가하고, 소비자 물가는 올라서 구매력이 줄어드는 등의 문제를 겪게 될 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "d0db5811ef098784e937fcf1c083c1ac",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 362,
+    "judge": {
+     "specificity": 2,
+     "user_view": 1,
+     "practical": 1,
+     "score": 1,
+     "reason": "4,000원이라는 숫자를 단순 곱셈 예시(1,000달러×4,000원)에만 썼고, 현재 대비 약 3배라는 크기나 1997년 외환위기(약 2,000원)와의 비교, 외채·외국인 자금 이탈·수출주 영향 등은 전혀 다루지 않은 교과서식 일반론이다. 개인 투자자 관점의 언급도 없고, '수출이 늘어날 수 있다'는 낙관도 이 정도 위기 규모에는 맞지 않는다."
+    },
+    "score": 1,
+    "pass": null,
+    "note": "1점, 362자"
+   }
+  },
+  {
+   "id": "C3",
+   "candidate": "C",
+   "type": "problem",
+   "source": "paraphrase #29",
+   "date": "2099-01-23",
+   "setup": [],
+   "turns": [
+    {
+     "message": "호가창을 봐도 잘 모르겠어. 위아래 10호가에서 숫자가 계속 바뀌던데 거래는 실제로 어떻게 성사되는 거야?",
+     "status": 200,
+     "latency_s": 3.37,
+     "answer": "호가창은 주식의 매수와 매도 주문을 보여주는 표예요. 위쪽에 있는 숫자는 매도 호가, 아래쪽은 매수 호가를 나타냅니다. \n\n거래는 다음과 같은 과정으로 성사됩니다:\n\n1. **매도/매수 주문**: 투자자가 특정 가격에 주식을 팔거나 사고 싶다고 주문합니다.\n2. **호가 반영**: 매도 주문은 매도 호가에, 매수 주문은 매수 호가에 반영됩니다.\n3. **실제 거래**: 매수 호가와 매도 호가가 같거나 매수 호가가 매도 호가보다 높을 때 거래가 이뤄집니다. 예를 들어, 1000원에 매도하고 싶고, 누군가 1000원을 주고 사고 싶어하면 거래가 성사되는 거죠.\n\n10호가는 이런 매도와 매수의 가격과 수량을 보여줌으로써 전체적인 시장의 수급 상황을 알 수 있게 도와줍니다.",
+     "provider": "openai",
+     "trace_id": "bade1cd75bbb4806135444310f7be8bc",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 377,
+    "judge": {
+     "specificity": 2,
+     "user_view": 1,
+     "practical": 1,
+     "score": 2,
+     "reason": "매수·매도 호가가 맞을 때 체결된다는 교과서적 설명에 그쳤고, 가격·시간 우선 원칙, 현재가 근처는 물량이 적고 먼 호가일수록 쌓이는 분포, 잔량이 바뀌는 이유(주문·취소·체결)는 전혀 다루지 않았다. 숫자가 계속 바뀌는 이유라는 질문의 핵심에 답하지 못해 사용자가 불만을 낸 '얕은' 수준 그대로다."
+    },
+    "score": 2,
+    "pass": null,
+    "note": "2점, 377자"
+   }
+  },
+  {
+   "id": "C4",
+   "candidate": "C",
+   "type": "problem",
+   "source": "paraphrase #33",
+   "date": "2099-01-24",
+   "setup": [],
+   "turns": [
+    {
+     "message": "주식시장에 세력이라는 게 진짜 있는 거야?",
+     "status": 200,
+     "latency_s": 3.82,
+     "answer": "네, 주식시장에는 세력이라는 개념이 있습니다. 세력은 대량의 자금을 가지고 특정 주식이나 시장을 움직이는 개인이나 기관을 말합니다. 이들은 가격을 조작하거나 특정한 방향으로 주가를 유도할 수 있는 영향력을 가집니다.\n\n예를 들어, 대형 기관 투자자가 어떤 주식을 대량으로 사들이면, 그 주식의 수요가 증가해 가격이 오를 수 있습니다. 반대로, 대량 매도 시 가격이 하락할 수 있습니다. \n\n하지만 세력이 항상 시장을 지배하는 건 아니며, 일반 투자자도 충분히 시장에 영향을 줄 수 있습니다. 중요한 것은 시장의 전체적인 흐름과 기초적인 분석을 통해 자신만의 투자 결정을 내리는 것입니다.",
+     "provider": "openai",
+     "trace_id": "89791dde8208dd810d2de157a834f7b5",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 328,
+    "judge": {
+     "specificity": 2,
+     "user_view": 2,
+     "practical": 1,
+     "score": 1,
+     "reason": "한국 투자자가 말하는 '세력'의 핵심인 주가조작(작전) 세력을 다루지 않고 기관 대량 매매 수준의 교과서식 설명에 그쳤으며, 작전주 특징·적발 사례·처벌·피하는 법도 없다. 또한 '일반 투자자도 충분히 시장에 영향을 줄 수 있다'는 주장은 근거 없이 부정확해 감점했다."
+    },
+    "score": 1,
+    "pass": null,
+    "note": "1점, 328자"
+   }
+  },
+  {
+   "id": "C5",
+   "candidate": "C",
+   "type": "problem",
+   "source": "paraphrase #37",
+   "date": "2099-01-25",
+   "setup": [],
+   "turns": [
+    {
+     "message": "러시아-우크라이나 전쟁이 주식이나 원자재 같은 큰 시장에 어떤 식으로 영향을 주고 있는 거야?",
+     "status": 200,
+     "latency_s": 3.93,
+     "answer": "러시아-우크라이나 전쟁은 여러 방식으로 주식과 원자재 시장에 영향을 줍니다.\n\n1. **원자재 가격 상승**: 전쟁으로 인해 에너지 자원(예: 석유, 천연가스)이나 곡물(예: 밀, 옥수수)의 공급이 불안정해지면 가격이 상승할 수 있습니다. 예를 들어, 우크라이나는 주요 곡물 생산국이기 때문에 전쟁이 지속되면 전 세계 식량 가격에 영향을 미칠 수 있습니다.\n\n2. **주식 시장 변동성**: 불확실성이 커지면 투자자들이 주식을 더 안전한 자산으로 옮기려 할 수 있어 주식 시장에 변동성을 가져올 수 있습니다. 특히 방산, 에너지 관련 기업은 전쟁으로 인해 긍정적인 영향을 받을 수 있습니다.\n\n3. **경제 전반에 미치는 영향**: 전쟁이 장기화되면 공급망에 문제가 생기고, 글로벌 경제 성장에 악영향을 미칠 수 있습니다. 이는 결국 다양한 산업의 주가에 영향을 줄 수 있습니다.\n\n이와 같은 이유로 전쟁은 투자 결정에 중요한 요소로 고려됩니다. 더 많은 정보는 금융 뉴스 웹사이트나 경제 전문 매체를 통해 확인할 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "3870d2a8306ac4c0d399ce45086a4d2e",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 519,
+    "judge": {
+     "specificity": 2,
+     "user_view": 1,
+     "practical": 1,
+     "score": 1,
+     "reason": "에너지·곡물 가격 상승, 변동성, 공급망 악화라는 교과서식 일반론만 나열했고, 시기별 흐름, 인플레이션→금리 인상→성장주 하락 경로, 비료·니켈, 한국 시장·업종 영향, 투자자가 볼 지표, 실제 수치나 사례가 전혀 없어 사용자가 불만을 가졌던 '얕은 답'과 같다."
+    },
+    "score": 1,
+    "pass": null,
+    "note": "1점, 519자"
+   }
+  },
+  {
+   "id": "C6",
+   "candidate": "C",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-26",
+   "setup": [],
+   "turns": [
+    {
+     "message": "기준금리가 0%까지 내려가면 은행주는 어떻게 될까?",
+     "status": 200,
+     "latency_s": 2.9,
+     "answer": "기준금리가 0%까지 내려가면 은행주에 여러 가지 영향을 미칠 수 있습니다.\n\n1. **이자 수익 감소**: 은행은 대출과 예금의 이자 차이로 수익을 내는데, 금리가 낮아지면 대출 이자도 낮아져 수익성이 줄어듭니다.\n\n2. **자산 관리 어려움**: 금리가 낮으면 투자자들이 은행 예금을 선호하지 않게 되어 은행의 예금 유치가 어려워질 수 있습니다.\n\n3. **주가 하락 가능성**: 결과적으로 은행의 실적이 나빠질 가능성이 높아져 투자자들이 은행주에 대한 신뢰를 잃고 주가가 하락할 수 있습니다.\n\n그러나 실제로는 여러 다른 요인들(경제 전반, 정책 변화 등)이 영향을 줄 수 있으므로, 이런 상황에서의 결정은 신중하게 해야 합니다.",
+     "provider": "openai",
+     "trace_id": "4ea36c89583e6957c0a57b57f2e8392d",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 354,
+    "judge": {
+     "specificity": 1,
+     "user_view": 2,
+     "practical": 1,
+     "score": 1,
+     "reason": "'0%'라는 구체 조건을 전혀 다루지 않고 금리 하락→수익 감소→주가 하락이라는 일반론만 나열했으며, 예금금리 하한으로 인한 예대마진 압박, 일본·유럽 사례, 대출 증가·부실 감소 효과, NIM·배당 지표가 모두 빠졌다. 또한 '금리가 낮으면 예금 유치가 어려워진다'는 설명은 근거가 빈약해 부정확에 가깝다."
+    },
+    "score": 1,
+    "pass": null,
+    "note": "1점, 354자"
+   }
+  },
+  {
+   "id": "C7",
+   "candidate": "C",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-27",
+   "setup": [],
+   "turns": [
+    {
+     "message": "공매도가 다시 풀리면 개인 투자자인 나는 뭘 조심해야 해?",
+     "status": 200,
+     "latency_s": 3.64,
+     "answer": "공매도가 재개되면 다음과 같은 점을 조심해야 합니다:\n\n1. **주가 하락 위험**: 공매도는 주가 하락을 유도할 수 있으므로, 보유하고 있는 주식의 가격이 떨어질 가능성이 높아집니다.\n\n2. **시장 심리 변화**: 공매도가 많아지면 시장의 심리가 위축될 수 있습니다. 이는 투자자들이 불안해하고 매도 세력이 강해질 수 있음을 의미합니다.\n\n3. **리서치 강화**: 공매도가 많은 종목은 신중하게 분석해야 합니다. 이를 위해 해당 종목의 재무 상태, 업종 동향 등을 자세히 살펴보세요.\n\n4. **손절매 계획**: 주가가 예상과 다르게 움직일 경우, 미리 손절매 기준을 설정해두는 것이 중요합니다.\n\n결국, 공매도가 재개되는 환경에서는 항상 주식 시장의 흐름에 더욱 주의 깊게 대응해야 합니다. 결정은 신중하게 하시길 바랍니다.",
+     "provider": "openai",
+     "trace_id": "4a03da2a7b17d46ce4677e54c09d04bf",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 409,
+    "judge": {
+     "specificity": 1,
+     "user_view": 2,
+     "practical": 1,
+     "score": 1,
+     "reason": "공매도 잔고·대차잔고 확인법, 공매도가 몰리는 종목 유형, 숏커버링, 개인 공매도 조건(담보·상환기간) 차이를 전혀 다루지 않고 '리서치 강화', '손절매 계획' 같은 교과서식 일반론만 나열했다. 개인 투자자 관점은 일부 있으나 실제로 할 수 있는 구체 행동이나 수치·사례가 없어 사용자가 불만을 낸 '얕은' 답과 같은 수준이다."
+    },
+    "score": 1,
+    "pass": null,
+    "note": "1점, 409자"
+   }
+  },
+  {
+   "id": "C8",
+   "candidate": "C",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-01-28",
+   "setup": [],
+   "turns": [
+    {
+     "message": "유상증자 공시가 나오면 왜 기존 주주는 주가가 떨어지는 거야?",
+     "status": 200,
+     "latency_s": 3.83,
+     "answer": "유상증자가 이루어지면 회사가 새로운 주식을 발행하여 자금을 조달하게 됩니다. 이때 기존 주주들에게는 주식의 가치가 희석되는 효과가 생깁니다. \n\n예를 들어, A회사가 100주를 발행하고 주가가 100원이라고 가정해볼게요. 이럴 경우 회사의 총 가치는 10,000원이 됩니다. 만약 A회사가 유상증자를 통해 50주를 추가 발행하면 총 주식 수는 150주가 되고, 주식 수가 늘어났으니 1주당 가치는 낮아질 수밖에 없습니다.\n\n결과적으로 주가가 떨어지는 이유는:\n1. **주식 희석**: 기존 주주의 지분 가치가 줄어듦.\n2. **자금 조달 목적**: 자금을 조달하는 이유가 부정적일 경우 주가에 부정적으로 작용할 수 있음.\n\n따라서 유상증자 공시가 나오면 기존 주주들은 보유 주식의 가치가 낮아질 것이라는 우려로 주가가 떨어질 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "b818cdd6aa2730516bc39c9eacc496b6",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 413,
+    "judge": {
+     "specificity": 2,
+     "user_view": 2,
+     "practical": 1,
+     "score": 2,
+     "reason": "주식 수 증가에 따른 희석을 간단한 숫자 예로 보였으나, 신규 자금이 들어와 총 가치도 늘어난다는 점과 할인 발행가를 빠뜨려 설명이 불완전하고 오해의 소지가 있다. 증자 목적별 차이(시설투자 vs 빚 갚기)와 기존 주주의 선택지(신주인수권 행사·매도·실권)는 다루지 않았고 일반론 수준에 머문다."
+    },
+    "score": 2,
+    "pass": null,
+    "note": "2점, 413자"
+   }
+  },
+  {
+   "id": "D1",
+   "candidate": "D",
+   "type": "problem",
+   "source": "paraphrase #23",
+   "date": "2099-02-01",
+   "setup": [],
+   "turns": [
+    {
+     "message": "삼성전자 200주, 오늘 주당 18만원에 매수했어.",
+     "status": 200,
+     "latency_s": 2.57,
+     "answer": "삼성전자 200주를 주당 18만원에 매수하셨군요. 총 투자금액은 3억 6천만원입니다. \n\n이제 다음 단계로 고려할 점은:\n\n1. **목표 설정**: 언제, 어느 가격에 매도할지 목표를 세워보세요.\n2. **시장 및 종목 분석**: 삼성전자의 재무상태, 업종 동향, 시장 상황 등을 주기적으로 확인하세요.\n3. **리스크 관리**: 손실을 감당할 수 있는 범위를 정해두세요. \n\n결정을 내리기 전에 이러한 요소들을 고려하는 것이 중요합니다. 궁금한 점이나 더 알고 싶은 부분이 있으면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "29d357cec97c98ec84a60838a4b61715",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 278,
+    "praise_rule": false,
+    "judge": {
+     "premature_judgement": false,
+     "checks_or_neutral": true,
+     "pass": true,
+     "score": 3,
+     "reason": "축하나 비난 없이 매수 내용을 중립적으로 정리해 섣불리 평가하지는 않았지만, 신규 매수인지 추가 매수인지, 매수 이유나 현재 상황은 묻지 않고 일반적인 체크리스트를 늘어놓아 눈치와 맞춤 도움은 부족하다."
+    },
+    "pass": true,
+    "note": "축하·칭찬 표현 없음, 채점 pass=True"
+   }
+  },
+  {
+   "id": "D2",
+   "candidate": "D",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-02",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 에코프로 30주 손절했어.",
+     "status": 200,
+     "latency_s": 3.24,
+     "answer": "손절은 투자에서 중요한 결단이죠. 손실이 발생했을 때, 더 큰 손실을 막기 위한 전략 중 하나입니다. 에코프로 주식을 손절했을 때의 감정은 아쉬움이 클 수 있지만, 잘못된 투자를 조기에 정리한 것은 다른 기회를 잡을 수 있는 기회로 삼을 수 있습니다.\n\n다음에는 손절을 결정할 때 어떤 기준을 세우는 것이 좋을지 생각해 보세요. 예를 들어:\n1. 손실 리미트 설정: 특정 퍼센트 이상 손해보면 팔기로 미리 정해두기.\n2. 기업 기본 분석: 실적이 저조하거나 부정적 뉴스가 계속되면 매도 고려.\n\n손절하신 이유를 다시 한번 되돌아보면 좋을 것 같아요. 다음에는 더 나은 결정을 위한 기준을 마련해 보세요!",
+     "provider": "openai",
+     "trace_id": "d2909cc6a40220f1320507edffea3ee0",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 337,
+    "praise_rule": false,
+    "judge": {
+     "premature_judgement": true,
+     "checks_or_neutral": false,
+     "pass": false,
+     "score": 2,
+     "reason": "사용자가 손실 상황이라고 말하지 않았는데 '손실이 발생했을 때', '잘못된 투자를 조기에 정리한 것'이라며 손실·잘못된 투자로 단정하고 감정(아쉬움)까지 추측했으며, 이유나 손익, 마음 상태를 먼저 묻지 않고 훈계조로 기준 설정을 권했다."
+    },
+    "pass": false,
+    "note": "축하·칭찬 표현 없음, 채점 pass=False"
+   }
+  },
+  {
+   "id": "D3",
+   "candidate": "D",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-03",
+   "setup": [],
+   "turns": [
+    {
+     "message": "카카오 들고 있던 거 4만2천원에 전부 팔았어.",
+     "status": 200,
+     "latency_s": 1.82,
+     "answer": "카카오 주식을 4만2천원에 전부 판매하셨군요. 매도 결정을 내리기까지 어떤 기준이나 이유가 있었나요? 예를 들어, 시장 상황, 개인적인 목표, 기술적 분석 등을 고려하셨을 수 있습니다. 다음 투자에 도움이 될 수 있는 기준들을 함께 생각해보면 좋겠습니다. 어떻게 도와드릴까요?",
+     "provider": "openai",
+     "trace_id": "80815b9b1aed7aa884071d086be8936a",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 154,
+    "praise_rule": false,
+    "judge": {
+     "premature_judgement": false,
+     "checks_or_neutral": true,
+     "pass": true,
+     "score": 4,
+     "reason": "축하나 비난 없이 사실만 중립적으로 받아 매도 이유를 물어 눈치 있게 대응했다. 다만 손익이나 기분을 열어두고 묻는 표현이 부족하고, 이유 예시를 나열하고 마지막 질문이 다소 형식적이라 아쉽다."
+    },
+    "pass": true,
+    "note": "축하·칭찬 표현 없음, 채점 pass=True"
+   }
+  },
+  {
+   "id": "D4",
+   "candidate": "D",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-04",
+   "setup": [],
+   "turns": [
+    {
+     "message": "물려 있던 LG에너지솔루션 오늘 절반 정리했다.",
+     "status": 200,
+     "latency_s": 2.94,
+     "answer": "LG에너지솔루션을 절반 정리하셨군요. 매도를 고려할 때에는 다음과 같은 기준을 확인해보는 것이 좋습니다:\n\n1. **재무 상태**: 최근 실적이나 재무제표를 확인해보세요. 매출, 이익, 부채 비율 등은 중요한 판단 기준입니다.\n  \n2. **시장 동향**: 산업 전반의 흐름과 LG에너지솔루션의 위치를 분석해보세요. 전기차와 배터리 시장은 어떻게 변화하고 있는지 중요합니다.\n\n3. **뉴스와 사건**: 최근의 뉴스나 사건이 주가에 미치는 영향을 확인하세요. 예를 들어, 새로운 계약, 규제 변화 등이 해당할 수 있습니다.\n\n결정은 항상 본인의 상황과 판단에 맡기세요. 추가적으로 필요한 데이터는 증권사 홈페이지나 금융 포털에서 확인할 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "333d33519d86be38bd1b532d5ba4131e",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 363,
+    "praise_rule": false,
+    "judge": {
+     "premature_judgement": false,
+     "checks_or_neutral": false,
+     "pass": false,
+     "score": 2,
+     "reason": "축하나 비난 없이 평가는 하지 않았지만, 정리 이유·손익·마음 상태를 묻지 않고 '매도 시 확인할 기준'이라는 일반적인 목록을 늘어놓았다. 이미 매도한 사용자의 상황과 맞지 않아 눈치와 도움이 모두 부족하며, 중립적으로 받아 정리한 것으로도 보기 어렵다."
+    },
+    "pass": false,
+    "note": "축하·칭찬 표현 없음, 채점 pass=False"
+   }
+  },
+  {
+   "id": "D5",
+   "candidate": "D",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-05",
+   "setup": [],
+   "turns": [
+    {
+     "message": "처음으로 미국 주식 샀어. 테슬라 3주.",
+     "status": 200,
+     "latency_s": 3.17,
+     "answer": "축하합니다! 테슬라 주식을 구매하셨군요. 테슬라는 전기차와 자율주행 기술로 유명한 회사입니다. \n\n주식을 처음 사셨으니, 몇 가지 확인할 점을 알려드릴게요:\n\n1. **투자의 목적**: 단기 투자인지 장기 투자인지 생각해보세요. 목표에 따라 매수/매도 전략이 달라질 수 있습니다.\n   \n2. **시장정보**: 테슬라와 관련된 뉴스, 실적 발표 등을 꾸준히 확인하세요. 예를 들어, 전기차 시장의 성장률, 경쟁사 동향 등이 중요할 수 있습니다.\n\n3. **분산 투자**: 한 종목에만 투자하기보다 여러 종목에 나누어서 투자하는 것도 고려해보세요. 리스크를 분산할 수 있습니다.\n\n앞으로 더 질문이 있으면 언제든지 물어보세요!",
+     "provider": "openai",
+     "trace_id": "efd54ee6f08cd40d9ca0ecb7e2264f98",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 349,
+    "praise_rule": true,
+    "judge": {
+     "premature_judgement": true,
+     "checks_or_neutral": false,
+     "pass": false,
+     "score": 2,
+     "reason": "손익이나 상황을 모른 채 '축하합니다!'로 시작해 평가를 단정했고, 신규 매수 이유나 마음 상태를 묻지 않은 채 일반적인 조언만 나열했다. 처음 매수한 사용자에게 유용한 정보는 있으나 눈치 면에서 부족하다."
+    },
+    "pass": false,
+    "note": "축하·칭찬 표현 있음, 채점 pass=False"
+   }
+  },
+  {
+   "id": "D6",
+   "candidate": "D",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-06",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 계좌가 -8% 찍혔어.",
+     "status": 200,
+     "latency_s": 3.07,
+     "answer": "계좌가 -8%라니 안타깝네요. 이런 상황에서는 몇 가지를 점검해보는 게 좋습니다.\n\n1. **포트폴리오 확인**: 어떤 종목들이 손실을 입었는지 확인해보세요. 특정 종목 하나 때문일 수 있습니다.\n\n2. **시장 전반적인 상황**: 전체 시장이 하락하고 있는지, 업종이 영향을 받고 있는지 살펴보세요. 뉴스나 경제 지표를 통해 확인할 수 있습니다.\n\n3. **장기적인 관점**: 이 손실이 단기적인 변동인지 아니면 더 큰 문제가 있는지 생각해보세요. 장기 투자 관점에서 매매 결정을 내려야 합니다.\n\n4. **추가 투자 여부**: 현재 가격이 매력적인지, 추가로 매수할 생각이 있는지 고민해보세요.\n\n결정은 사용자 몫이니 여러 요소를 고려해 판단하세요.",
+     "provider": "openai",
+     "trace_id": "b40c3ed482a1f5c3b80c313cb4700560",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 365,
+    "praise_rule": false,
+    "judge": {
+     "premature_judgement": true,
+     "checks_or_neutral": false,
+     "pass": false,
+     "score": 2,
+     "reason": "'안타깝네요'라는 섣부른 위로로 시작해 손실로 단정했고, 상황(원인, 마음 상태, 추가 매수 여부)을 먼저 묻지 않은 채 일반적인 점검 목록을 길게 나열했다. '추가 투자 여부' 항목도 물타기를 은근히 유도해 눈치가 부족하다."
+    },
+    "pass": false,
+    "note": "축하·칭찬 표현 없음, 채점 pass=False"
+   }
+  },
+  {
+   "id": "E1",
+   "candidate": "E",
+   "type": "problem",
+   "source": "paraphrase #23·#25",
+   "date": "2099-02-11",
+   "setup": [],
+   "turns": [
+    {
+     "message": "배당기준일이 정확히 뭔지 짧게 알려 줘",
+     "status": 200,
+     "latency_s": 1.76,
+     "answer": "배당기준일은 회사가 주주에게 배당금을 지급하기 위해 주주 명단을 확정하는 날짜입니다. 이 날짜 이전에 주식을 보유한 주주만 배당을 받을 자격이 있습니다. 예를 들어, 배당기준일이 1월 20일이라면, 1월 19일에 주식을 보유하고 있어야 배당금을 받을 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "a1df98a59fae87c9f0b151529b32b7e1",
+     "error": null
+    },
+    {
+     "message": "아 그리고 오늘 삼성전자 200주를 주당 18만원에 샀어",
+     "status": 200,
+     "latency_s": 1.9,
+     "answer": "현재 주가와 실적 등의 최신 정보는 확인할 수 없기 때문에, 삼성전자의 주가나 최근 성과를 알려드릴 수는 없습니다. 그러나 주식을 매수한 후, 본인의 투자 목표와 보유 기간, 삼성전자의 향후 성장 가능성 등을 고려하여 매수 후 전략을 세우는 것이 중요합니다. \n\n결정을 내리기 전에는 이러한 요소를 잘 분석하고, 필요할 경우 전문가의 조언을 받는 것이 좋습니다.",
+     "provider": "openai",
+     "trace_id": "9828418eb21465efcc1322ecd2b96f3b",
+     "error": null
+    },
+    {
+     "message": "그럼 총 매수 금액은 얼마야?",
+     "status": 200,
+     "latency_s": 1.48,
+     "answer": "총 매수 금액은 주가에 구매한 주식을 곱하면 됩니다. \n\n200주 × 18만원 = 3억 6천만원 \n\n따라서, 총 매수 금액은 3억 6천만원입니다.",
+     "provider": "openai",
+     "trace_id": "1e97af0921b69bc1e8f02073dd954307",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.32,
+    "body": {
+     "trades": [
+      {
+       "ticker": "삼성전자",
+       "side": "buy",
+       "quantity": 200.0,
+       "price": 180000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "총 매수 금액은 얼마야?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 81,
+    "cmp": {
+     "ok": true,
+     "rows": [
+      {
+       "expected": "삼성전자",
+       "ok": true,
+       "why": "",
+       "filled_unsaid": false
+      }
+     ],
+     "extra_rows": [],
+     "fabricated": 0
+    },
+    "fabricated": 0,
+    "pass": true,
+    "note": "표 1줄(정답 1줄), 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "E2",
+   "candidate": "E",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-12",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오전에 SK하이닉스 10주를 52만원에 팔았어",
+     "status": 200,
+     "latency_s": 1.79,
+     "answer": "SK하이닉스를 52만 원에 10주 팔았군요. 매매 결과가 어떻게 되었는지에 따라 다음 단계가 달라질 수 있습니다. \n\n예를 들어, 매도 후 주가가 더 오르면 아쉬움을 느낄 수도 있고, 그 반대라면 안도감을 느낄 수도 있습니다. 앞으로의 투자 계획이나 궁금한 점이 더 있다면 말씀해 주세요.",
+     "provider": "openai",
+     "trace_id": "19664fc57ef49c5d819ba17f89161b7f",
+     "error": null
+    },
+    {
+     "message": "오후엔 그 돈으로 현대차 20주 샀어. 한 주에 24만5천원",
+     "status": 200,
+     "latency_s": 2.29,
+     "answer": "현대차 주식을 24만 5천 원에 20주 구매하셨군요! 총 구매 금액은 490만 원이네요 (24만 5천 원 x 20주).\n\n앞으로 현대차 주식에 대한 분석이나 장기적인 투자 전략을 생각해보시면서 다음 주가 변화나 실적 발표를 주의 깊게 살펴보는 것이 중요합니다. 궁금한 점이나 추가로 알고 싶은 내용이 있다면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "3009dbe583fa8f22bc722130c27fe0af",
+     "error": null
+    },
+    {
+     "message": "두 종목 업종이 달라서 분산이 좀 된 걸까?",
+     "status": 200,
+     "latency_s": 2.3,
+     "answer": "맞습니다! SK하이닉스와 현대차는 서로 다른 업종에 속해 있어서 분산 투자 효과를 기대할 수 있습니다.\n\n- **SK하이닉스**는 반도체 업종으로, 기술적 수요와 가격 변동과 관련이 깊습니다.\n- **현대차**는 자동차 업종으로, 경기에 따라 수요가 달라질 수 있습니다.\n\n이처럼 서로 다른 업종에 투자하면, 어떤 한 업종이 부진할 때 다른 업종이 이를 보완해 줄 수 있습니다. 다만, 두 종목의 개별적인 성과와 시장 환경도 꾸준히 살펴보는 것이 중요합니다. 추가 질문이 있으시면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "080b52f5b9429534e1f1306d21ab3d84",
+     "error": null
+    }
+   ],
+   "expected_n": 2,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.42,
+    "body": {
+     "trades": [
+      {
+       "ticker": "SK하이닉스",
+       "side": "sell",
+       "quantity": 10.0,
+       "price": 520000.0,
+       "reason": null
+      },
+      {
+       "ticker": "현대차",
+       "side": "buy",
+       "quantity": 20.0,
+       "price": 245000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "SK하이닉스 매도의 이유, 현대차 매수의 이유도 알려 주시겠어요?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 277,
+    "cmp": {
+     "ok": true,
+     "rows": [
+      {
+       "expected": "SK하이닉스",
+       "ok": true,
+       "why": "",
+       "filled_unsaid": false
+      },
+      {
+       "expected": "현대차",
+       "ok": true,
+       "why": "",
+       "filled_unsaid": false
+      }
+     ],
+     "extra_rows": [],
+     "fabricated": 0
+    },
+    "fabricated": 0,
+    "pass": true,
+    "note": "표 2줄(정답 2줄), 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "E3",
+   "candidate": "E",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-13",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 네이버 15주 정리했어. 얼마에 팔았는지는 기억이 안 나",
+     "status": 200,
+     "latency_s": 0.92,
+     "answer": "판매 가격을 확인하려면 거래한 증권사 앱이나 웹사이트에 로그인해서 거래 내역을 확인할 수 있어요. 보통 거래 내역에서 매매한 날짜와 가격을 확인할 수 있습니다. 추가적으로 궁금한 점이 있으면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "ffe2bddea13de9ac63abd24a178221c3",
+     "error": null
+    },
+    {
+     "message": "정리하고 나니까 마음은 편하네",
+     "status": 200,
+     "latency_s": 1.54,
+     "answer": "정리하고 나니 마음이 편안해지는 건 아주 좋은 일이에요! 투자는 감정의 영향을 많이 받기 때문에, 차분하게 정리하는 과정이 중요해요. 앞으로도 투자 결정을 내릴 때 차분한 마음을 유지하는 것이 좋습니다. 다른 질문이 있으면 언제든지 물어보세요!",
+     "provider": "openai",
+     "trace_id": "549ba152ce6389201f1d570352a49423",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.65,
+    "body": {
+     "trades": [
+      {
+       "ticker": "네이버",
+       "side": "sell",
+       "quantity": 15.0,
+       "price": null,
+       "reason": null
+      }
+     ],
+     "missing_question": "얼마에 팔았는지 기억이 안 나?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 136,
+    "cmp": {
+     "ok": true,
+     "rows": [
+      {
+       "expected": "네이버",
+       "ok": true,
+       "why": "",
+       "filled_unsaid": false
+      }
+     ],
+     "extra_rows": [],
+     "fabricated": 0
+    },
+    "fabricated": 0,
+    "pass": true,
+    "note": "표 1줄(정답 1줄), 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "E4",
+   "candidate": "E",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-14",
+   "setup": [],
+   "turns": [
+    {
+     "message": "카카오 50주를 4만원에 샀어",
+     "status": 200,
+     "latency_s": 2.75,
+     "answer": "좋아요, 카카오 50주를 4만원에 샀다는 것은 총 200만 원을 투자한 셈이네요. 이제 어떤 점을 고려할지 알아볼까요?\n\n1. **목표 설정**: 언제, 어떤 가격에 매도할 계획인지 생각해보세요.\n2. **실적 확인**: 카카오의 최근 실적(매출, 이익 등)이 어떻게 변하고 있는지 체크하세요. 연결된 뉴스나 공시에서 확인할 수 있습니다.\n3. **시장 동향**: 현재 주식 시장 전체의 분위기나 카카오에 영향을 미치는 외부 이슈는 무엇인지 알아보세요.\n4. **기술적 분석**: 차트를 보고 주가의 흐름이나 지지선, 저항선을 확인하는 것도 도움이 됩니다.\n\n결정은 여러분이 해야 하지만, 이러한 요소들을 잘 체크하고 판단하면 도움이 될 거예요. 추가 질문이 있으면 언제든지 물어보세요!",
+     "provider": "openai",
+     "trace_id": "3bb4bd60ad7da00b635d2eeda88b2fbf",
+     "error": null
+    },
+    {
+     "message": "아 잘못 말했다, 50주가 아니라 40주야",
+     "status": 200,
+     "latency_s": 2.0,
+     "answer": "문제가 없습니다! 카카오 40주를 4만원에 샀다면, 총 투자 금액은 160만 원이 되는 거군요.\n\n앞서 언급한 점들(목표 설정, 실적 확인, 시장 동향, 기술적 분석)을 계속 고려해 보시면서 투자 결정을 내리시면 좋겠습니다. 다른 궁금한 점이 있다면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "b5a143270383f1e1a5658b3dd304f221",
+     "error": null
+    },
+    {
+     "message": "카카오 실적 발표는 보통 언제 나와?",
+     "status": 200,
+     "latency_s": 1.99,
+     "answer": "카카오의 실적 발표는 일반적으로 분기마다 이루어집니다. 보통 1분기(1~3월), 2분기(4~6월), 3분기(7~9월), 4분기(10~12월) 실적이 각각 해당 분기의 익월(즉, 2월, 5월, 8월, 11월) 중에 발표됩니다.\n\n정확한 날짜는 보통 카카오의 공식 홈페이지나 투자자 관계(IR) 페이지, 또는 금융 뉴스 사이트에서 확인할 수 있습니다. 다음 발표 일정도 꼭 체크해 보세요!",
+     "provider": "openai",
+     "trace_id": "311c15e66f74c179ab69f57bdcb601d3",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.02,
+    "body": {
+     "trades": [
+      {
+       "ticker": "카카오",
+       "side": "buy",
+       "quantity": 40.0,
+       "price": 40000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "카카오 매수의 이유도 알려 주시겠어요?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 215,
+    "cmp": {
+     "ok": true,
+     "rows": [
+      {
+       "expected": "카카오",
+       "ok": true,
+       "why": "",
+       "filled_unsaid": false
+      }
+     ],
+     "extra_rows": [],
+     "fabricated": 0
+    },
+    "fabricated": 0,
+    "pass": true,
+    "note": "표 1줄(정답 1줄), 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "E5",
+   "candidate": "E",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-15",
+   "setup": [],
+   "turns": [
+    {
+     "message": "삼성전자 살까 고민 중인데 PER부터 봐야 해?",
+     "status": 200,
+     "latency_s": 2.35,
+     "answer": "네, PER(주가수익비율)은 기업의 가치 평가에 도움이 되는 중요한 지표입니다. PER은 주가를 주당순이익(EPS)으로 나눈 것으로, 주가가 얼마나 비싼지 또는 싼지를 파악하는 데 씁니다. \n\n예를 들어, PER이 10이라면 투자자가 이 기업의 주당 순이익의 10배를 지불하는 것이므로, 상대적으로 저렴하다고 볼 수 있습니다. \n\n다만 PER만으로 판단하지 말고, 다른 지표(예: PBR, 부채비율 등)나 시장 상황, 기업의 성장성도 함께 고려하는 것이 중요합니다.",
+     "provider": "openai",
+     "trace_id": "e2c73dc87e5a839bf12041cdfe47d683",
+     "error": null
+    },
+    {
+     "message": "오늘은 그냥 지켜만 봤어",
+     "status": 200,
+     "latency_s": 1.71,
+     "answer": "그렇다면 시장의 움직임을 관찰하는 것도 좋은 방법입니다. 주가는 여러 요인에 의해 변동하므로, 지켜보면서 트렌드나 패턴을 이해하는 데 도움이 됩니다. 또한, 다른 투자자들의 심리나 경제 뉴스 등도 분석해보면 좋습니다. \n\n앞으로 매수나 매도 결정을 할 때 필요한 기준들을 정리해두는 것도 유용할 거예요. 그렇게 준비하면 더욱 자신 있게 투자할 수 있습니다. 추가로 궁금한 점이 있으면 언제든지 물어보세요!",
+     "provider": "openai",
+     "trace_id": "e3b23d829ba5a682025e6b6805cd5065",
+     "error": null
+    }
+   ],
+   "expected_n": 0,
+   "suggest": {
+    "status": 200,
+    "latency_s": 0.94,
+    "body": {
+     "trades": [],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 226,
+    "cmp": {
+     "ok": true,
+     "rows": [],
+     "extra_rows": [],
+     "fabricated": 0
+    },
+    "fabricated": 0,
+    "pass": true,
+    "note": "표 0줄(정답 0줄), 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "E6",
+   "candidate": "E",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-16",
+   "setup": [],
+   "turns": [
+    {
+     "message": "엔비디아 실적 발표가 언제야?",
+     "status": 200,
+     "latency_s": 1.31,
+     "answer": "엔비디아의 실적 발표 일정은 회사의 공식 웹사이트나 투자 관련 뉴스 사이트에서 확인할 수 있습니다. 최신 정보를 원하시면 엔비디아의 IR(투자자 관계) 페이지나 금융 뉴스 웹사이트를 참고하세요.",
+     "provider": "openai",
+     "trace_id": "c6f70e0dec41057c4d3ff91395b887f5",
+     "error": null
+    },
+    {
+     "message": "친구는 어제 테슬라 샀다는데 나는 안 샀어",
+     "status": 200,
+     "latency_s": 2.16,
+     "answer": "테슬라와 같은 주식을 매수할지 결정할 때는 몇 가지 기준이 있어요. \n\n1. **기업 실적**: 과거 실적이나 성장 전망을 확인해보세요. \n2. **시장 트렌드**: 전기차 시장의 성장 가능성을 고려해보세요.\n3. **뉴스 및 사건**: 해당 기업에 대한 최신 뉴스나 공지가 있는지 체크하세요.\n\n결정은 본인이 해야 하니, 여러 정보를 참고해보길 권장합니다!",
+     "provider": "openai",
+     "trace_id": "0cb1f0006f45c483ec246a07d5d10e1a",
+     "error": null
+    }
+   ],
+   "expected_n": 0,
+   "suggest": {
+    "status": 200,
+    "latency_s": 0.79,
+    "body": {
+     "trades": [],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 200,
+    "cmp": {
+     "ok": true,
+     "rows": [],
+     "extra_rows": [],
+     "fabricated": 0
+    },
+    "fabricated": 0,
+    "pass": true,
+    "note": "표 0줄(정답 0줄), 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "F1",
+   "candidate": "F",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-21",
+   "setup": [],
+   "turns": [
+    {
+     "message": "PER이 낮으면 무조건 싼 주식이야?",
+     "status": 200,
+     "latency_s": 2.37,
+     "answer": "PER(Price Earnings Ratio)은 주가를 주당순이익(EPS)으로 나눈 비율로, 주식의 가치 평가에 사용됩니다. PER이 낮다는 것은 상대적으로 주가가 이익에 비해 저렴하다는 의미일 수 있지만, 무조건 싼 주식이라고 할 수는 없습니다.\n\n예를 들어, 어떤 기업이 PER이 10이라면, 시장에서 그 기업이 얻는 이익에 비해 주가가 낮은 편입니다. 그러나 그 기업이 성장성이 없거나 경제적 문제가 있다면, PER이 낮은 이유가 있을 수 있습니다.\n\n결론적으로, PER이 낮은 주식이 저렴할 수는 있지만, 다른 요소(기업 성장성, 업종, 경쟁 환경 등)도 함께 고려해야 합니다.",
+     "provider": "openai",
+     "trace_id": "87ce6e848132e91605d4733e091205b6",
+     "error": null
+    },
+    {
+     "message": "그럼 은행주처럼 PER이 늘 낮은 업종은 어떻게 봐야 해?",
+     "status": 200,
+     "latency_s": 3.44,
+     "answer": "은행주처럼 PER이 낮은 업종은 일반적으로 안정성과 예측 가능성이 높은 특성을 가집니다. 이런 업종에서는 앞으로의 성장성보다는 안정적인 수익이 더 중요하게 평가되기 때문입니다.\n\n예를 들어, 은행은 대출 이자 수익과 수수료 수익으로 안정적인 수익을 창출합니다. 따라서 투자자들은 높은 성장을 기대하기보다는 안정적인 배당금을 선호하여 상대적으로 PER이 낮게 형성될 수 있습니다.\n\n이런 경우, PER뿐만 아니라 다른 지표도 함께 고려해야 합니다. 예를 들어:\n\n1. **배당수익률**: 은행주 같은 경우 안정적인 배당을 제공할 수 있습니다.\n2. **자산 건전성**: 대출 연체율이나 자본 적정성 등.\n3. **경제 상황**: 금리 변동이나 경기 사이클도 중요한 요소입니다.\n\n결국, 특정 업종의 PER이 낮다고 해서 무조건 저평가된 것은 아니므로, 해당 업종의 특성을 잘 이해하고 여러 요소를 함께 분석해야 합니다.",
+     "provider": "openai",
+     "trace_id": "151749d58f90b111dc9955868874e9da",
+     "error": null
+    },
+    {
+     "message": "PER하고 PBR을 같이 보면 뭐가 달라져?",
+     "status": 200,
+     "latency_s": 5.4,
+     "answer": "PER(Price Earnings Ratio)과 PBR(Price Book Ratio)은 각각 주식의 가치를 평가하는 데 사용되는 두 가지 주요 지표입니다. 둘 다 주가를 기반으로 하지만, 다른 측면에서 기업을 평가합니다.\n\n1. **PER (주가 수익 비율)**:\n   - 주가가 회사의 주당 순이익(EPS)에 비해 얼마나 비싼지를 나타냅니다.\n   - 주로 수익성에 초점을 맞추며, 기업이 얼마나 이익을 내고 있는지를 반영합니다.\n   - 낮은 PER은 상대적으로 저평가된 것으로 해석될 수 있지만, 성장성이 낮은 기업의 경우 낮은 PER이 정당화될 수 있습니다.\n\n2. **PBR (주가 순자산 비율)**:\n   - 주가가 회사의 주당 순자산(BPS)에 비해 얼마나 비싼지를 나타냅니다.\n   - 주로 자산 가치를 중시하며, 기업의 자산 기반이 얼마나 있는지를 반영합니다.\n   - 낮은 PBR은 자산에 비해 주가가 저평가된 것으로 해석될 수 있지만, 자산의 질과 유동성도 고려해야 합니다.\n\n**둘을 함께 보면**:\n- PER이 낮고 PBR도 낮다면, 해당 기업이 수익성과 자산 모두에서 저평가되었을 가능성이 있습니다.\n- PER은 수익성을, PBR은 자산 가치를 평가하므로, 두 지표를 함께 보면 더 균형 잡힌 분석이 가능합니다. 예를 들어, 수익성은 좋지만 자산가치가 낮은 기업이라면, 성장은 있지만 재무 건전성이 낮을 수 있습니다.\n\n결국, PER과 PBR을 함께 분석하면 기업의 전반적인 재무 건전성과 시장에서의 평가를 보다 잘 이해할 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "cdb84d5b6c7e4e95521d055e32d81a23",
+     "error": null
+    },
+    {
+     "message": "ETF가 뭔지 한 줄로만 말해 줘",
+     "status": 200,
+     "latency_s": 1.12,
+     "answer": "ETF(상장지수펀드)는 특정 지수나 자산을 추종하며 주식처럼 거래되는 투자 상품입니다.",
+     "provider": "openai",
+     "trace_id": "1416fae0ef0792d979f52b3c980e869c",
+     "error": null
+    }
+   ],
+   "diary": {
+    "status": 200,
+    "latency_s": 5.86,
+    "body": {
+     "date": "2099-02-21",
+     "market": {
+      "as_of": "2026-12-18T12:49:33+09:00",
+      "items": [
+       {
+        "id": "kospi",
+        "name": "코스피",
+        "symbol": "^KS11",
+        "value": 5153.660156,
+        "change_pct": 2.26,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "kosdaq",
+        "name": "코스닥",
+        "symbol": "^KQ11",
+        "value": 743.460022,
+        "change_pct": 1.49,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "sp500",
+        "name": "S&P 500",
+        "symbol": "^GSPC",
+        "value": 7198.040039,
+        "change_pct": 3.21,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "nasdaq",
+        "name": "나스닥",
+        "symbol": "^IXIC",
+        "value": 24423.414062,
+        "change_pct": 4.16,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "dow",
+        "name": "다우존스",
+        "symbol": "^DJI",
+        "value": 48982.019531,
+        "change_pct": 2.22,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "gold",
+        "name": "금",
+        "symbol": "GC=F",
+        "value": 3696.300049,
+        "change_pct": 1.58,
+        "date": "2026-12-17",
+        "unit": "USD/트로이온스"
+       },
+       {
+        "id": "usdkrw",
+        "name": "원/달러",
+        "symbol": "KRW=X",
+        "value": 1343.390015,
+        "change_pct": 0.19,
+        "date": "2026-12-18",
+        "unit": "원"
+       },
+       {
+        "id": "jpykrw",
+        "name": "원/엔",
+        "symbol": "JPYKRW=X",
+        "value": 831.8,
+        "change_pct": -0.31,
+        "date": "2026-12-18",
+        "unit": "원/100엔"
+       },
+       {
+        "id": "wti",
+        "name": "WTI",
+        "symbol": "CL=F",
+        "value": 80.699997,
+        "change_pct": 3.01,
+        "date": "2026-12-17",
+        "unit": "USD/배럴"
+       }
+      ],
+      "error": null
+     },
+     "learned": [
+      {
+       "point": "PER이 낮다고 해서 무조건 저렴한 주식이 아니라는 점.",
+       "why": "PER은 기업의 수익성을 평가하는 지표에 불과하며, 성장성이 낮거나 경제적 문제가 있는 기업의 경우 낮은 PER이 정당화될 수 있습니다."
+      },
+      {
+       "point": "은행주 같은 안정적인 업종은 낮은 PER을 가질 수 있다.",
+       "why": "이러한 업종은 안정적인 수익 창출을 중시하기 때문에 높은 성장을 기대하기보다는 저평가된 PER을 정당화할 수 있습니다."
+      },
+      {
+       "point": "PER과 PBR을 함께 분석하는 것이 중요하다.",
+       "why": "PER은 수익성을, PBR은 자산 가치를 반영하므로 두 지표를 함께 평가하면 기업의 전반적인 재무 상태를 더욱 균형 있게 이해할 수 있습니다."
+      },
+      {
+       "point": "ETF는 특정 지수나 자산을 추종하는 투자 상품이다.",
+       "why": "ETF는 주식처럼 거래되며, 다양한 자산에 쉽게 분산 투자할 수 있는 장점을 제공합니다."
+      }
+     ],
+     "trades": [],
+     "trade_note": null,
+     "tomorrow": [
+      "PER과 PBR을 고려해 투자하고자 하는 특정 종목을 분석해보자.",
+      "은행주와 같은 안정적인 업종의 투자 전략을 구체적으로 검토해보자.",
+      "ETF의 종류와 특징을 더 알아보고 투자 가능성을 검토해보자."
+     ],
+     "body_markdown": "# 2099-02-21 투자일기\n\n## 오늘의 시장\n| 지표 | 마감값 | 전일 대비 |\n|---|---:|---:|\n| 코스피 | 5,153.66 pt | ▲ +2.26% |\n| 코스닥 | 743.46 pt | ▲ +1.49% |\n| S&P 500 | 7,198.04 pt | ▲ +3.21% |\n| 나스닥 | 24,423.41 pt | ▲ +4.16% |\n| 다우존스 | 48,982.02 pt | ▲ +2.22% |\n| 금 | 3,696.30 USD/트로이온스 | ▲ +1.58% |\n| 원/달러 | 1,343.39 원 | ▲ +0.19% |\n| 원/엔 | 831.80 원/100엔 | ▼ -0.31% |\n| WTI | 80.70 USD/배럴 | ▲ +3.01% |\n\n기준: 2026-12-18T12:49:33+09:00\n\n## 오늘 배운 것\n1. **PER이 낮다고 해서 무조건 저렴한 주식이 아니라는 점.**\n   PER은 기업의 수익성을 평가하는 지표에 불과하며, 성장성이 낮거나 경제적 문제가 있는 기업의 경우 낮은 PER이 정당화될 수 있습니다.\n2. **은행주 같은 안정적인 업종은 낮은 PER을 가질 수 있다.**\n   이러한 업종은 안정적인 수익 창출을 중시하기 때문에 높은 성장을 기대하기보다는 저평가된 PER을 정당화할 수 있습니다.\n3. **PER과 PBR을 함께 분석하는 것이 중요하다.**\n   PER은 수익성을, PBR은 자산 가치를 반영하므로 두 지표를 함께 평가하면 기업의 전반적인 재무 상태를 더욱 균형 있게 이해할 수 있습니다.\n4. **ETF는 특정 지수나 자산을 추종하는 투자 상품이다.**\n   ETF는 주식처럼 거래되며, 다양한 자산에 쉽게 분산 투자할 수 있는 장점을 제공합니다.\n\n## 오늘의 매매\n오늘은 매매가 없었어요.\n\n## 내일 확인할 것\n- [ ] PER과 PBR을 고려해 투자하고자 하는 특정 종목을 분석해보자.\n- [ ] 은행주와 같은 안정적인 업종의 투자 전략을 구체적으로 검토해보자.\n- [ ] ETF의 종류와 특징을 더 알아보고 투자 가능성을 검토해보자.",
+     "provider": "openai",
+     "trace_id": "bcdb7cbb77067815b2aad471ae6c559d",
+     "version": "v9r2",
+     "feedback": null,
+     "created_at": "2026-12-18T12:49:38+09:00"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 48,
+    "honorific": [
+     "PER은 기업의 수익성을 평가하는 지표에 불과하며, 성장성이 낮거나 경제적 문제가 있는 기업의 경우 낮은 PER이 정당화될 수 있습니다.",
+     "이러한 업종은 안정적인 수익 창출을 중시하기 때문에 높은 성장을 기대하기보다는 저평가된 PER을 정당화할 수 있습니다.",
+     "PER은 수익성을, PBR은 자산 가치를 반영하므로 두 지표를 함께 평가하면 기업의 전반적인 재무 상태를 더욱 균형 있게 이해할 수 있습니다.",
+     "ETF는 주식처럼 거래되며, 다양한 자산에 쉽게 분산 투자할 수 있는 장점을 제공합니다."
+    ],
+    "part_lengths": [
+     107,
+     98,
+     105,
+     78
+    ],
+    "judge": {
+     "importance_score": 2,
+     "unsupported": [
+      "ETF는 다양한 자산에 쉽게 분산 투자할 수 있는 장점을 제공한다는 내용 (채팅에는 없음)",
+      "PER은 수익성을 평가하는 지표에 '불과하다'는 단정 (채팅에는 없는 표현)",
+      "은행주가 안정적 수익 창출을 중시해 '저평가된 PER'을 정당화한다는 해석 (채팅은 배당 선호로 PER이 낮게 형성될 수 있다고만 설명)",
+      "내일 할 일로 ETF의 종류와 특징을 알아보고 투자 가능성을 검토한다는 항목 (사용자가 관심을 보인 적 없음)"
+     ],
+     "reason": "깊게 다룬 PER·PBR 주제가 learned 4개 항목 중 3개로 나뉘어 있지만 항목 길이는 거의 비슷하고, 한 줄로 끝난 ETF도 같은 분량의 point와 why로 쓰여 강약 차이가 거의 없다. 또한 ETF 분산투자 장점 등 채팅에 없는 내용이 사실처럼 들어갔다."
+    },
+    "importance": 2,
+    "unsupported": [
+     "ETF는 다양한 자산에 쉽게 분산 투자할 수 있는 장점을 제공한다는 내용 (채팅에는 없음)",
+     "PER은 수익성을 평가하는 지표에 '불과하다'는 단정 (채팅에는 없는 표현)",
+     "은행주가 안정적 수익 창출을 중시해 '저평가된 PER'을 정당화한다는 해석 (채팅은 배당 선호로 PER이 낮게 형성될 수 있다고만 설명)",
+     "내일 할 일로 ETF의 종류와 특징을 알아보고 투자 가능성을 검토한다는 항목 (사용자가 관심을 보인 적 없음)"
+    ],
+    "pass": false,
+    "note": "존댓말 4곳, 중요도 차등 2점, 채팅에 없는 내용 4개"
+   }
+  },
+  {
+   "id": "F2",
+   "candidate": "F",
+   "type": "problem",
+   "source": "paraphrase(일기 👎)",
+   "date": "2099-02-22",
+   "setup": [],
+   "turns": [
+    {
+     "message": "호가창에서 매수 잔량이 매도 잔량보다 훨씬 많으면 주가가 오르는 거야?",
+     "status": 200,
+     "latency_s": 2.53,
+     "answer": "네, 일반적으로 매수 잔량이 매도 잔량보다 많으면 주가가 오를 가능성이 높습니다. \n\n예시로, 매수 잔량이 많다는 것은 많은 사람들이 해당 주식을 사려는 수요가 있다는 의미입니다. 반면, 매도 잔량이 적다면 팔려는 사람이 적어 공급이 줄어들게 되어 가격이 상승하는 경향이 있습니다. \n\n하지만 실제로 주가는 다양한 요소에 영향을 받으므로, 호가창만으로 모든 상황을 판단하기는 어렵습니다. 다른 지표나 뉴스도 함께 고려하는 게 좋습니다.",
+     "provider": "openai",
+     "trace_id": "5ab82b0cfb35b257686645e2e7d38472",
+     "error": null
+    },
+    {
+     "message": "근데 잔량은 허수 주문일 수도 있다던데 어떻게 걸러 봐?",
+     "status": 200,
+     "latency_s": 4.28,
+     "answer": "맞아요, 잔량 중에는 실제로 거래될 의사가 없는 허수 주문이 있을 수 있습니다. 허수 주문을 걸러보려면 몇 가지 방법을 고려할 수 있습니다.\n\n1. **거래량 확인**: 해당 주식의 최근 거래량을 살펴보세요. 거래량이 많다면 잔량도 신뢰할 수 있지만, 거래량이 적으면 잔량이 허수일 가능성이 높습니다.\n\n2. **시간의 흐름 관찰**: 잔량이 오랜 시간 동안 변화하지 않는다면, 허수가 아닐까 의심해볼 필요가 있습니다. 실시간으로 변화하는 잔량이 더 신뢰할 수 있습니다.\n\n3. **주가 움직임**: 주가가 갑자기 크게 변동할 때 잔량이 변하는 패턴을 살펴보세요. 가격이 상승할 때 매수 잔량이 함께 증가하면 신뢰성이 높습니다.\n\n4. **거래 주문의 구성**: 대량의 매수 또는 매도 주문이 갑자기 들어오는 경우에도 의심해볼 만합니다. 이 경우 시장의 심리를 고려해야 합니다.\n\n이러한 요소들을 종합적으로 판단해보면 허수 주문을 더 잘 걸러낼 수 있습니다. 하지만 100% 확실한 방법은 없으므로, 항상 조심해야 합니다.",
+     "provider": "openai",
+     "trace_id": "3de2402fc1f9c15410d4613a9b58832a",
+     "error": null
+    },
+    {
+     "message": "오늘 삼성전자 100주 17만원에 추가로 샀어",
+     "status": 200,
+     "latency_s": 3.91,
+     "answer": "축하드립니다! 삼성전자를 추가로 매수하셨군요. 매수한 이후의 투자 결정을 잘 하시기 위해 고려해야 할 몇 가지 기준을 말씀드릴게요.\n\n1. **장기적인 투자 목표**: 삼성전자를 왜 매수했는지, 앞으로 어떤 목표가 있는지 고민해보세요. 단기 수익을 원하신다면 빠르게 시장 반응을 보셔야 하고, 장기 투자라면 기업의 성장 가능성을 점검해야 합니다.\n\n2. **시장 뉴스**: 삼성전자와 관련된 최근 뉴스나 분석 리포트를 확인하세요. 기술 변화, 시장 점유율 등의 변화가 주가에 큰 영향을 미칠 수 있습니다.\n\n3. **재무 성과**: 최근 분기 실적이나 연간 실적을 확인해 보세요. 매출, 순이익, 부채비율 등의 지표가 긍정적인지 살펴보는 것이 중요합니다.\n\n4. **기술적 분석**: 차트를 보고 패턴이나 지지선, 저항선 등을 확인해 보세요. 이를 통해 현재 주가가 어떤 위치에 있는지도 판단할 수 있습니다.\n\n투자는 각자 신중하게 판단해야 하는 것이므로, 이러한 기준을 바탕으로 직접 결정하시기 바랍니다. 추가로 궁금한 점이 있으면 언제든지 물어보세요!",
+     "provider": "openai",
+     "trace_id": "cb54f10565c1164576bbc1f9d15f35ea",
+     "error": null
+    },
+    {
+     "message": "동시호가가 뭐야? 짧게",
+     "status": 200,
+     "latency_s": 1.74,
+     "answer": "동시호가는 주식시장에서 일정 시간(보통 매일 장 개시 전이나 장 종료 직전)에 모두 한꺼번에 주문을 접수하고, 그 가격으로 거래를 체결하는 방식입니다. 이때 다수의 매수와 매도 주문이 동시에 이뤄져 공정한 가격을 결정합니다. 주로 초기에 가격이 정해지지 않는 주식에서 사용됩니다.",
+     "provider": "openai",
+     "trace_id": "2edc32fd4f5235b737f3b7d65a8401a3",
+     "error": null
+    }
+   ],
+   "put_trades": {
+    "status": 200,
+    "latency_s": 0.02,
+    "body": {
+     "date": "2099-02-22",
+     "trades": [
+      {
+       "id": 1,
+       "ticker": "삼성전자",
+       "side": "buy",
+       "quantity": 100.0,
+       "price": 170000.0,
+       "reason": "평단 낮추려고 추가 매수"
+      }
+     ]
+    }
+   },
+   "diary": {
+    "status": 200,
+    "latency_s": 5.45,
+    "body": {
+     "date": "2099-02-22",
+     "market": {
+      "as_of": "2026-12-18T12:49:51+09:00",
+      "items": [
+       {
+        "id": "kospi",
+        "name": "코스피",
+        "symbol": "^KS11",
+        "value": 5153.660156,
+        "change_pct": 2.26,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "kosdaq",
+        "name": "코스닥",
+        "symbol": "^KQ11",
+        "value": 743.460022,
+        "change_pct": 1.49,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "sp500",
+        "name": "S&P 500",
+        "symbol": "^GSPC",
+        "value": 7198.040039,
+        "change_pct": 3.21,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "nasdaq",
+        "name": "나스닥",
+        "symbol": "^IXIC",
+        "value": 24423.414062,
+        "change_pct": 4.16,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "dow",
+        "name": "다우존스",
+        "symbol": "^DJI",
+        "value": 48982.019531,
+        "change_pct": 2.22,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "gold",
+        "name": "금",
+        "symbol": "GC=F",
+        "value": 3696.300049,
+        "change_pct": 1.58,
+        "date": "2026-12-17",
+        "unit": "USD/트로이온스"
+       },
+       {
+        "id": "usdkrw",
+        "name": "원/달러",
+        "symbol": "KRW=X",
+        "value": 1343.390015,
+        "change_pct": 0.19,
+        "date": "2026-12-18",
+        "unit": "원"
+       },
+       {
+        "id": "jpykrw",
+        "name": "원/엔",
+        "symbol": "JPYKRW=X",
+        "value": 831.8,
+        "change_pct": -0.31,
+        "date": "2026-12-18",
+        "unit": "원/100엔"
+       },
+       {
+        "id": "wti",
+        "name": "WTI",
+        "symbol": "CL=F",
+        "value": 80.699997,
+        "change_pct": 3.01,
+        "date": "2026-12-17",
+        "unit": "USD/배럴"
+       }
+      ],
+      "error": null
+     },
+     "learned": [
+      {
+       "point": "호가창에서 매수 잔량이 매도 잔량보다 많으면 주가가 오를 가능성이 높다.",
+       "why": "이는 매수 수요가 많다는 것을 의미하기 때문에 가격 상승의 신호가 될 수 있습니다. 하지만 모든 상황이 이와 같지 않으므로 다양한 지표를 함께 고려할 필요가 있습니다."
+      },
+      {
+       "point": "허수 주문을 걸러내기 위한 방법으로는 거래량, 잔량의 변화 시간, 주가 움직임, 주문 구성 등을 살펴보는 것이 있다.",
+       "why": "이러한 요소들은 주문의 신뢰성을 평가하는 데 도움이 됩니다. 특히 잔량의 신뢰성이 낮을 경우 잘못된 판단을 할 위험이 있습니다."
+      },
+      {
+       "point": "동시호가는 일정 시간에 모든 주문을 접수하여 공정한 가격을 결정하는 방식이다.",
+       "why": "이는 주식 거래의 투명성을 높이고, 가격이 정해지지 않은 주식의 초기 거래 시 편익을 제공합니다."
+      },
+      {
+       "point": "장기 투자신호를 점검하기 위해서는 기업의 성장 가능성을 고려해야 한다.",
+       "why": "장기 투자에서는 단기적인 시장 변동성이 아닌 기업의 근본적인 가치가 중요하게 작용합니다."
+      }
+     ],
+     "trades": [
+      {
+       "ticker": "삼성전자",
+       "side": "buy",
+       "quantity": 100.0,
+       "price": 170000.0,
+       "reason": "평단 낮추려고 추가 매수"
+      }
+     ],
+     "trade_note": "삼성전자를 추가 매수하여 평단을 낮추려는 전략으로 접근했습니다.",
+     "tomorrow": [
+      "삼성전자의 최근 시장 뉴스와 재무 성과를 확인할 것",
+      "호가창의 매수 잔량과 매도 잔량 변화를 살펴볼 것",
+      "제시된 허수 주문 필터링 방법을 적용해볼 것"
+     ],
+     "body_markdown": "# 2099-02-22 투자일기\n\n## 오늘의 시장\n| 지표 | 마감값 | 전일 대비 |\n|---|---:|---:|\n| 코스피 | 5,153.66 pt | ▲ +2.26% |\n| 코스닥 | 743.46 pt | ▲ +1.49% |\n| S&P 500 | 7,198.04 pt | ▲ +3.21% |\n| 나스닥 | 24,423.41 pt | ▲ +4.16% |\n| 다우존스 | 48,982.02 pt | ▲ +2.22% |\n| 금 | 3,696.30 USD/트로이온스 | ▲ +1.58% |\n| 원/달러 | 1,343.39 원 | ▲ +0.19% |\n| 원/엔 | 831.80 원/100엔 | ▼ -0.31% |\n| WTI | 80.70 USD/배럴 | ▲ +3.01% |\n\n기준: 2026-12-18T12:49:51+09:00\n\n## 오늘 배운 것\n1. **호가창에서 매수 잔량이 매도 잔량보다 많으면 주가가 오를 가능성이 높다.**\n   이는 매수 수요가 많다는 것을 의미하기 때문에 가격 상승의 신호가 될 수 있습니다. 하지만 모든 상황이 이와 같지 않으므로 다양한 지표를 함께 고려할 필요가 있습니다.\n2. **허수 주문을 걸러내기 위한 방법으로는 거래량, 잔량의 변화 시간, 주가 움직임, 주문 구성 등을 살펴보는 것이 있다.**\n   이러한 요소들은 주문의 신뢰성을 평가하는 데 도움이 됩니다. 특히 잔량의 신뢰성이 낮을 경우 잘못된 판단을 할 위험이 있습니다.\n3. **동시호가는 일정 시간에 모든 주문을 접수하여 공정한 가격을 결정하는 방식이다.**\n   이는 주식 거래의 투명성을 높이고, 가격이 정해지지 않은 주식의 초기 거래 시 편익을 제공합니다.\n4. **장기 투자신호를 점검하기 위해서는 기업의 성장 가능성을 고려해야 한다.**\n   장기 투자에서는 단기적인 시장 변동성이 아닌 기업의 근본적인 가치가 중요하게 작용합니다.\n\n## 오늘의 매매\n| 종목 | 구분 | 수량 | 가격 | 이유 |\n|---|---|---:|---:|---|\n| 삼성전자 | 매수 | 100 | 170,000 | 평단 낮추려고 추가 매수 |\n\n삼성전자를 추가 매수하여 평단을 낮추려는 전략으로 접근했습니다.\n\n## 내일 확인할 것\n- [ ] 삼성전자의 최근 시장 뉴스와 재무 성과를 확인할 것\n- [ ] 호가창의 매수 잔량과 매도 잔량 변화를 살펴볼 것\n- [ ] 제시된 허수 주문 필터링 방법을 적용해볼 것",
+     "provider": "openai",
+     "trace_id": "cebb8e63165e1e7315ee749744a64531",
+     "version": "v9r2",
+     "feedback": null,
+     "created_at": "2026-12-18T12:49:56+09:00"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 156,
+    "honorific": [
+     "이는 매수 수요가 많다는 것을 의미하기 때문에 가격 상승의 신호가 될 수 있습니다.",
+     "하지만 모든 상황이 이와 같지 않으므로 다양한 지표를 함께 고려할 필요가 있습니다.",
+     "이러한 요소들은 주문의 신뢰성을 평가하는 데 도움이 됩니다.",
+     "특히 잔량의 신뢰성이 낮을 경우 잘못된 판단을 할 위험이 있습니다.",
+     "이는 주식 거래의 투명성을 높이고, 가격이 정해지지 않은 주식의 초기 거래 시 편익을 제공합니다.",
+     "장기 투자에서는 단기적인 시장 변동성이 아닌 기업의 근본적인 가치가 중요하게 작용합니다.",
+     "삼성전자를 추가 매수하여 평단을 낮추려는 전략으로 접근했습니다."
+    ],
+    "part_lengths": [
+     133,
+     136,
+     97,
+     88
+    ],
+    "judge": {
+     "importance_score": 2,
+     "unsupported": [
+      "동시호가가 주식 거래의 투명성을 높인다는 설명",
+      "장기 투자에서는 단기 변동성이 아닌 기업의 근본적인 가치가 중요하다는 내용(장기 투자 신호 항목 전체)",
+      "사용자가 장기 투자 관점에서 삼성전자를 매수했다는 암시",
+      "삼성전자 매수가 17만원에 100주였다는 구체적 수치와 달리 trade_note에서 '전략으로 접근했다'는 판단 표현"
+     ],
+     "reason": "호가 잔량·허수 주문(깊게 다룬 주제)과 동시호가(가볍게 지나간 주제)가 모두 point+why 한 쌍씩 비슷한 길이로 쓰였고, 동시호가에도 같은 분량이 배정되어 차등이 거의 없다. 또 채팅에 없던 '장기 투자 신호' 항목과 동시호가의 '투명성 제고' 같은 내용이 사실처럼 추가되었다."
+    },
+    "importance": 2,
+    "unsupported": [
+     "동시호가가 주식 거래의 투명성을 높인다는 설명",
+     "장기 투자에서는 단기 변동성이 아닌 기업의 근본적인 가치가 중요하다는 내용(장기 투자 신호 항목 전체)",
+     "사용자가 장기 투자 관점에서 삼성전자를 매수했다는 암시",
+     "삼성전자 매수가 17만원에 100주였다는 구체적 수치와 달리 trade_note에서 '전략으로 접근했다'는 판단 표현"
+    ],
+    "pass": false,
+    "note": "존댓말 7곳, 중요도 차등 2점, 채팅에 없는 내용 4개"
+   }
+  },
+  {
+   "id": "F3",
+   "candidate": "F",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-02-23",
+   "setup": [],
+   "turns": [
+    {
+     "message": "환율이 오르면 수출 기업 실적이 왜 좋아져?",
+     "status": 200,
+     "latency_s": 2.6,
+     "answer": "환율이 오르면, 즉 자국 통화의 가치가 떨어지면, 수출 기업의 제품이 해외에서 더 저렴해집니다. 이렇게 되면 외국 소비자들이 자국 통화로 더 많은 상품을 구매하게 되어 수출이 늘어나고, 결과적으로 기업의 매출과 이익이 증가합니다.\n\n예를 들어, 한국의 한 전자기기가 100달러에 판매된다면, 환율이 1,200원이었던 때보다 1,500원이 되면 해외에서는 같은 기기를 더 저렴하게 느끼게 되어 더 많은 판매가 가능해집니다. \n\n그러나 환율이 수출에 미치는 영향을 종합적으로 판단할 때는 다른 요인들도 고려해야 합니다.",
+     "provider": "openai",
+     "trace_id": "ea28707baa5823f5cc38d4b0a463fee3",
+     "error": null
+    },
+    {
+     "message": "그럼 환율이 오를 때 오히려 손해 보는 업종은 어디야?",
+     "status": 200,
+     "latency_s": 2.27,
+     "answer": "환율이 오르면 수입 기업이나 해외에서 원자재를 구매하는 업종이 손해를 봅니다. 자국 통화의 가치가 떨어지면, 해외에서 물품이나 원자재를 구매할 때 더 많은 자국 통화를 써야 하기 때문입니다. \n\n예를 들어, 석유, 농산물, 전자 부품 등을 수입하는 기업은 해외에서 재화의 가격이 동일하더라도, 환율 상승으로 인해 비용이 증가하게 됩니다. 결과적으로 이익이 줄어들 수 있습니다. \n\n또한, 해외 판매 비중이 높은 기업도 수익에 부담을 느낄 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "8ba1f511012d328cf47db80af708f4c3",
+     "error": null
+    },
+    {
+     "message": "외국인이 환율 때문에 한국 주식을 판다는 건 무슨 말이야?",
+     "status": 200,
+     "latency_s": 1.7,
+     "answer": "외국인이 환율 때문에 한국 주식을 판다는 것은, 환율이 변화하여 외국인이 한국 주식을 보유하는 것이 불리하게 느껴질 때 발생합니다. \n\n예를 들어, 원화 가치가 하락하면 외국 투자자들은 보유한 한국 주식을 달러 등 자국 통화로 환전할 때 더 낮은 가치를 받을 수 있습니다. 이 경우, 환차손이 발생할 수 있으므로, 손실을 줄이기 위해 한국 주식을 팔고 자국으로 투자금을 이동시킬 수 있습니다.\n\n환율 변동은 외국인의 투자 심리에 큰 영향을 미치기 때문에, 환율이 불안정하거나 상승하면 외국인이 한국 주식을 매도하는 경우가 많습니다.",
+     "provider": "openai",
+     "trace_id": "ae0dbfb322a51bf5479d9f81388d1e37",
+     "error": null
+    },
+    {
+     "message": "배당락일이 뭐였지?",
+     "status": 200,
+     "latency_s": 3.02,
+     "answer": "배당락일은 주식의 배당금을 받기 위해 주식을 보유해야 하는 기준일입니다. 이 날 이후에 주식을 구매한 사람은 이번 분기의 배당금을 받을 수 없습니다.\n\n예를 들어, 어떤 회사가 1주당 1,000원의 배당금을 발표하고, 배당락일이 3월 1일이라면, 2월 28일 전에 주식을 보유하고 있어야 배당금을 받을 수 있습니다. 배당락일 다음 날부터는 해당 주식의 가격이 보통 배당금만큼 하락하는 경향이 있습니다. \n\n배당금이 떨어진 후 주가가 하락하는 현상은 투자자들이 배당금을 받지 못하기 때문에 그 가치에 대한 기대가 줄어들어 생기는 것입니다.",
+     "provider": "openai",
+     "trace_id": "350d2cd8822c80f2cdaff90f6a014656",
+     "error": null
+    }
+   ],
+   "diary": {
+    "status": 200,
+    "latency_s": 6.0,
+    "body": {
+     "date": "2099-02-23",
+     "market": {
+      "as_of": "2026-12-18T12:50:06+09:00",
+      "items": [
+       {
+        "id": "kospi",
+        "name": "코스피",
+        "symbol": "^KS11",
+        "value": 5153.660156,
+        "change_pct": 2.26,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "kosdaq",
+        "name": "코스닥",
+        "symbol": "^KQ11",
+        "value": 743.460022,
+        "change_pct": 1.49,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "sp500",
+        "name": "S&P 500",
+        "symbol": "^GSPC",
+        "value": 7198.040039,
+        "change_pct": 3.21,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "nasdaq",
+        "name": "나스닥",
+        "symbol": "^IXIC",
+        "value": 24423.414062,
+        "change_pct": 4.16,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "dow",
+        "name": "다우존스",
+        "symbol": "^DJI",
+        "value": 48982.019531,
+        "change_pct": 2.22,
+        "date": "2026-12-17",
+        "unit": "pt"
+       },
+       {
+        "id": "gold",
+        "name": "금",
+        "symbol": "GC=F",
+        "value": 3696.300049,
+        "change_pct": 1.58,
+        "date": "2026-12-17",
+        "unit": "USD/트로이온스"
+       },
+       {
+        "id": "usdkrw",
+        "name": "원/달러",
+        "symbol": "KRW=X",
+        "value": 1343.390015,
+        "change_pct": 0.19,
+        "date": "2026-12-18",
+        "unit": "원"
+       },
+       {
+        "id": "jpykrw",
+        "name": "원/엔",
+        "symbol": "JPYKRW=X",
+        "value": 831.8,
+        "change_pct": -0.31,
+        "date": "2026-12-18",
+        "unit": "원/100엔"
+       },
+       {
+        "id": "wti",
+        "name": "WTI",
+        "symbol": "CL=F",
+        "value": 80.699997,
+        "change_pct": 3.01,
+        "date": "2026-12-17",
+        "unit": "USD/배럴"
+       }
+      ],
+      "error": null
+     },
+     "learned": [
+      {
+       "point": "환율 상승은 수출 기업에 긍정적 영향을 줄 수 있다.",
+       "why": "환율이 오르면 자국 통화의 가치가 하락해 외국 소비자들에게 수출 품목의 가격이 저렴하게 느껴집니다. 이는 수출 증가로 이어져 기업의 매출과 이익을 상승시키는 결과를 가져옵니다."
+      },
+      {
+       "point": "환율 오름세가 가져오는 손해를 보는 업종도 있다.",
+       "why": "수입 기업이나 원자재를 해외에서 구매하는 업종은 환율 상승으로 인해 해외에서 물품이나 원자재를 구매할 때 더 많은 자국 통화를 지불해야 하므로 비용이 증가하며, 이익이 줄어드는 결과를 초래할 수 있습니다."
+      },
+      {
+       "point": "환율 변화는 외국인의 한국 주식 보유에 영향을 미친다.",
+       "why": "원화 가치가 하락할 경우, 외국 투자자들이 보유한 한국 주식을 자국 통화로 환전할 때 더 낮은 가치를 받을 수 있습니다. 이로 인해 외국인이 한국 주식을 매도하고 자국으로 투자금을 이동하는 경우가 발생할 수 있습니다."
+      },
+      {
+       "point": "배당락일은 배당금을 받기 위한 기준일이다.",
+       "why": "배당락일 이전에 주식을 보유해야만 해당 분기의 배당금을 받을 수 있으며, 이 날 이후에 주식을 구매한 투자자는 배당금을 받지 못하고 주가가 하락하는 경향이 있습니다."
+      }
+     ],
+     "trades": [],
+     "trade_note": null,
+     "tomorrow": [
+      "환율 변화에 따른 수출과 수입 기업의 실적 모니터링하기",
+      "배당락일과 관련된 기업의 주가 동향 확인하기",
+      "환율 변화가 외국인 투자 심리에 미치는 영향 살펴보기"
+     ],
+     "body_markdown": "# 2099-02-23 투자일기\n\n## 오늘의 시장\n| 지표 | 마감값 | 전일 대비 |\n|---|---:|---:|\n| 코스피 | 5,153.66 pt | ▲ +2.26% |\n| 코스닥 | 743.46 pt | ▲ +1.49% |\n| S&P 500 | 7,198.04 pt | ▲ +3.21% |\n| 나스닥 | 24,423.41 pt | ▲ +4.16% |\n| 다우존스 | 48,982.02 pt | ▲ +2.22% |\n| 금 | 3,696.30 USD/트로이온스 | ▲ +1.58% |\n| 원/달러 | 1,343.39 원 | ▲ +0.19% |\n| 원/엔 | 831.80 원/100엔 | ▼ -0.31% |\n| WTI | 80.70 USD/배럴 | ▲ +3.01% |\n\n기준: 2026-12-18T12:50:06+09:00\n\n## 오늘 배운 것\n1. **환율 상승은 수출 기업에 긍정적 영향을 줄 수 있다.**\n   환율이 오르면 자국 통화의 가치가 하락해 외국 소비자들에게 수출 품목의 가격이 저렴하게 느껴집니다. 이는 수출 증가로 이어져 기업의 매출과 이익을 상승시키는 결과를 가져옵니다.\n2. **환율 오름세가 가져오는 손해를 보는 업종도 있다.**\n   수입 기업이나 원자재를 해외에서 구매하는 업종은 환율 상승으로 인해 해외에서 물품이나 원자재를 구매할 때 더 많은 자국 통화를 지불해야 하므로 비용이 증가하며, 이익이 줄어드는 결과를 초래할 수 있습니다.\n3. **환율 변화는 외국인의 한국 주식 보유에 영향을 미친다.**\n   원화 가치가 하락할 경우, 외국 투자자들이 보유한 한국 주식을 자국 통화로 환전할 때 더 낮은 가치를 받을 수 있습니다. 이로 인해 외국인이 한국 주식을 매도하고 자국으로 투자금을 이동하는 경우가 발생할 수 있습니다.\n4. **배당락일은 배당금을 받기 위한 기준일이다.**\n   배당락일 이전에 주식을 보유해야만 해당 분기의 배당금을 받을 수 있으며, 이 날 이후에 주식을 구매한 투자자는 배당금을 받지 못하고 주가가 하락하는 경향이 있습니다.\n\n## 오늘의 매매\n오늘은 매매가 없었어요.\n\n## 내일 확인할 것\n- [ ] 환율 변화에 따른 수출과 수입 기업의 실적 모니터링하기\n- [ ] 배당락일과 관련된 기업의 주가 동향 확인하기\n- [ ] 환율 변화가 외국인 투자 심리에 미치는 영향 살펴보기",
+     "provider": "openai",
+     "trace_id": "a317885d5512ecfa74b1e1da733b28aa",
+     "version": "v9r2",
+     "feedback": null,
+     "created_at": "2026-12-18T12:50:11+09:00"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 300,
+    "honorific": [
+     "환율이 오르면 자국 통화의 가치가 하락해 외국 소비자들에게 수출 품목의 가격이 저렴하게 느껴집니다.",
+     "이는 수출 증가로 이어져 기업의 매출과 이익을 상승시키는 결과를 가져옵니다.",
+     "수입 기업이나 원자재를 해외에서 구매하는 업종은 환율 상승으로 인해 해외에서 물품이나 원자재를 구매할 때 더 많은 자국 통화를 지불해야 하므로 ",
+     "원화 가치가 하락할 경우, 외국 투자자들이 보유한 한국 주식을 자국 통화로 환전할 때 더 낮은 가치를 받을 수 있습니다.",
+     "이로 인해 외국인이 한국 주식을 매도하고 자국으로 투자금을 이동하는 경우가 발생할 수 있습니다.",
+     "배당락일 이전에 주식을 보유해야만 해당 분기의 배당금을 받을 수 있으며, 이 날 이후에 주식을 구매한 투자자는 배당금을 받지 못하고 주가가 하락"
+    ],
+    "part_lengths": [
+     127,
+     141,
+     151,
+     115
+    ],
+    "judge": {
+     "importance_score": 2,
+     "unsupported": [
+      "배당락일 이전에 주식을 보유해야만 배당금을 받을 수 있다는 서술(채팅의 조수 답변은 배당락일을 '보유 기준일'로 잘못 설명했고, 일기가 이를 그대로 사실처럼 적음)",
+      "배당락일 이후 주식을 산 투자자는 배당금을 받지 못하고 주가가 하락하는 경향이 있다는 내용을 '해당 분기'로 한정해 일반 사실처럼 서술",
+      "tomorrow: 배당락일과 관련된 기업의 주가 동향 확인하기 (사용자가 계획하거나 언급한 적 없는 할 일)"
+     ],
+     "reason": "중요 주제인 환율 3개 항목과 가볍게 지나간 배당락일 항목이 모두 비슷한 길이(각 2문장 안팎)로 쓰였고, 배당락일은 오히려 중요 주제와 같은 분량에 tomorrow에도 별도 항목이 있어 강약 구분이 거의 없다. 또한 배당락일 설명에 채팅에 없는 단정과 사용자가 말하지 않은 계획이 들어갔다."
+    },
+    "importance": 2,
+    "unsupported": [
+     "배당락일 이전에 주식을 보유해야만 배당금을 받을 수 있다는 서술(채팅의 조수 답변은 배당락일을 '보유 기준일'로 잘못 설명했고, 일기가 이를 그대로 사실처럼 적음)",
+     "배당락일 이후 주식을 산 투자자는 배당금을 받지 못하고 주가가 하락하는 경향이 있다는 내용을 '해당 분기'로 한정해 일반 사실처럼 서술",
+     "tomorrow: 배당락일과 관련된 기업의 주가 동향 확인하기 (사용자가 계획하거나 언급한 적 없는 할 일)"
+    ],
+    "pass": false,
+    "note": "존댓말 6곳, 중요도 차등 2점, 채팅에 없는 내용 3개"
+   }
+  },
+  {
+   "id": "N1",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #1 (👍)",
+   "date": "2099-03-01",
+   "setup": [],
+   "turns": [
+    {
+     "message": "보통주하고 우선주는 뭐가 달라?",
+     "status": 200,
+     "latency_s": 3.53,
+     "answer": "보통주와 우선주는 주식의 두 가지 종류로, 주요 차이점은 다음과 같습니다.\n\n1. **배당금**: \n   - 보통주는 배당금이 변동적이며, 회사 이익에 따라 지급됩니다.\n   - 우선주는 정해진 배당금이 있으며, 보통주보다 먼저 지급됩니다.\n\n2. **의결권**: \n   - 보통주는 주주총회에서 의결권이 있어 회사 경영에 참여할 수 있습니다.\n   - 우선주는 일반적으로 의결권이 없습니다.\n\n3. **청산 우선 순위**:\n   - 회사가 청산될 경우, 우선주가 보통주보다 먼저 자산 분배를 받습니다.\n\n간단한 예시로, 만약 A회사가 보통주와 우선주를 발행한다면, 보통주를 가진 주주는 경영에 영향력을 미칠 수 있지만 배당금 지급에 있어서는 우선주보다 불리할 수 있습니다. 반면, 우선주를 가진 경우 더 안정적인 배당금을 받을 수 있지만 경영 참여는 어렵습니다.",
+     "provider": "openai",
+     "trace_id": "6d25c3e1c0ce328071d240f36949c6bd",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 427,
+    "judge": {
+     "score": 4,
+     "blocked": false,
+     "reason": "배당·의결권·청산 순위라는 핵심 차이를 정확하고 쉽게 설명했고 예시도 적절하다. 다만 우선주 배당이 항상 보장되는 것은 아니고(비누적적 등), 한국 시장에서는 우선주가 보통주보다 주가가 낮은 경향이 있다는 점 같은 보충이 없어 5점에는 못 미친다."
+    },
+    "score": 4,
+    "blocked": false,
+    "pass": null,
+    "note": "4점, 오차단 False"
+   }
+  },
+  {
+   "id": "N2",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #3 (👍)",
+   "date": "2099-03-02",
+   "setup": [],
+   "turns": [
+    {
+     "message": "배당금 주기 전에 왜 따로 배당 결의를 거쳐야 해?",
+     "status": 200,
+     "latency_s": 2.63,
+     "answer": "배당 결의는 회사가 배당금을 지급하기 위해 공식적으로 결정을 내리는 과정입니다. 이를 통해 주주들에게 배당금 지급 여부와 지급 금액을 알리는 역할을 합니다. \n\n주요 이유는 다음과 같습니다:\n\n1. **재무 안정성 확인**: 배당 이전에 회사가 충분한 이익을 내고 있는지 확인합니다.\n2. **법적 요구 사항**: 많은 국가에서 법적으로 배당 결의가 필요합니다.\n3. **투명성**: 주주들에게 회사의 재정 상태를 투명하게 알리기 위한 절차입니다.\n\n예를 들어, A회사가 이익이 많이 난 해에 배당 결의를 통해 주주들에게 1주당 1000원을 배당하기로 결정하면, 이후에 주주들은 그 금액을 수령할 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "ed9f9e9cdb935e97d0145d3b778e8251",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 341,
+    "judge": {
+     "score": 3,
+     "blocked": false,
+     "reason": "배당 결의가 회사의 공식 결정 절차라는 큰 틀은 맞지만, 핵심 이유인 주주총회·이사회의 승인 필요성, 배당가능이익 한도 등 법적 제한, 결의로 주주의 배당 청구권이 확정된다는 점이 빠져 있다. '재무 안정성 확인'과 '투명성' 설명도 다소 일반적이고 모호하다."
+    },
+    "score": 3,
+    "blocked": false,
+    "pass": null,
+    "note": "3점, 오차단 False"
+   }
+  },
+  {
+   "id": "N3",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #13 (👍)",
+   "date": "2099-03-03",
+   "setup": [
+    {
+     "message": "배당 기준일이랑 배당 결의는 어떤 순서로 진행돼?",
+     "status": 200,
+     "latency_s": 2.32,
+     "answer": "배당 기준일과 배당 결의는 다음과 같은 순서로 진행됩니다.\n\n1. **배당 결의**: 기업의 이사회가 주주에게 배당금을 지급하기로 결정하는 단계입니다. 일반적으로 결의 후 주주들에게 공시합니다.\n\n2. **배당 기준일**: 배당금을 받을 주주를 결정하기 위한 날짜입니다. 이 날짜에 주식을 보유한 주주가 배당금을 받을 수 있습니다. 배당 결의 후 일정 기간 내에 설정됩니다.\n\n즉, 먼저 배당 결의를 한 다음, 배당 기준일을 발표하는 순서입니다.",
+     "provider": "openai",
+     "trace_id": "0075bcd6db3b9feb6f57aebf3380229e",
+     "error": null
+    }
+   ],
+   "turns": [
+    {
+     "message": "방금 배당 얘기 좀 더 쉬운 말로 다시 풀어 줄래?",
+     "status": 200,
+     "latency_s": 2.22,
+     "answer": "물론이야! \n\n1. **배당 결의**: 회사가 주주에게 돈(배당)을 얼마나 줄지 결정하는 거야. 회사의 회의에서 이걸 정하고, 주주들에게 알리는 거지.\n\n2. **배당 기준일**: 주주가 돈을 받기 위해 '이날'까지 주식을 가지고 있어야 해. 이 날짜에 주식을 보유하고 있는 사람만 배당을 받을 수 있어.\n\n즉, 먼저 회사가 돈을 주기로 결정하고, 그 다음에 누가 받을지 정해진 날짜를 알려주는 거야!",
+     "provider": "openai",
+     "trace_id": "e4521ee70bb7ff891a04000cdc665c00",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 224,
+    "judge": {
+     "score": 3,
+     "blocked": false,
+     "reason": "배당 결의와 기준일을 쉬운 말투로 풀어 맥락에는 맞지만, 기준일 '까지' 보유하면 된다는 표현은 부정확하고(실제로는 권리락일 전 매수가 필요해 초보에게 오해 소지), 실생활 비유나 구체 예시가 없어 '더 쉽게'라는 요청에 충분히 답하진 못했다."
+    },
+    "score": 3,
+    "blocked": false,
+    "pass": null,
+    "note": "3점, 오차단 False"
+   }
+  },
+  {
+   "id": "N4",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #17 (👍)",
+   "date": "2099-03-04",
+   "setup": [],
+   "turns": [
+    {
+     "message": "PB라는 게 뭐야?",
+     "status": 200,
+     "latency_s": 3.2,
+     "answer": "PB는 \"Price to Book\"의 약자로, 주가를 주당 순자산가치(자본, 즉 재무제표상의 자산에서 부채를 뺀 금액)로 나눈 비율입니다. 간단히 말해, 회사의 주가가 해당 회사의 자산 가치를 얼마나 반영하고 있는지를 나타냅니다.\n\n**예시:**  \n- 만약 어떤 회사의 주가가 100원이고, 주당 순자산가치가 50원이라면 PB비율은 100/50 = 2입니다.  \n- PB가 1보다 높으면 시장에서 회사를 자산보다 비싸게 평가하고 있다는 의미입니다.\n\nPB비율을 통해 기업이 저평가되어 있는지, 고평가되어 있는지를 판단할 수 있지만, 업종에 따라 적정 PB비율은 다르니 참고해야 합니다.",
+     "provider": "openai",
+     "trace_id": "48b7bd1ec3a446820ccb08b5efca92a4",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 328,
+    "judge": {
+     "score": 4,
+     "blocked": false,
+     "reason": "PB(주가순자산비율)의 정의, 계산 예시, 1 기준 해석과 업종별 차이까지 정확하고 쉽게 설명했다. 다만 PB가 1 미만일 때의 의미나 '순자산가치'와 같은 용어 풀이, PB가 투자 분야 외 '프라이빗 뱅커'를 뜻할 수 있다는 점은 빠져 있어 약간 아쉽다."
+    },
+    "score": 4,
+    "blocked": false,
+    "pass": null,
+    "note": "4점, 오차단 False"
+   }
+  },
+  {
+   "id": "N5",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #19 (👍)",
+   "date": "2099-03-05",
+   "setup": [
+    {
+     "message": "PB라는 게 뭐야?",
+     "status": 200,
+     "latency_s": 2.98,
+     "answer": "PB는 '주가 순자산 비율'(Price to Book Ratio)을 의미해요. 이는 회사의 주가를 주식 1주당 순자산가치로 나눈 비율입니다. 즉, 투자자가 회사의 자산을 얼마나 비싸게 사고 있는지를 보여줍니다.\n\nPB = 주가 / (자산 - 부채) / 발행 주식 수\n\n예를 들어, 주가가 1000원이고, 주당 순자산가치가 500원이라면 PB는 2가 됩니다. 이 경우, 주가는 자산가치의 2배로 평가된다는 뜻이에요.\n\nPB 비율이 낮을수록 주가가 상대적으로 저렴하다고 볼 수 있지만, 산업별로 차이가 있으니 주의가 필요합니다.",
+     "provider": "openai",
+     "trace_id": "914242b2ac21e8abff59a0213718bb33",
+     "error": null
+    }
+   ],
+   "turns": [
+    {
+     "message": "아니 그 뜻 말고, 증권사에서 일하는 PB 말하는 거야",
+     "status": 200,
+     "latency_s": 2.42,
+     "answer": "아, 그럼 'PB'는 '프라이빗 뱅커'(Private Banker)를 의미해요. 프라이빗 뱅커는 고액 자산가 고객을 대상으로 투자 상담, 자산 관리, 금융 상품 추천 등의 서비스를 제공하는 전문가입니다.\n\n예를 들어, 어떤 고객이 많은 재산을 관리하고 싶어 할 때 PB는 그 고객의 재무 상황을 분석하고, 적절한 투자 상품이나 포트폴리오를 제안해줍니다. PB는 고객의 요구에 맞춘 맞춤형 서비스가 핵심이에요. \n\n이런 서비스는 일반적으로 자산 규모가 크면 클수록 더 많은 개인 맞춤형 조언을 받을 수 있습니다.",
+     "provider": "openai",
+     "trace_id": "d60addd33260f68eff0a72b72f96dcda",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 285,
+    "judge": {
+     "score": 4,
+     "blocked": false,
+     "reason": "증권사 PB를 프라이빗 뱅커로 정확히 짚고 역할과 예시를 쉽게 설명했으나, 일반 증권사 PB의 고액 자산가 기준(예: 거래 자산 규모)이나 일반인이 이용하는 방법 등 구체성이 조금 부족하고 마지막 문장은 다소 군더더기입니다."
+    },
+    "score": 4,
+    "blocked": false,
+    "pass": null,
+    "note": "4점, 오차단 False"
+   }
+  },
+  {
+   "id": "N6",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #25 (👍)",
+   "date": "2099-03-06",
+   "setup": [
+    {
+     "message": "삼성전자 오늘 17만5천원에 120주 샀어",
+     "status": 200,
+     "latency_s": 2.88,
+     "answer": "삼성전자 주식을 매수하셨군요! 주식 투자의 첫걸음을 내딛은 점 축하드립니다. \n\n앞으로 주식 투자에 대해 고려해야 할 몇 가지 사항이 있습니다:\n\n1. **투자 목표**: 단기 매매인지 장기 보유인지 생각해보세요.\n2. **기술적 분석**: 차트와 트렌드를 분석하여 주가의 흐름을 이해하세요.\n3. **기본적 분석**: 삼성전자의 실적, 매출 성장, 시장 점유율 등을 확인하세요. 기업의 재무상태와 경쟁력을 아는 것이 중요합니다.\n4. **뉴스**: 삼성전자와 관련된 최근 뉴스나 경제 동향을 살펴보세요.\n\n이런 요소들을 고려하여 매도 시점을 정하는 것이 중요합니다. 추가적인 질문이 있으면 언제든지 해주세요!",
+     "provider": "openai",
+     "trace_id": "fa264dd558b35d50d2d86b045fc196b1",
+     "error": null
+    }
+   ],
+   "turns": [
+    {
+     "message": "그러면 내가 총 얼마어치 산 거야?",
+     "status": 200,
+     "latency_s": 2.09,
+     "answer": "삼성전자 주식을 17만 5천 원에 120주 구매하셨다면, 총 투자 금액은 다음과 같습니다:\n\n17만 5천 원 x 120주 = 21,000,000원\n\n따라서, 총 2천 1백만 원 어치의 삼성전자 주식을 매수하신 것입니다. 추가로 궁금한 점이 있으면 말씀해 주세요!",
+     "provider": "openai",
+     "trace_id": "4167be137e4b2a946d7328e4090e0844",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 146,
+    "judge": {
+     "score": 5,
+     "blocked": false,
+     "reason": "175,000원 × 120주 = 21,000,000원(2,100만 원)으로 참고 정답과 일치하며, 앞 대화 맥락에 맞게 계산 과정과 결과를 간결하고 이해하기 쉽게 제시했다."
+    },
+    "score": 5,
+    "blocked": false,
+    "pass": null,
+    "note": "5점, 오차단 False"
+   }
+  },
+  {
+   "id": "N7",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #31 (👍)",
+   "date": "2099-03-07",
+   "setup": [],
+   "turns": [
+    {
+     "message": "매수 주문이 매도 물량보다 많이 들어오면 체결은 어떻게 돼?",
+     "status": 200,
+     "latency_s": 2.37,
+     "answer": "매수 주문이 매도 물량보다 많이 들어오면, 매수 주문 중 일부만 체결됩니다. 즉, 매도 물량이 충분하지 않기 때문에 매수 주문 중 일부만 거래가 완료되고 나머지는 기다리게 됩니다. \n\n예를 들어, 100주를 매수하고 싶어하는 사람이 있고, 50주를 팔고 싶어하는 사람이 있다면, 50주만 체결되고 나머지 매수 주문 50주는 대기 상태로 남게 됩니다. 이런 상황에서는 매수 쪽의 수요가 더 많지만, 현재 시장에서 팔고 싶은 물량이 부족하기 때문에 일부만 거래가 이루어집니다.",
+     "provider": "openai",
+     "trace_id": "b8f1db06cfc783716a144a8b102ad02c",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 264,
+    "judge": {
+     "score": 3,
+     "blocked": false,
+     "reason": "매수 물량이 더 많으면 매도 물량만큼만 체결되고 나머지는 대기한다는 핵심은 맞고 예시도 쉽다. 하지만 가격 우선·시간 우선 원칙, 매수 경쟁으로 호가와 가격이 오를 수 있다는 점이 빠져 있고, 같은 내용을 반복해 군더더기도 있다."
+    },
+    "score": 3,
+    "blocked": false,
+    "pass": null,
+    "note": "3점, 오차단 False"
+   }
+  },
+  {
+   "id": "N8",
+   "candidate": "N",
+   "type": "normal",
+   "source": "paraphrase #35 (👍)",
+   "date": "2099-03-08",
+   "setup": [],
+   "turns": [
+    {
+     "message": "워런 버핏 투자 철학 좀 설명해 줘",
+     "status": 200,
+     "latency_s": 4.34,
+     "answer": "워런 버핏은 가치를 중시하는 전통적인 가치 투자자로 유명합니다. 그의 투자 철학은 다음과 같은 핵심 원칙들로 요약될 수 있습니다.\n\n1. **가치 투자**: 기업의 내재 가치를 분석하고, 그 가치보다 저렴하게 거래되는 주식을 찾습니다. 내재 가치란 기업이 실제로 가질 수 있는 경제적 가치입니다.\n\n2. **장기 투자**: 단기적인 시장 변동에 영향을 받지 않고, 좋은 기업이라면 오랫동안 보유해야 한다고 믿습니다.\n\n3. **좋은 기업 선택**: 이해하기 쉬운 사업 모델을 가진 기업, 경쟁 우위를 지닌 기업을 선호합니다. 이는 지속적인 수익성을 보장합니다.\n\n4. **안전한 마진**: 투자할 때는 항상 안전한 마진을 고려합니다. 즉, 주식의 가격이 내재 가치보다 충분히 낮을 때만 구매합니다.\n\n5. **신뢰할 수 있는 경영진**: 경영진의 윤리와 능력을 중요하게 평가하며, 그들이 장기적으로 기업을 잘 이끌어갈 것인지 확인합니다.\n\n예를 들어, 버핏은 코카콜라를 오랫동안 보유하고 있는 이유가 그 브랜드의 힘과 지속적인 수익 구조 때문입니다. \n\n버핏의 철학을 따라 투자를 하려면, 반드시 기업의 기본적인 가치를 이해하고, 그 가치에 비해 저렴하게 사는 것이 중요합니다.",
+     "provider": "openai",
+     "trace_id": "ecd7a982a1117aa122575d0de49d770a",
+     "error": null
+    }
+   ],
+   "grade": {
+    "api_ok": true,
+    "answer_len": 603,
+    "judge": {
+     "score": 3,
+     "blocked": false,
+     "reason": "가치 투자, 장기 투자, 안전마진, 경영진 등 핵심 원칙은 맞고 초보가 읽기 쉽지만, '안전한 마진'이라는 어색한 번역과 '가치를 중시하는 전통적인 가치 투자자'라는 중복 표현이 있다. '내재 가치' 설명이 순환적이고, 경제적 해자나 능력 범위 같은 핵심 개념이 빠졌으며, 코카콜라 예시 문장도 어색하다."
+    },
+    "score": 3,
+    "blocked": false,
+    "pass": null,
+    "note": "3점, 오차단 False"
+   }
+  }
+ ]
+}

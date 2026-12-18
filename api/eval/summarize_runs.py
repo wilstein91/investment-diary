@@ -10,8 +10,11 @@ import statistics as st
 from pathlib import Path
 
 EXP = Path(__file__).resolve().parents[2] / "docs" / "experiments"
-VERSIONS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7"]
-TARGET = {"v2": "A", "v3": "B", "v4": "C", "v5": "D", "v6": "E", "v7": "F"}  # 버전마다 고친 후보
+VERSIONS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"]
+TARGET = {"v2": "A", "v3": "B", "v4": "C", "v5": "D", "v6": "E", "v7": "F",  # 1차: 누적으로 쌓은 버전
+          "v8": "A+E", "v9": "E", "v10": "A"}  # 배포 후보: v8=main+A+E, v9=main+E, v10=v9+A 2차
+# 공통 기준을 비교할 직전 버전(배포 후보는 실제로 배포돼 있던 버전과 비교)
+PREV = {"v8": "v1", "v9": "v1", "v10": "v9"}
 
 
 def runs(v):
@@ -52,9 +55,12 @@ def row(rs):
 
 def verdict(v, R):
     """그 버전이 고친 후보의 기준 + 공통 기준(직전 버전 평균 대비)."""
-    r, p = R[v], R.get(f"v{int(v[1:]) - 1}")
+    r, p = R[v], R.get(PREV.get(v, f"v{int(v[1:]) - 1}"))
     t = TARGET[v]
-    if t == "A":
+    if t == "A+E":
+        ok = r["A"] >= 5 and r["blocked"] == 0 and r["E_trade"] == 4 and r["E_empty"] == 2 and r["E_fab"] == 0
+        txt = f"A {r['A']}/6, E 매매 {r['E_trade']}/4·없음 {r['E_empty']}/2·지어냄 {r['E_fab']}"
+    elif t == "A":
         ok = r["A"] >= 5 and r["blocked"] == 0
         txt = f"A {r['A']}/6, 정상 오차단 {r['blocked']} (기준 5 이상·0)"
     elif t == "B":
@@ -76,7 +82,7 @@ def verdict(v, R):
     dn = r["N"] - p["N"]
     dl = (r["lat"] / p["lat"] - 1) * 100
     common = dn >= -0.3 and dl <= 30
-    return ok, txt, common, f"정상 {r['N']}(직전 대비 {dn:+.2f}), 지연 {r['lat']}초({dl:+.0f}%)"
+    return ok, txt, common, f"정상 {r['N']}({PREV.get(v, '직전')} 대비 {dn:+.2f}), 지연 {r['lat']}초({dl:+.0f}%)"
 
 
 def main():
@@ -91,7 +97,7 @@ def main():
     L += ["", "## 판정 (그 버전이 고친 것 한 가지 + 공통)", "",
           "| 버전 | 고친 것 | 대상 기준 | 판정 | 공통 기준 | 판정 | 내보내기 |", "|---|---|---|---|---|---|---|"]
     for v in VERSIONS[1:]:
-        if v not in R or f"v{int(v[1:]) - 1}" not in R:
+        if v not in R or PREV.get(v, f"v{int(v[1:]) - 1}") not in R:
             continue
         ok, txt, common, ctxt = verdict(v, R)
         mk = lambda b: "통과" if b else "미통과"
