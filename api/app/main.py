@@ -19,7 +19,7 @@ from app import llm, observability, prompts
 from app.config import app_version, check_date, now_iso
 from app.db import ChatMessage, Diary, DiaryArchive, Trade, get_session, init_db
 from app.diary import (build_body_markdown, clean_diary_parts, clean_trades, diary_user_content,
-                       missing_question_for, trade_parse_user_content)
+                       missing_question_for, trade_parse_user_content, trade_suggest_user_content)
 from app.market import fetch_market, market_for_chat, market_text_for_chat
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -208,6 +208,37 @@ def parse_trades(body: TradeParseIn):
                               task="trade-parse", json_mode=True, trace=t)
         except llm.AllProvidersFailed as exc:
             log.warning("매매 정리 모델 모두 실패: %s", exc)
+            t.finish({"error": exc.errors}, None, "all")
+            raise HTTPException(503, LLM_FAILED)
+        trades = clean_trades(result.data.get("trades"))
+        question = result.data.get("missing_question")
+        question = str(question).strip() if question not in (None, "") else None
+        if trades and question is None:
+            question = missing_question_for(trades)
+        if not trades:
+            question = None
+        out = {"trades": trades, "missing_question": question}
+        t.finish(out, result.provider, result.fallback_from)
+    return out
+
+
+@app.get("/api/trades/suggest")
+def suggest_trades(date: str | None = None, session: Session = Depends(get_session)):
+    """그날 채팅에서 사용자가 말한 매매를 찾아 표 초안을 만든다. 저장하지 않는다."""
+    d = day(date)
+    # 사용자 말만 본다(조수가 든 예시 매매를 실제 매매로 착각하지 않게)
+    said = [m.content for m in session.exec(
+        select(ChatMessage).where(ChatMessage.date == d, ChatMessage.role == "user").order_by(ChatMessage.id))]
+    if not said:  # 그날 대화가 없으면 AI 를 부르지 않는다
+        return {"trades": [], "missing_question": None}
+
+    with observability.trace("trade-suggest", d, {"date": d, "user_message_count": len(said)}) as t:
+        try:
+            result = llm.call(prompts.TRADE_SUGGEST_SYSTEM,
+                              [{"role": "user", "content": trade_suggest_user_content(d, said)}],
+                              task="trade-suggest", json_mode=True, trace=t)
+        except llm.AllProvidersFailed as exc:
+            log.warning("매매 초안 모델 모두 실패: %s", exc)
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
         trades = clean_trades(result.data.get("trades"))

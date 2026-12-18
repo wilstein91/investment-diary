@@ -51,6 +51,7 @@ type Diary = {
 | POST | `/api/feedback` | `{ target: "chat" \| "diary", target_id: number \| string, value: 1 \| 0, comment? }` | `{ ok: true }` (chat은 메시지 id, diary는 날짜) |
 | GET | `/api/trades?date=` | — | `{ date, trades: Trade[] }` |
 | POST | `/api/trades/parse` | `{ date?, text }` | `{ trades: Trade[], missing_question: string \| null }` — AI가 말을 표로 정리. **저장 안 함**. 빈 칸이 있으면 되물을 문장을 준다. "매매 없어요"면 `trades: []` |
+| GET | `/api/trades/suggest?date=` | — | `{ trades: Trade[], missing_question: string \| null }` — 그날 채팅에서 사용자가 말한 매매로 만든 표 초안. **저장 안 함**. 매매가 없으면 `trades: []`. 말하지 않은 칸은 null(지어내지 않음), 빈 칸이 있으면 되물을 문장 |
 | PUT | `/api/trades` | `{ date, trades: Trade[] }` | `{ date, trades: Trade[] }` — 그날 매매를 통째로 바꿔 저장 |
 | GET | `/api/market?date=` | — | `Market` (Market Lab에 못 닿으면 `items: []`, `error: "시장 데이터를 가져오지 못했어요"`) |
 | GET | `/api/diaries` | — | `{ diaries: { date: string; title: string }[] }` — 쓴 날만 최신순. title은 배운 것 첫 줄 |
@@ -60,14 +61,14 @@ type Diary = {
 | GET | `/api/diaries/{date}/archives` | — | `{ archives: Diary[] }` 최신순 |
 
 ## 일기 쓰기 흐름 (화면)
-1. "오늘 일기 쓰기" → 화면이 "오늘 매매 있었어요?"를 보여 주고 글 입력을 받는다.
+1. "오늘 일기 쓰기" → 먼저 `GET /api/trades/suggest`. 표가 있으면 "대화에서 찾은 매매예요. 맞나요?"와 함께 편집 가능한 표(빈 칸이 있으면 그 칸만 되묻기)를 보여 주고 3으로 간다. 없거나 실패하면 "오늘 매매 있었어요?"를 보여 주고 글 입력을 받는다.
 2. `POST /api/trades/parse` → 표(입력 칸에서 고치기·행 추가·삭제 가능)와 `missing_question`이 있으면 그 질문을 보여 주고 답을 다시 parse에 보낸다(이전 표 + 새 답을 합쳐 보냄).
 3. "저장" → `PUT /api/trades`.
 4. `POST /api/diaries/{date}/generate {mode:"new"}` → 409면 세 가지 선택 창 → 고른 mode로 다시 호출.
 5. 일기 화면: 맨 위 시장 머리말(상승 빨강·하락 파랑, 전일 대비 %) → 오늘 배운 것 → 매매 표와 이유 → 내일 확인할 것 → 👍/👎(👎면 이유 한 줄 입력).
 
 ## Langfuse 기록 규칙 (서버)
-- 트레이스 이름: `chat-turn`, `trade-parse`, `diary-generate`.
+- 트레이스 이름: `chat-turn`, `trade-parse`, `trade-suggest`, `diary-generate`.
 - 모든 트레이스에 `user_id="hyunjoon"`, `session_id=<날짜>`, `version=<APP_VERSION>`, metadata `{provider, fallback_from}`.
 - 👍/👎는 해당 trace_id에 점수 `user-feedback`(1/0)와 comment로 붙인다.
 - Langfuse 키가 비어 있으면 기록만 건너뛰고 앱은 정상 동작한다.

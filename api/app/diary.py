@@ -85,6 +85,14 @@ def trade_parse_user_content(text: str, previous: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def trade_suggest_user_content(date: str, said: list[str]) -> str:
+    """매매 초안 때 AI 에게 보낼 그날 사용자 말 목록(번호를 붙여 순서를 알 수 있게)."""
+    lines = [f"[날짜] {date}", "", "[오늘 사용자가 채팅에서 한 말]"]
+    for i, text in enumerate(said, 1):
+        lines.append(f"{i}. {text if len(text) <= 1000 else text[:1000] + ' …(생략)'}")
+    return "\n".join(lines)
+
+
 def json_dumps(value) -> str:
     return json.dumps(value, ensure_ascii=False)
 
