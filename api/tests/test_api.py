@@ -83,6 +83,34 @@ def test_unavailable_openai_skips_to_next(monkeypatch):
     assert result.provider == "claude-cli" and result.fallback_from == "openai"
 
 
+def test_openai_chat_uses_bigger_model_only_for_chat(monkeypatch):
+    """채팅 답만 큰 모델(생각 단계 끔), 매매 정리·일기 같은 JSON 작업은 기존 모델 그대로."""
+    import openai
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    monkeypatch.setenv("OPENAI_MODEL", "gpt-4o-mini")
+    monkeypatch.delenv("OPENAI_CHAT_MODEL", raising=False)
+    sent = []
+
+    class FakeCompletions:
+        def create(self, **kw):
+            sent.append(kw)
+            msg = type("M", (), {"content": '{"trades": []}'})()
+            return type("R", (), {"choices": [type("C", (), {"message": msg})()], "usage": None})()
+
+    class FakeClient:
+        def __init__(self, **kw):
+            self.chat = type("Chat", (), {"completions": FakeCompletions()})()
+
+    monkeypatch.setattr(openai, "OpenAI", FakeClient)
+    use_providers(monkeypatch, llm.OpenAIProvider())
+    chat = llm.call("sys", [{"role": "user", "content": "질문"}], task="chat-turn")
+    parse = llm.call("sys", [{"role": "user", "content": "샀어"}], task="trade-parse", json_mode=True)
+    assert sent[0]["model"] == "gpt-6-luna" and sent[0]["reasoning_effort"] == "none"
+    assert sent[1]["model"] == "gpt-4o-mini" and "reasoning_effort" not in sent[1]
+    assert chat.model == "gpt-6-luna" and parse.model == "gpt-4o-mini"
+
+
 def test_all_fail_is_503_and_nothing_saved(client, monkeypatch):
     use_providers(monkeypatch, FailingProvider("openai"), FailingProvider("claude-cli"), FailingProvider("codex-cli"))
     r = client.post("/api/chat", json={"date": DAY, "message": "질문"})

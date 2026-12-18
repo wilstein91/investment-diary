@@ -36,7 +36,7 @@ uv run pytest
 테스트는 진짜 AI 대신 가짜 응답(`LLM_FAKE=1`)을 써서 비용이 들지 않습니다.
 
 ## AI 예비 순서
-1. OpenAI API (`OPENAI_API_KEY`, `OPENAI_MODEL`)
+1. OpenAI API (`OPENAI_API_KEY`, `OPENAI_MODEL`, 채팅 답만 `OPENAI_CHAT_MODEL` — 비우면 gpt-6-luna)
 2. Claude 구독 — `claude` 프로그램을 비대화로 부릅니다(도구 사용 끔). 로그인이 만료되면 PowerShell에서 `claude auth login`.
 3. ChatGPT 구독 — `codex` 프로그램이 설치돼 있으면 부르고, 없으면 건너뜁니다.
 

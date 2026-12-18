@@ -91,6 +91,12 @@ class OpenAIProvider:
 
     def __init__(self):
         self.model = env("OPENAI_MODEL", "gpt-4o-mini")
+        # 채팅 답(chat-turn)만 더 큰 모델로: gpt-4o-mini 의 답이 얕다는 문제(C)를 고치려고 바꿈.
+        # 매매 정리·일기 같은 JSON 작업은 위 OPENAI_MODEL 그대로 쓴다.
+        self.chat_model = env("OPENAI_CHAT_MODEL", "gpt-6-luna")
+
+    def model_for(self, task: str) -> str:
+        return self.chat_model if task == "chat-turn" else self.model
 
     def available(self) -> bool:
         return bool(env("OPENAI_API_KEY"))
@@ -99,9 +105,12 @@ class OpenAIProvider:
         from openai import OpenAI
 
         client = OpenAI(api_key=env("OPENAI_API_KEY"), timeout=60, max_retries=1)
+        model = self.model_for(task)
         kwargs = {"response_format": {"type": "json_object"}} if json_mode else {}
+        if model.startswith(("gpt-5", "gpt-6")):
+            kwargs["reasoning_effort"] = "none"  # 생각 단계를 끄고 바로 답하게(지연을 gpt-4o-mini 수준으로)
         resp = client.chat.completions.create(
-            model=self.model,
+            model=model,
             messages=[{"role": "system", "content": system}, *messages],
             **kwargs,
         )
@@ -252,8 +261,9 @@ def call(system: str, messages: list[dict], *, task: str, json_mode: bool = Fals
             failed.append(p.name)
             continue
         msgs = list(messages)
+        model = p.model_for(task) if hasattr(p, "model_for") else p.model  # 작업마다 모델이 다를 수 있음(OpenAI)
         for attempt in range(2 if json_mode else 1):
-            gen_cm = trace.generation(p.name, p.model, [{"role": "system", "content": system}, *msgs]) \
+            gen_cm = trace.generation(p.name, model, [{"role": "system", "content": system}, *msgs]) \
                 if trace is not None else _null_generation()
             with gen_cm as gen:
                 try:
@@ -264,9 +274,9 @@ def call(system: str, messages: list[dict], *, task: str, json_mode: bool = Fals
                     break  # 이 경로는 포기하고 다음 경로로
                 gen.end(text, usage)
             if not json_mode:
-                return LLMResult(text, p.name, p.model, ",".join(failed) or None, None, errors)
+                return LLMResult(text, p.name, model, ",".join(failed) or None, None, errors)
             try:
-                return LLMResult(text, p.name, p.model, ",".join(failed) or None, parse_json_object(text), errors)
+                return LLMResult(text, p.name, model, ",".join(failed) or None, parse_json_object(text), errors)
             except (ValueError, json.JSONDecodeError) as exc:
                 errors.append(f"{p.name}: JSON 파싱 실패({attempt + 1}회): {exc}")
                 msgs = [*messages, {"role": "assistant", "content": text},
