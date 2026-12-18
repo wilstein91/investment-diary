@@ -301,16 +301,18 @@ def parse_trades(body: TradeParseIn):
 def suggest_trades(date: str | None = None, session: Session = Depends(get_session)):
     """그날 채팅에서 사용자가 말한 매매를 찾아 표 초안을 만든다. 저장하지 않는다."""
     d = day(date)
-    # 사용자 말만 본다(조수가 든 예시 매매를 실제 매매로 착각하지 않게)
-    said = [m.content for m in session.exec(
-        select(ChatMessage).where(ChatMessage.date == d, ChatMessage.role == "user").order_by(ChatMessage.id))]
-    if not said:  # 그날 대화가 없으면 AI 를 부르지 않는다
+    # 사용자 말을 보되, 조수 답은 전체가 아니라 마지막 질문 문장만 넣는다(v16, J 2차: 조수가 되물은 뒤
+    # "응 …"으로 답한 이유를 잇기 위해. 조수의 설명·예시 매매는 넣지 않아 착각·이유 버림을 막는다)
+    chat = [(m.role, m.content) for m in session.exec(
+        select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id))]
+    user_count = sum(1 for role, _ in chat if role == "user")
+    if not user_count:  # 그날 대화가 없으면 AI 를 부르지 않는다
         return {"trades": [], "missing_question": None}
 
-    with observability.trace("trade-suggest", d, {"date": d, "user_message_count": len(said)}) as t:
+    with observability.trace("trade-suggest", d, {"date": d, "user_message_count": user_count}) as t:
         try:
             result = llm.call(prompts.TRADE_SUGGEST_SYSTEM,
-                              [{"role": "user", "content": trade_suggest_user_content(d, said)}],
+                              [{"role": "user", "content": trade_suggest_user_content(d, chat)}],
                               task="trade-suggest", json_mode=True, trace=t)
         except llm.AllProvidersFailed as exc:
             log.warning("매매 초안 모델 모두 실패: %s", exc)

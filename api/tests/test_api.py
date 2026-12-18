@@ -223,7 +223,91 @@ def test_trade_suggest_sends_only_user_messages(client, monkeypatch):
     client.post("/api/chat", json={"date": DAY, "message": "물타기가 뭐야?"})
     client.get("/api/trades/suggest", params={"date": DAY})
     assert seen["system"] == prompts.TRADE_SUGGEST_SYSTEM
+    # 가짜 답은 사용자 질문을 따옴표로 인용할 뿐 조수 질문이 아니고, 뒤따르는 사용자 말도 없어서 넣지 않는다
     assert "1. 물타기가 뭐야?" in seen["content"] and "가짜 응답" not in seen["content"]
+    assert "[조수 질문]" not in seen["content"]
+
+
+def suggest_input_for(client, monkeypatch, turns):
+    """(사용자 말, 조수 답) 순서의 하루 대화를 채팅으로 넣고, 미리 채우기가 AI 에 보낸 글을 돌려준다."""
+    answers = iter(a for _, a in turns)
+    seen = {}
+
+    class Scripted(llm.FakeProvider):
+        def complete(self, system, messages, json_mode, task):
+            if task == "chat-turn":
+                return next(answers), None
+            if task == "trade-suggest":
+                seen["content"] = messages[-1]["content"]
+            return super().complete(system, messages, json_mode, task)
+
+    use_providers(monkeypatch, Scripted())
+    for said, _ in turns:
+        client.post("/api/chat", json={"date": DAY, "message": said})
+    out = client.get("/api/trades/suggest", params={"date": DAY}).json()
+    return seen["content"].splitlines(), out
+
+
+def test_trade_suggest_adds_only_last_assistant_question(client, monkeypatch):
+    # v16(J 2차): 조수가 이유를 되물은 뒤 "응 …"으로 답한 경우 — 조수 답 중 마지막 질문 문장만 그 답 앞에 넣는다
+    lines, _ = suggest_input_for(client, monkeypatch, [
+        ("삼성전자 10주 18만원에 팔았어",
+         "손절은 손실을 줄이는 방법이에요. 평균 단가는 어떻게 되나요?\n\n어떤 이유로 손절하셨나요?"),
+        ("응 사자마자 내리니까 킹받아서", "그러셨군요. 다음엔 손절 기준을 정해 두면 좋아요."),
+    ])
+    assert lines[2:] == ["[오늘 사용자가 채팅에서 한 말]",
+                         "1. 삼성전자 10주 18만원에 팔았어",
+                         "   [조수 질문] 어떤 이유로 손절하셨나요?",
+                         "2. 응 사자마자 내리니까 킹받아서"]  # 설명·앞 질문·마지막 답(뒤에 사용자 말 없음)은 빠짐
+
+
+def test_trade_suggest_skips_assistant_answer_without_question(client, monkeypatch):
+    # v15 새 실패 ①: 조수가 이유를 묻지 않고 팁만 준 경우 — 조수 줄 없이 v14 와 같은 모양
+    lines, _ = suggest_input_for(client, monkeypatch, [
+        ("카카오 30주 4만2천원에 팔았어", "손절 뒤에는 감정을 정리하는 게 중요해요. 4.2만원 근처 지지선도 참고해 보세요."),
+        ("ㅇㅇ 사자마자 미끄러지니까 열받아서", "충분히 그럴 수 있어요."),
+    ])
+    assert lines[3:] == ["1. 카카오 30주 4만2천원에 팔았어", "2. ㅇㅇ 사자마자 미끄러지니까 열받아서"]
+
+
+def test_trade_suggest_keeps_user_reason_after_lecture(client, monkeypatch):
+    # v15 새 실패 ②: 첫 메시지에 이유까지 말했는데 조수가 훈계식으로 답한 경우 — 훈계 본문은 넣지 않는다
+    lecture = "충동적인 매수는 위험해요. 분할 매수를 권해요. 예를 들어 현대차를 25만원에 10주 샀다면 평균 단가는 이렇게 됩니다."
+    lines, _ = suggest_input_for(client, monkeypatch, [
+        ("SK하이닉스 5주 샀어 실적 발표 보고 확신 들어서", lecture + " 다음엔 분할 매수도 고려해 보시겠어요?"),
+        ("알겠어", "좋아요."),
+    ])
+    content = "\n".join(lines)
+    assert "1. SK하이닉스 5주 샀어 실적 발표 보고 확신 들어서" in lines
+    assert "현대차" not in content and "충동적인" not in content
+    assert "   [조수 질문] 다음엔 분할 매수도 고려해 보시겠어요?" in lines
+
+
+def test_trade_suggest_ignores_trade_words_in_assistant_question(client, monkeypatch):
+    # 조수 질문에 '샀'이 있어도 매매를 만들지 않는다(가짜 모드는 [조수 질문] 줄을 보지 않는 것으로 흉내)
+    lines, out = suggest_input_for(client, monkeypatch, [
+        ("물타기가 뭐야", "평균 단가를 낮추는 방법이에요. 예를 들어 현대차를 10주 더 샀다면 어떻게 될까요?"),
+        ("그렇구나", "네."),
+    ])
+    assert "   [조수 질문] 예를 들어 현대차를 10주 더 샀다면 어떻게 될까요?" in lines
+    assert out == {"trades": [], "missing_question": None}
+
+
+def test_last_question_picks_last_real_question():
+    from app.diary import SUGGEST_QUESTION_LIMIT, last_question
+    assert last_question("설명입니다. 수량은요? 어떤 이유로 **사셨나요?** 😊") == "어떤 이유로 **사셨나요?"
+    assert last_question("4.2만원에 사셨나요?") == "4.2만원에 사셨나요?"  # 숫자 사이 점은 문장 끝이 아님
+    assert last_question("'물타기가 뭐야?'에 대한 설명입니다.") is None  # 인용한 질문은 조수 질문이 아님
+    assert last_question("질문이 없는 설명입니다.") is None
+    long_q = "가" * (SUGGEST_QUESTION_LIMIT + 50) + "?"
+    assert len(last_question(long_q)) == SUGGEST_QUESTION_LIMIT + 1  # 뒷부분(물음표 쪽)만 남김
+
+
+def test_trade_suggest_prompt_links_reason_to_context():
+    system = prompts.TRADE_SUGGEST_SYSTEM
+    assert "조수 질문에서는 매매도 이유도 만들지 않는다" in system
+    assert "조수의 말과 상관없이 버리지 않는다" in system
+    assert "직전 매매와 이어 판단한다" in system
 
 
 def test_trade_prompts_extract_raw_reason():

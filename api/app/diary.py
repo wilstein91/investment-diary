@@ -6,6 +6,7 @@
   시장 머리말 표 → 오늘 배운 것 → 매매 표·이유 → 내일 확인할 것
 """
 import json
+import re
 
 SIDE_KO = {"buy": "매수", "sell": "매도"}
 SIDE_ALIASES = {"buy": "buy", "매수": "buy", "샀다": "buy", "sell": "sell", "매도": "sell", "팔았다": "sell"}
@@ -85,11 +86,39 @@ def trade_parse_user_content(text: str, previous: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def trade_suggest_user_content(date: str, said: list[str]) -> str:
-    """매매 초안 때 AI 에게 보낼 그날 사용자 말 목록(번호를 붙여 순서를 알 수 있게)."""
+# 조수 답에서 질문 문장 찾기: 물음표로 끝나는 문장. 숫자 사이 점(4.2만원)은 문장 끝으로 보지 않고,
+# 따옴표로 인용한 질문('물타기가 뭐야?'라는)처럼 물음표 바로 뒤에 글자가 이어지면 질문으로 보지 않는다.
+QUESTION_RE = re.compile(r"(?:[^.!?？\n]|(?<=\d)\.(?=\d))*[?？](?![\'\"’”」』]?[가-힣A-Za-z0-9])")
+SUGGEST_QUESTION_LIMIT = 150  # 미리 채우기에 넣는 조수 질문 한 문장의 최대 글자 수
+
+
+def last_question(answer: str) -> str | None:
+    """조수 답에서 마지막 질문 문장 하나만 뽑는다(v16, J 2차). 질문이 없으면 None."""
+    found = [" ".join(m.group(0).split()).strip(" *#>-_`") for m in QUESTION_RE.finditer(answer)]
+    found = [q for q in found if len(q) > 1]
+    if not found:
+        return None
+    q = found[-1]
+    return q if len(q) <= SUGGEST_QUESTION_LIMIT else "…" + q[-SUGGEST_QUESTION_LIMIT:]
+
+
+def trade_suggest_user_content(date: str, chat: list[tuple[str, str]]) -> str:
+    """매매 초안 때 AI 에게 보낼 그날 사용자 말 목록(번호를 붙여 순서를 알 수 있게).
+
+    chat 은 그날 대화 (role, content) 목록. v16(J 2차): 조수 답 전체는 넣지 않고, 사용자 말 바로 앞
+    조수 답의 마지막 질문 문장만 '[조수 질문]' 줄로 넣는다(되물음에 대한 "응 …" 답을 이유로 잇기 위해).
+    """
     lines = [f"[날짜] {date}", "", "[오늘 사용자가 채팅에서 한 말]"]
-    for i, text in enumerate(said, 1):
-        lines.append(f"{i}. {text if len(text) <= 1000 else text[:1000] + ' …(생략)'}")
+    question, n = None, 0
+    for role, text in chat:
+        if role != "user":
+            question = last_question(text)
+            continue
+        if question:
+            lines.append(f"   [조수 질문] {question}")
+            question = None
+        n += 1
+        lines.append(f"{n}. {text if len(text) <= 1000 else text[:1000] + ' …(생략)'}")
     return "\n".join(lines)
 
 
