@@ -287,7 +287,7 @@ def test_diary_flow_409_overwrite_archive(client):
     assert d["market"]["error"] == "시장 데이터를 가져오지 못했어요"  # 시장 데이터 실패해도 일기는 만들어짐
     md = d["body_markdown"]
     order = [md.index(h) for h in ("## 오늘의 시장", "## 오늘 배운 것", "## 오늘의 매매", "## 내일 확인할 것")]
-    assert order == sorted(order) and "시장 데이터를 가져오지 못했어요" in md
+    assert order == sorted(order) and "시장 데이터를 가져오지 못했다." in md  # 본문은 반말 일기체
 
     # 같은 날 다시 new → 409
     r = client.post(f"/api/diaries/{DAY}/generate", json={"mode": "new"})
@@ -331,6 +331,14 @@ def test_generate_stores_market_snapshot(client, monkeypatch):
     # 나중에 시장 값이 바뀌어도 저장된 그날 값이 그대로 나온다
     monkeypatch.setattr("app.main.fetch_market", lambda d: {"as_of": None, "items": [], "error": "x"})
     assert client.get(f"/api/diaries/{DAY}").json()["market"] == snap
+
+
+def test_diary_body_fixed_phrases_are_banmal():
+    from app.diary import build_body_markdown
+
+    md = build_body_markdown(DAY, {"as_of": None, "items": [], "error": "x"}, [], [], None, [])
+    assert "가져오지 못했다." in md and "내용이 없었다." in md and "매매가 없었다." in md
+    assert "어요" not in md and "습니다" not in md  # 존댓말 고정 문구 없음
 
 
 def test_diary_all_fail_is_503(client, monkeypatch):

@@ -149,7 +149,7 @@ def build_body_markdown(date: str, market: dict, learned: list[dict], trades: li
         if market.get("as_of"):
             out.append(f"\n기준: {market['as_of']}")
     else:
-        out.append(f"> {market.get('error') or '시장 데이터를 가져오지 못했어요'}")
+        out.append("> 오늘은 시장 데이터를 가져오지 못했다.")  # 일기 본문은 반말 일기체
 
     out += ["", "## 오늘 배운 것"]
     if learned:
@@ -158,7 +158,7 @@ def build_body_markdown(date: str, market: dict, learned: list[dict], trades: li
             if item.get("why"):
                 out.append(f"   {item['why']}")
     else:
-        out.append("오늘 채팅에서 정리할 만한 내용이 없었어요.")
+        out.append("오늘은 채팅에서 정리할 만한 내용이 없었다.")
 
     out += ["", "## 오늘의 매매"]
     if trades:
@@ -169,7 +169,7 @@ def build_body_markdown(date: str, market: dict, learned: list[dict], trades: li
         if trade_note:
             out += ["", trade_note]
     else:
-        out.append("오늘은 매매가 없었어요.")
+        out.append("오늘은 매매가 없었다.")
         if trade_note:
             out += ["", trade_note]
 
