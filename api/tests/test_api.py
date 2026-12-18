@@ -226,6 +226,13 @@ def test_trade_suggest_sends_only_user_messages(client, monkeypatch):
     assert "1. 물타기가 뭐야?" in seen["content"] and "가짜 응답" not in seen["content"]
 
 
+def test_trade_prompts_polish_reason():
+    # v13(G): 매매 정리·미리 채우기 둘 다 이유를 뜻은 두고 일기 문장으로 다듬고, 말하지 않은 이유는 만들지 않는다
+    for system in (prompts.TRADE_PARSE_SYSTEM, prompts.TRADE_SUGGEST_SYSTEM):
+        assert "뜻·사실을 바꾸지 않고" in system and "속어" in system
+        assert "말하지 않은 이유·근거" in system and "그 말을 짧게 옮긴다" not in system
+
+
 def test_trade_suggest_all_fail_is_503(client, monkeypatch):
     client.post("/api/chat", json={"date": DAY, "message": "오늘 삼성전자 샀어"})
     use_providers(monkeypatch, FailingProvider("openai"))
