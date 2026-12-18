@@ -90,12 +90,23 @@ def trade_parse_user_content(text: str, previous: list[dict]) -> str:
 # 따옴표로 인용한 질문('물타기가 뭐야?'라는)처럼 물음표 바로 뒤에 글자가 이어지면 질문으로 보지 않는다.
 QUESTION_RE = re.compile(r"(?:[^.!?？\n]|(?<=\d)\.(?=\d))*[?？](?![\'\"’”」』]?[가-힣A-Za-z0-9])")
 SUGGEST_QUESTION_LIMIT = 150  # 미리 채우기에 넣는 조수 질문 한 문장의 최대 글자 수
+# v16c(J 4차): 물음표 없이 부탁하는 말로 묻는 문장("…알려 주시면 정리해 둘게요.")도 질문으로 본다.
+# 문장 나누기는 QUESTION_RE 와 같은 예외(숫자 사이 점, 인용한 질문 뒤 물음표)를 지킨다.
+SENTENCE_RE = re.compile(r"(?:[^.!?？\n]|(?<=\d)\.(?=\d)|[?？](?=[\'\"’”」』]?[가-힣A-Za-z0-9]))+[.!?？]?")
+REQUEST_RE = re.compile(r"(?:알려|말씀해|말해|얘기해|이야기해|들려)\s?주(?:시|세|실|셔)|여쭤|여쭈|궁금(?:합니다|해요|하네요|한데요)")
 
 
 def last_question(answer: str) -> str | None:
-    """조수 답에서 마지막 질문 문장 하나만 뽑는다(v16, J 2차). 질문이 없으면 None."""
+    """조수 답에서 마지막 질문 문장 하나만 뽑는다(v16, J 2차). 질문이 없으면 None.
+
+    물음표 문장이 있으면 그중 마지막을 쓰고, 없으면 부탁형으로 묻는 마지막 문장을 쓴다(v16c).
+    """
     found = [" ".join(m.group(0).split()).strip(" *#>-_`") for m in QUESTION_RE.finditer(answer)]
     found = [q for q in found if len(q) > 1]
+    if not found:
+        found = [" ".join(m.group(0).split()).strip(" *#>-_`") for m in SENTENCE_RE.finditer(answer)
+                 if REQUEST_RE.search(m.group(0))]
+        found = [q for q in found if len(q) > 1]
     if not found:
         return None
     q = found[-1]

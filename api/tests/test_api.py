@@ -303,6 +303,30 @@ def test_last_question_picks_last_real_question():
     assert len(last_question(long_q)) == SUGGEST_QUESTION_LIMIT + 1  # 뒷부분(물음표 쪽)만 남김
 
 
+def test_last_question_picks_request_without_question_mark():
+    # v16c(J 4차): 물음표 없이 부탁하는 말로 이유를 묻는 문장도 조수 질문으로 잡는다
+    from app.diary import last_question
+    assert last_question("현대모비스를 4.2만원에 파셨네요. 왜 파셨는지 말씀해 주시면 기록해 둘게요.") \
+        == "왜 파셨는지 말씀해 주시면 기록해 둘게요."  # 숫자 사이 점에서 문장을 끊지 않음
+    assert last_question("매수하셨군요. 어떤 점을 보고 사셨는지 궁금합니다.") == "어떤 점을 보고 사셨는지 궁금합니다."
+    assert last_question("좋은 선택이에요. 이유를 여쭤보고 싶어요!") == "이유를 여쭤보고 싶어요!"
+    # 물음표 문장이 있으면 부탁형보다 마지막 물음표 문장이 먼저
+    assert last_question("몇 주 사셨나요? 이유도 알려 주시면 좋아요.") == "몇 주 사셨나요?"
+    # 묻거나 부탁하지 않는 일반 설명문은 잡지 않는다
+    assert last_question("수익을 잃을까 불안해지기도 하죠. 마음을 적어 두시면 다음 매매 때 참고가 됩니다.") is None
+
+
+def test_trade_suggest_request_style_question_line(client, monkeypatch):
+    # v16c: 물음표 없는 부탁형 이유 요청도 [조수 질문] 줄로 사용자 답 바로 앞에 붙는다
+    lines, _ = suggest_input_for(client, monkeypatch, [
+        ("기아 5주 9만원에 팔았어", "기아 5주를 9만원에 파셨네요. 어떤 이유로 파셨는지 알려 주시면 함께 적어 둘게요."),
+        ("응 목표가에 닿아서 마음이 편해지더라", "그러셨군요."),
+    ])
+    assert lines[3:] == ["1. 기아 5주 9만원에 팔았어",
+                         "   [조수 질문] 어떤 이유로 파셨는지 알려 주시면 함께 적어 둘게요.",
+                         "2. 응 목표가에 닿아서 마음이 편해지더라"]
+
+
 def test_trade_suggest_prompt_links_reason_to_context():
     system = prompts.TRADE_SUGGEST_SYSTEM
     assert "조수 질문에서는 매매도 이유도 만들지 않는다" in system
