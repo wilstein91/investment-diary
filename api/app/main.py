@@ -184,7 +184,7 @@ def polish_reasons(trades: list[dict], trace, said: list[str] | None = None) -> 
     """매매 표의 이유 원문을 하나씩 따로 일기 문장으로 다듬는다(v14, G 2차).
 
     다듬기 호출에는 이유 원문만 넣는다(다른 대화가 섞여 이유를 지어내지 않게).
-    said(그 매매를 말한 사용자 발언들)에 투자 은어가 있으면 그 은어와 뜻만 지시문 뒤에 붙인다(v17b, K 2차).
+    said(그 매매를 말한 사용자 발언들)에 투자 은어가 있으면 그 은어와 뜻을 입력 칸으로 함께 넣는다(v17b, K 2차).
     결과에 속어가 남으면 한 번 더 다듬게 하고, 호출이 실패하면 원문을 그대로 두고 로그만 남긴다.
     """
     model = env("OPENAI_REWRITE_MODEL", REWRITE_DEFAULT_MODEL)
@@ -193,12 +193,13 @@ def polish_reasons(trades: list[dict], trace, said: list[str] | None = None) -> 
         raw = t.get("reason")
         if not raw:
             continue
-        system = prompts.REASON_REWRITE_SYSTEM
+        system, content = prompts.REASON_REWRITE_SYSTEM, raw
         slang = trade_slang(str(t.get("ticker") or ""), said or [], tickers)
         if slang:
             listed = "\n".join(f"- {w}: {prompts.INVEST_SLANG_GLOSSARY[w]}" for w in slang)
-            system += prompts.REASON_REWRITE_SLANG_ADDENDUM.format(slang=listed)
-        messages = [{"role": "user", "content": raw}]
+            system += prompts.REASON_REWRITE_SLANG_ADDENDUM
+            content = prompts.REASON_REWRITE_SLANG_INPUT.format(raw=raw, slang=listed)
+        messages = [{"role": "user", "content": content}]
         try:
             for attempt in range(2):
                 result = llm.call(system, messages, task="trade-reason",

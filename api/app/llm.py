@@ -220,7 +220,10 @@ class FakeProvider:
                     if found else [], "missing_question": None}
             return json.dumps(data, ensure_ascii=False), None
         if task == "trade-reason":
-            # 이유 다듬기: 받은 원문을 그대로 돌려준다(기존 테스트의 이유 값이 바뀌지 않게)
+            # 이유 다듬기: 받은 원문을 그대로 돌려준다(기존 테스트의 이유 값이 바뀌지 않게).
+            # 은어 칸이 붙은 입력([이유 원문] …)이면 원문 줄만 돌려준다
+            if last.startswith("[이유 원문] "):
+                return last.splitlines()[0].removeprefix("[이유 원문] "), None
             return last, None
         if task == "diary-generate":
             data = {

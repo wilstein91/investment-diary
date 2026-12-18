@@ -299,18 +299,19 @@ def test_trade_slang_finds_slang_in_trade_utterance():
 
 
 def test_reason_polish_gets_slang_from_trade_utterance(client, monkeypatch):
-    # 미리 채우기가 '물타기'를 행동으로 보고 이유 원문에서 빼도, 다듬기 지시문 뒤에 그 은어와 뜻이 붙는다
+    # 미리 채우기가 '물타기'를 행동으로 보고 이유 원문에서 빼도, 다듬기 입력에 그 은어와 뜻이 함께 들어간다
     spy = ReasonSpy(["30만원에 산 주식이 아직 손실 중이라 평균 매수 단가를 낮추려고 더 샀다."],
                     raw="30만원에 산 게 아직 물려 있어서")
     use_providers(monkeypatch, spy)
     client.post("/api/chat", json={"date": DAY, "message": "셀트리온 30주 17만원에 물타기 했어. 30만원에 산 게 아직 물려 있어서"})
     client.post("/api/chat", json={"date": DAY, "message": "손절 기준은 어떻게 잡아?"})
-    client.get("/api/trades/suggest", params={"date": DAY})
+    out = client.get("/api/trades/suggest", params={"date": DAY}).json()
     call = spy.calls[0]
-    assert call["system"].startswith(prompts.REASON_REWRITE_SYSTEM)
-    assert f"- 물타기: {prompts.INVEST_SLANG_GLOSSARY['물타기']}" in call["system"].split("[매매 발언 속 은어]")[1]
-    assert "- 손절:" not in call["system"].split("[매매 발언 속 은어]")[1]  # 종목 없는 질문 속 은어는 넣지 않음
-    assert call["messages"] == [{"role": "user", "content": spy.raw}]  # 입력은 여전히 이유 원문 한 줄
+    assert call["system"] == prompts.REASON_REWRITE_SYSTEM + prompts.REASON_REWRITE_SLANG_ADDENDUM
+    assert call["messages"] == [{"role": "user", "content":
+                                 f"[이유 원문] {spy.raw}\n[이 매매를 말할 때 쓴 은어]\n"
+                                 f"- 물타기: {prompts.INVEST_SLANG_GLOSSARY['물타기']}"}]  # 종목 없는 질문 속 '손절'은 안 넣음
+    assert out["trades"][0]["reason"] == "30만원에 산 주식이 아직 손실 중이라 평균 매수 단가를 낮추려고 더 샀다."
 
 
 def test_reason_polish_without_slang_keeps_plain_prompt(client, monkeypatch):
@@ -322,7 +323,7 @@ def test_reason_polish_without_slang_keeps_plain_prompt(client, monkeypatch):
 
 
 def test_trade_parse_with_slang_in_fake_mode(client):
-    # 가짜 모드: 은어가 있어도 다듬기 결과는 원문 그대로(덧붙임은 지시문에만 들어가고 답에 섞이지 않음)
+    # 가짜 모드: 은어 칸이 붙어도 다듬기 결과는 이유 원문 그대로(은어 칸이 답에 섞이지 않음)
     body = client.post("/api/trades/parse", json={"date": DAY, "text": "삼성전자 10주 물타기 했어요"}).json()
     assert body["trades"][0]["reason"] == "실적 개선 기대"
 
