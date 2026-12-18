@@ -314,6 +314,16 @@ def test_reason_polish_gets_slang_from_trade_utterance(client, monkeypatch):
     assert out["trades"][0]["reason"] == "30만원에 산 주식이 아직 손실 중이라 평균 매수 단가를 낮추려고 더 샀다."
 
 
+def test_reason_polish_slang_box_skips_slang_already_in_raw(client, monkeypatch):
+    # 이유 원문에 이미 있는 은어(떡락)는 칸에 다시 넣지 않고, 원문에 없는 은어(줍줍)만 넣는다
+    spy = ReasonSpy(["요즘 주가가 크게 떨어져 싸진 가격에 샀다."])
+    use_providers(monkeypatch, spy)
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 셀트리온 30주 17만원에 줍줍함 ㅋㅋ 요즘 계속 떡락해서 개싸 보이더라"})
+    client.get("/api/trades/suggest", params={"date": DAY})
+    content = spy.calls[0]["messages"][0]["content"]
+    assert "- 줍줍:" in content and "- 떡락:" not in content
+
+
 def test_reason_polish_without_slang_keeps_plain_prompt(client, monkeypatch):
     spy = ReasonSpy(["주가가 많이 떨어져 싸 보여서 샀다."])
     use_providers(monkeypatch, spy)

@@ -194,7 +194,8 @@ def polish_reasons(trades: list[dict], trace, said: list[str] | None = None) -> 
         if not raw:
             continue
         system, content = prompts.REASON_REWRITE_SYSTEM, raw
-        slang = trade_slang(str(t.get("ticker") or ""), said or [], tickers)
+        # 이유 원문에 이미 있는 은어는 지시문의 [투자 은어 뜻]이 맡으므로 칸에는 원문에 없는 은어만 넣는다
+        slang = [w for w in trade_slang(str(t.get("ticker") or ""), said or [], tickers) if w not in raw]
         if slang:
             listed = "\n".join(f"- {w}: {prompts.INVEST_SLANG_GLOSSARY[w]}" for w in slang)
             system += prompts.REASON_REWRITE_SLANG_ADDENDUM
