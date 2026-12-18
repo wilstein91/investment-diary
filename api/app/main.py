@@ -151,21 +151,57 @@ def day_trades(session: Session, date: str) -> list[Trade]:
     return list(session.exec(select(Trade).where(Trade.date == date).order_by(Trade.id)))
 
 
-def polish_reasons(trades: list[dict], trace) -> None:
+def _squash(text: str) -> str:
+    return re.sub(r"\s+", "", text).lower()
+
+
+def trade_slang(ticker: str, said: list[str], tickers: list[str]) -> list[str]:
+    """그 매매를 말한 사용자 발언에서 투자 은어(INVEST_SLANG_GLOSSARY)를 찾는다(v17b, K 2차).
+
+    종목 이름이 들어간 발언만 본다. 한 발언에 다른 매매 종목도 나오면 이 종목만 나오는 문장만 본다.
+    질문 문장(물음표로 끝남)은 빼고, '손절각' 안의 '손절'처럼 더 긴 은어에 들어 있는 짧은 은어는 뺀다.
+    """
+    me = _squash(ticker)
+    others = [o for o in {_squash(x) for x in tickers} if o and o != me]
+    if not me:
+        return []
+    parts = []
+    for msg in said:
+        flat = _squash(msg)
+        if me not in flat:
+            continue
+        sentences = [s for s in re.split(r"(?<=[.!?。\n])\s*", msg) if s.strip()]
+        sentences = [s for s in sentences if not re.search(r"[?？]\s*$", s)]
+        if any(o in flat for o in others):
+            sentences = [s for s in sentences if me in _squash(s) and not any(o in _squash(s) for o in others)]
+        parts.extend(sentences)
+    text = " ".join(parts)
+    found = [w for w in prompts.INVEST_SLANG_GLOSSARY if w in text]
+    return [w for w in found if not any(w != o and w in o for o in found)]
+
+
+def polish_reasons(trades: list[dict], trace, said: list[str] | None = None) -> None:
     """매매 표의 이유 원문을 하나씩 따로 일기 문장으로 다듬는다(v14, G 2차).
 
     다듬기 호출에는 이유 원문만 넣는다(다른 대화가 섞여 이유를 지어내지 않게).
+    said(그 매매를 말한 사용자 발언들)에 투자 은어가 있으면 그 은어와 뜻만 지시문 뒤에 붙인다(v17b, K 2차).
     결과에 속어가 남으면 한 번 더 다듬게 하고, 호출이 실패하면 원문을 그대로 두고 로그만 남긴다.
     """
     model = env("OPENAI_REWRITE_MODEL", REWRITE_DEFAULT_MODEL)
+    tickers = [str(t.get("ticker") or "") for t in trades]
     for t in trades:
         raw = t.get("reason")
         if not raw:
             continue
+        system = prompts.REASON_REWRITE_SYSTEM
+        slang = trade_slang(str(t.get("ticker") or ""), said or [], tickers)
+        if slang:
+            listed = "\n".join(f"- {w}: {prompts.INVEST_SLANG_GLOSSARY[w]}" for w in slang)
+            system += prompts.REASON_REWRITE_SLANG_ADDENDUM.format(slang=listed)
         messages = [{"role": "user", "content": raw}]
         try:
             for attempt in range(2):
-                result = llm.call(prompts.REASON_REWRITE_SYSTEM, messages, task="trade-reason",
+                result = llm.call(system, messages, task="trade-reason",
                                   trace=trace, openai_model=model)
                 text = " ".join(result.text.split()).strip("\"'“”‘’ ")
                 if not text:
@@ -285,7 +321,7 @@ def parse_trades(body: TradeParseIn):
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
         trades = clean_trades(result.data.get("trades"))
-        polish_reasons(trades, t)
+        polish_reasons(trades, t, [text])
         question = result.data.get("missing_question")
         question = str(question).strip() if question not in (None, "") else None
         if trades and question is None:
@@ -317,7 +353,7 @@ def suggest_trades(date: str | None = None, session: Session = Depends(get_sessi
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
         trades = clean_trades(result.data.get("trades"))
-        polish_reasons(trades, t)
+        polish_reasons(trades, t, said)
         question = result.data.get("missing_question")
         question = str(question).strip() if question not in (None, "") else None
         if trades and question is None:

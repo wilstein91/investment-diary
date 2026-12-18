@@ -281,6 +281,52 @@ def test_reason_polished_in_separate_step_with_slang_retry(client, monkeypatch):
     assert "떡락" in second["messages"][-1]["content"] and "개싸" in second["messages"][-1]["content"]
 
 
+def test_trade_slang_finds_slang_in_trade_utterance():
+    from app.main import trade_slang
+    # v17b(K 2차): 이유 원문에서 빠진 은어도 그 매매를 말한 발언에서 찾는다
+    assert trade_slang("삼성SDI", ["삼성SDI 10주 25만원에 물타기 했어. 30만원에 산 게 아직 물려 있어서"], ["삼성SDI"]) == ["물타기"]
+    k5 = "몰빵했던 카카오페이 50주 3만1천원에 전부 손절했다. 떡락 맞고 도저히 못 버티겠더라"
+    assert trade_slang("카카오페이", [k5], ["카카오페이"]) == ["손절", "떡락", "몰빵"]
+    # 종목이 안 나오는 발언, 질문 문장은 보지 않는다
+    assert trade_slang("셀트리온", ["오늘 셀트리온 30주 샀어", "손절 기준은 어떻게 잡아?"], ["셀트리온"]) == []
+    assert trade_slang("셀트리온", ["셀트리온 샀어. 존버가 뭐야?"], ["셀트리온"]) == []
+    # 한 발언에 두 매매가 있으면 그 종목만 나오는 문장만 본다
+    two = "삼성전자 10주 줍줍함. 카카오 5주는 손절했어"
+    assert trade_slang("삼성전자", [two], ["삼성전자", "카카오"]) == ["줍줍"]
+    assert trade_slang("카카오", [two], ["삼성전자", "카카오"]) == ["손절"]
+    # 더 긴 은어 안의 짧은 은어(손절각 안의 손절)는 뺀다
+    assert trade_slang("LG화학", ["LG화학 손절각이라 팔았어"], ["LG화학"]) == ["손절각"]
+
+
+def test_reason_polish_gets_slang_from_trade_utterance(client, monkeypatch):
+    # 미리 채우기가 '물타기'를 행동으로 보고 이유 원문에서 빼도, 다듬기 지시문 뒤에 그 은어와 뜻이 붙는다
+    spy = ReasonSpy(["30만원에 산 주식이 아직 손실 중이라 평균 매수 단가를 낮추려고 더 샀다."],
+                    raw="30만원에 산 게 아직 물려 있어서")
+    use_providers(monkeypatch, spy)
+    client.post("/api/chat", json={"date": DAY, "message": "셀트리온 30주 17만원에 물타기 했어. 30만원에 산 게 아직 물려 있어서"})
+    client.post("/api/chat", json={"date": DAY, "message": "손절 기준은 어떻게 잡아?"})
+    client.get("/api/trades/suggest", params={"date": DAY})
+    call = spy.calls[0]
+    assert call["system"].startswith(prompts.REASON_REWRITE_SYSTEM)
+    assert f"- 물타기: {prompts.INVEST_SLANG_GLOSSARY['물타기']}" in call["system"].split("[매매 발언 속 은어]")[1]
+    assert "- 손절:" not in call["system"].split("[매매 발언 속 은어]")[1]  # 종목 없는 질문 속 은어는 넣지 않음
+    assert call["messages"] == [{"role": "user", "content": spy.raw}]  # 입력은 여전히 이유 원문 한 줄
+
+
+def test_reason_polish_without_slang_keeps_plain_prompt(client, monkeypatch):
+    spy = ReasonSpy(["주가가 많이 떨어져 싸 보여서 샀다."])
+    use_providers(monkeypatch, spy)
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 셀트리온 30주 17만원에 샀어"})
+    client.get("/api/trades/suggest", params={"date": DAY})
+    assert spy.calls[0]["system"] == prompts.REASON_REWRITE_SYSTEM  # 은어가 없으면 기존 지시문 그대로
+
+
+def test_trade_parse_with_slang_in_fake_mode(client):
+    # 가짜 모드: 은어가 있어도 다듬기 결과는 원문 그대로(덧붙임은 지시문에만 들어가고 답에 섞이지 않음)
+    body = client.post("/api/trades/parse", json={"date": DAY, "text": "삼성전자 10주 물타기 했어요"}).json()
+    assert body["trades"][0]["reason"] == "실적 개선 기대"
+
+
 def test_reason_polish_uses_env_model_and_keeps_raw_on_failure(client, monkeypatch):
     monkeypatch.setenv("OPENAI_REWRITE_MODEL", "gpt-4o-mini")
     spy = ReasonSpy([RuntimeError("일부러 실패")])
