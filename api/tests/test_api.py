@@ -226,6 +226,68 @@ def test_trade_suggest_sends_only_user_messages(client, monkeypatch):
     assert "1. 물타기가 뭐야?" in seen["content"] and "가짜 응답" not in seen["content"]
 
 
+def test_trade_prompts_extract_raw_reason():
+    # v14(G 2차): 추출 단계는 이유 원문만 뽑고, 다듬기는 전용 지시문이 따로 맡는다
+    for system in (prompts.TRADE_PARSE_SYSTEM, prompts.TRADE_SUGGEST_SYSTEM):
+        assert "원문 그대로" in system and "그 말을 짧게 옮긴다" not in system
+    assert "덧붙이지 않는다" in prompts.REASON_REWRITE_SYSTEM and "{found}" in prompts.REASON_REWRITE_RETRY
+
+
+class ReasonSpy(llm.FakeProvider):
+    """매매 초안은 속어 섞인 이유 원문을 주고, 이유 다듬기 호출은 정해 둔 답을 차례로 준다."""
+
+    def __init__(self, rewrites, raw="요즘 계속 떡락해서 개싸 보이더라 ㅋㅋ"):
+        super().__init__("openai")
+        self.rewrites, self.raw, self.calls = list(rewrites), raw, []
+
+    def complete(self, system, messages, json_mode, task):
+        if task == "trade-suggest":
+            data = {"trades": [{"ticker": "셀트리온", "side": "buy", "quantity": 30, "price": 170000,
+                                "reason": self.raw}], "missing_question": None}
+            return json.dumps(data, ensure_ascii=False), None
+        if task == "trade-reason":
+            self.calls.append({"system": system, "messages": list(messages), "model": self.model})
+            answer = self.rewrites.pop(0)
+            if isinstance(answer, Exception):
+                raise answer
+            return answer, None
+        return super().complete(system, messages, json_mode, task)
+
+
+def test_reason_polished_in_separate_step_with_slang_retry(client, monkeypatch):
+    monkeypatch.delenv("OPENAI_REWRITE_MODEL", raising=False)
+    spy = ReasonSpy(["요즘 계속 떡락해서 개싸 보여서 샀다.", "\"요즘 주가가 많이 떨어져 무척 싸 보여서 샀다.\""])
+    use_providers(monkeypatch, spy)
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 셀트리온 30주 17만원에 샀어"})
+    client.post("/api/chat", json={"date": DAY, "message": "손절 기준은 어떻게 잡아?"})
+    out = client.get("/api/trades/suggest", params={"date": DAY}).json()
+    assert out["trades"][0]["reason"] == "요즘 주가가 많이 떨어져 무척 싸 보여서 샀다."  # 따옴표도 뗌
+    first, second = spy.calls
+    # 다듬기 호출에는 이유 원문 한 줄만 들어간다(다른 대화·뒤이은 질문은 넣지 않음)
+    assert first["system"] == prompts.REASON_REWRITE_SYSTEM
+    assert first["messages"] == [{"role": "user", "content": spy.raw}]
+    assert first["model"] == "gpt-6-luna" and spy.model == "fake"  # 이번 호출만 전용 모델로
+    # 첫 결과에 속어(떡락·개싸)가 남아 한 번 더 다듬게 했다
+    assert "떡락" in second["messages"][-1]["content"] and "개싸" in second["messages"][-1]["content"]
+
+
+def test_reason_polish_uses_env_model_and_keeps_raw_on_failure(client, monkeypatch):
+    monkeypatch.setenv("OPENAI_REWRITE_MODEL", "gpt-4o-mini")
+    spy = ReasonSpy([RuntimeError("일부러 실패")])
+    use_providers(monkeypatch, spy)
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 셀트리온 30주 17만원에 샀어"})
+    r = client.get("/api/trades/suggest", params={"date": DAY})
+    assert r.status_code == 200
+    assert r.json()["trades"][0]["reason"] == spy.raw  # 다듬기가 실패하면 지어내지 않고 원문 그대로
+    assert spy.calls[0]["model"] == "gpt-4o-mini"
+
+
+def test_trade_parse_polishes_reason_in_fake_mode(client):
+    # 가짜 모드: 다듬기 호출은 원문을 그대로 돌려준다(비용 0, 기존 값 유지)
+    body = client.post("/api/trades/parse", json={"date": DAY, "text": "삼성전자 10주 샀어요"}).json()
+    assert body["trades"][0]["reason"] == "실적 개선 기대"
+
+
 def test_trade_suggest_all_fail_is_503(client, monkeypatch):
     client.post("/api/chat", json={"date": DAY, "message": "오늘 삼성전자 샀어"})
     use_providers(monkeypatch, FailingProvider("openai"))

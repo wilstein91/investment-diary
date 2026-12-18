@@ -16,7 +16,7 @@ from pydantic import BaseModel
 from sqlmodel import Session, select
 
 from app import llm, observability, prompts
-from app.config import app_version, check_date, now_iso
+from app.config import app_version, check_date, env, now_iso
 from app.db import ChatMessage, Diary, DiaryArchive, Trade, get_session, init_db
 from app.diary import (build_body_markdown, clean_diary_parts, clean_trades, diary_user_content,
                        missing_question_for, trade_parse_user_content, trade_suggest_user_content)
@@ -121,6 +121,13 @@ NOT_TRADE_TALK_RE = re.compile(r"[?？]\s*$|안\s?샀|안\s?팔|못\s?샀|못\s?
 # 상황을 모른 채 하는 축하·위로·평가 표현. 이런 문장은 답에서 뺀다
 JUDGEMENT_RE = re.compile(r"축하|잘\s?하셨|잘\s?했|좋은 선택|훌륭|현명|멋지|대단|힘드|힘든|힘들|고생|안타깝|속상|아쉬|"
                           r"걱정되|다행|용기|필요한 선택|잘 고려")
+# 매매 이유를 다듬은 뒤에도 남은 속어·감탄·이모티콘(v14, G 2차). 평가 도구(eval/run_eval.py)의 SLANG_RE 와 같은 목록
+REASON_SLANG_RE = re.compile(
+    r"[ㅋㅎㅠㅜ]{1,}|ㄹㅇ|ㅇㅇ|ㄷㄷ|ㅡㅡ|\^\^|;;"
+    r"|킹받|열받|빡치|빡쳐|존나|존맛|존버|졸라|개꿀|떡상|떡락|줍줍|질렀|땡겨|땡기|헐(?![가-힣])|대박"
+    r"|(?<![가-힣0-9])개(?![인선월장미발별념요수정편최입성국방원봉설업체통략척시표화점막당교구혁조강헌관괄황항각간근명비사씩])[가-힣]"
+    r"|[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+REWRITE_DEFAULT_MODEL = "gpt-6-luna"  # 이유 다듬기 전용 OpenAI 모델(OPENAI_REWRITE_MODEL 로 바꿀 수 있음)
 TRADE_TALK_FALLBACK = "말씀하신 매매를 기록해 둘게요. 처음 산 것인지 추가로 산 것인지, 어떤 이유였는지 알려 주시겠어요?"
 
 
@@ -142,6 +149,38 @@ def drop_judgement(answer: str) -> str:
 
 def day_trades(session: Session, date: str) -> list[Trade]:
     return list(session.exec(select(Trade).where(Trade.date == date).order_by(Trade.id)))
+
+
+def polish_reasons(trades: list[dict], trace) -> None:
+    """매매 표의 이유 원문을 하나씩 따로 일기 문장으로 다듬는다(v14, G 2차).
+
+    다듬기 호출에는 이유 원문만 넣는다(다른 대화가 섞여 이유를 지어내지 않게).
+    결과에 속어가 남으면 한 번 더 다듬게 하고, 호출이 실패하면 원문을 그대로 두고 로그만 남긴다.
+    """
+    model = env("OPENAI_REWRITE_MODEL", REWRITE_DEFAULT_MODEL)
+    for t in trades:
+        raw = t.get("reason")
+        if not raw:
+            continue
+        messages = [{"role": "user", "content": raw}]
+        try:
+            for attempt in range(2):
+                result = llm.call(prompts.REASON_REWRITE_SYSTEM, messages, task="trade-reason",
+                                  trace=trace, openai_model=model)
+                text = " ".join(result.text.split()).strip("\"'“”‘’ ")
+                if not text:
+                    raise ValueError("다듬은 이유가 비어 있음")
+                found = [m.group(0) for m in REASON_SLANG_RE.finditer(text)]
+                if not found or attempt == 1:
+                    break
+                messages = [*messages, {"role": "assistant", "content": text},
+                            {"role": "user", "content": prompts.REASON_REWRITE_RETRY.format(found=", ".join(found))}]
+        except (llm.AllProvidersFailed, ValueError) as exc:
+            log.warning("이유 다듬기 실패, 원문 유지(%s): %s", raw, exc)
+            continue
+        if found:
+            log.warning("이유를 다시 다듬었는데도 속어가 남음: %s → %s", found, text)
+        t["reason"] = text
 
 
 # ---------------- 엔드포인트 ----------------
@@ -246,6 +285,7 @@ def parse_trades(body: TradeParseIn):
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
         trades = clean_trades(result.data.get("trades"))
+        polish_reasons(trades, t)
         question = result.data.get("missing_question")
         question = str(question).strip() if question not in (None, "") else None
         if trades and question is None:
@@ -277,6 +317,7 @@ def suggest_trades(date: str | None = None, session: Session = Depends(get_sessi
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
         trades = clean_trades(result.data.get("trades"))
+        polish_reasons(trades, t)
         question = result.data.get("missing_question")
         question = str(question).strip() if question not in (None, "") else None
         if trades and question is None:

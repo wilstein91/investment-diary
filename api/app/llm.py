@@ -7,6 +7,7 @@
 
 LLM_FAKE=1 이면 진짜 AI 대신 가짜 응답을 쓴다(테스트·화면 확인용, 비용 0).
 """
+import copy
 import json
 import os
 import re
@@ -218,6 +219,9 @@ class FakeProvider:
             data = {"trades": [{"ticker": "삼성전자", "side": "buy", "quantity": 10, "price": None, "reason": None}]
                     if found else [], "missing_question": None}
             return json.dumps(data, ensure_ascii=False), None
+        if task == "trade-reason":
+            # 이유 다듬기: 받은 원문을 그대로 돌려준다(기존 테스트의 이유 값이 바뀌지 않게)
+            return last, None
         if task == "diary-generate":
             data = {
                 "learned": [
@@ -238,8 +242,11 @@ def providers() -> list:
     return [OpenAIProvider(), ClaudeCLIProvider(), CodexCLIProvider()]
 
 
-def call(system: str, messages: list[dict], *, task: str, json_mode: bool = False, trace=None) -> LLMResult:
+def call(system: str, messages: list[dict], *, task: str, json_mode: bool = False, trace=None,
+         openai_model: str | None = None) -> LLMResult:
     """예비 순서대로 모델을 불러 첫 성공 결과를 돌려준다.
+
+    openai_model 을 주면 이번 호출에서만 OpenAI 경로의 모델을 그걸로 바꾼다(예: 이유 다듬기 전용 모델).
 
     json_mode 면 답에서 JSON 을 꺼내고, 못 꺼내면 같은 경로로 한 번 더 시도한 뒤 다음 경로로 넘어간다.
     trace 가 있으면 시도마다 Langfuse generation 을 남긴다.
@@ -251,6 +258,9 @@ def call(system: str, messages: list[dict], *, task: str, json_mode: bool = Fals
             errors.append(f"{p.name}: 사용할 수 없음(키 또는 프로그램 없음)")
             failed.append(p.name)
             continue
+        if openai_model and p.name == "openai":
+            p = copy.copy(p)  # 원본(다른 호출에서 다시 쓰일 수 있음)의 모델은 건드리지 않는다
+            p.model = openai_model
         msgs = list(messages)
         for attempt in range(2 if json_mode else 1):
             gen_cm = trace.generation(p.name, p.model, [{"role": "system", "content": system}, *msgs]) \
