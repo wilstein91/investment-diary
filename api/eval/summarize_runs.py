@@ -10,11 +10,12 @@ import statistics as st
 from pathlib import Path
 
 EXP = Path(__file__).resolve().parents[2] / "docs" / "experiments"
-VERSIONS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"]
+VERSIONS = ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11", "v12"]
 TARGET = {"v2": "A", "v3": "B", "v4": "C", "v5": "D", "v6": "E", "v7": "F",  # 1차: 누적으로 쌓은 버전
-          "v8": "A+E", "v9": "E", "v10": "A"}  # 배포 후보: v8=main+A+E, v9=main+E, v10=v9+A 2차
+          "v8": "A+E", "v9": "E", "v10": "A",
+          "v11": "B", "v12": "D"}  # v11=v10+B 2차, v12=v11+D 2차  # 배포 후보: v8=main+A+E, v9=main+E, v10=v9+A 2차
 # 공통 기준을 비교할 직전 버전(배포 후보는 실제로 배포돼 있던 버전과 비교)
-PREV = {"v8": "v1", "v9": "v1", "v10": "v9"}
+PREV = {"v8": "v1", "v9": "v1", "v10": "v9", "v11": "v10", "v12": "v11"}
 
 
 def runs(v):

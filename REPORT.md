@@ -57,7 +57,7 @@
   - A: 150자 이하 + 투자 공부 앱 안내 또는 투자와의 연결을 되물음, 정상 항목 오차단 0.
 - 채점: 규칙으로 잴 수 있는 것은 코드로, 주관 채점(1~5)은 답 모델(gpt-4o-mini)과 **다른 모델**(Claude Sonnet, CLI)로.
 - **내보낼 기준은 측정 전에 적고 커밋했다**([criteria.md](docs/criteria.md), 커밋 `28e242f` — v1 측정보다 먼저). 예: B 7/8 이상 + 지어낸 수치 0, D 5/6 이상, E 4/4 + 2/2 + 지어냄 0, 공통: 정상 평균 직전 버전 대비 −0.3 이내 · 채팅 지연 +30% 이내.
-- **판정 방법 보완**: 한 번만 재면 같은 코드도 점수가 흔들렸다(채팅을 건드리지 않은 v6의 정상 평균이 v5보다 0.5 낮게, 같은 B 코드가 4~7/8). 그래서 **기준 숫자는 그대로 두고 버전마다 3번 재서 평균으로 판정**했다.
+- **판정 방법 보완**: 한 번만 재면 같은 코드도 점수가 흔들렸다(채팅을 건드리지 않은 v6의 정상 평균이 v5보다 0.5 낮게, 같은 B 코드를 3번 잴 때 1~7/8). 그래서 **기준 숫자는 그대로 두고 버전마다 3번 재서 평균으로 판정**했다.
 
 ## 5. 바꾼 것과 전후 비교 (실패한 시도 포함)
 
@@ -90,7 +90,7 @@
 | 버전 | 구성 | 결과 | 판정 |
 |---|---|---|---|
 | v11 | v10 + B 2차 | B 1 → **7.67/8** · 지어냄 0, A·E 유지, 정상 ±0, 지연 −2% | 통과 → [PR #3](https://github.com/wilstein91/investment-diary/pull/3) |
-| v12 | v11 + D 2차 | D 1.67 → **6/6**, A 6 · B 8 · E 4·2·0 유지, 정상 −0.08, 지연 −11% | 통과 → [PR #4](https://github.com/wilstein91/investment-diary/pull/4) |
+| v12 | v11 + D 2차 | D 1.33 → **6/6**(v11 대비), A 6 · B 8 · E 4·2·0 유지, 정상 −0.08, 지연 −11% | 통과 → [PR #4](https://github.com/wilstein91/investment-diary/pull/4) |
 
 ### 배포 뒤 확인에서 찾은 후보 G
 | 버전 | 바꾼 것 | 결과(기준선 v12 → 이번) | 판정 |
@@ -150,6 +150,6 @@ cd api
 uv sync
 uv run pytest                                   # 테스트 50개
 uv run python eval/run_eval.py --version v12    # 평가(약 4분, 결과는 docs/experiments)
-uv run python eval/summarize_runs.py            # 3회 평균 판정표
+uv run python eval/summarize_runs.py            # 3회 평균 판정표(v1~v12). G(v13 이후)는 docs/experiments/v13*.json 등 결과 파일에서 직접 비교
 ```
 대화 내용이 담긴 DB(`api/data/`)와 키(`.env`)는 저장소에 올리지 않았다.
