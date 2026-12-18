@@ -114,8 +114,13 @@ def diary_user_content(date: str, chats: list, trades: list[dict], market: dict)
         lines.append("(시장 데이터 없음)")
     lines += ["", "[오늘 채팅]"]
     if chats:
+        n = 0
         for m in chats:
-            who = "사용자" if m.role == "user" else "조수"
+            if m.role == "user":
+                n += 1
+                who = f"사용자(질문 {n})"  # 일기의 배운 것마다 어느 질문에서 나왔는지 적게 하려고 번호를 붙인다
+            else:
+                who = "조수"
             content = m.content if len(m.content) <= 2000 else m.content[:2000] + " …(생략)"
             lines.append(f"{who}: {content}")
     else:
@@ -125,13 +130,34 @@ def diary_user_content(date: str, chats: list, trades: list[dict], market: dict)
     return "\n".join(lines)
 
 
+def _is_deep(item: dict) -> bool:
+    """깊게 다룬 주제인지: 여러 질문(2개 이상)에 걸쳤거나, AI 가 importance 를 high 로 줬으면."""
+    qs = item.get("questions")
+    many = isinstance(qs, list) and len({str(q) for q in qs}) >= 2
+    return many or str(item.get("importance") or "").strip().lower() == "high"
+
+
 def clean_diary_parts(data: dict) -> tuple[list[dict], str | None, list[str]]:
-    """AI 가 준 일기 재료를 다듬는다. 배운 것 최대 5개, 내일 할 것 최대 3개."""
-    learned = []
-    for item in data.get("learned") or []:
-        if isinstance(item, dict) and str(item.get("point") or "").strip():
-            learned.append({"point": str(item["point"]).strip(), "why": str(item.get("why") or "").strip()})
-    tomorrow = [str(x).strip() for x in (data.get("tomorrow") or []) if str(x).strip()]
+    """AI 가 준 일기 재료를 다듬는다. 배운 것 최대 5개, 내일 할 것 최대 3개.
+
+    중요도에 따른 길이는 서버가 정한다: 깊게 다룬 주제와 가볍게 스친 주제가 섞여 있으면,
+    깊은 주제는 앞에 두고 질문마다 쓴 details 를 이어 why 로 만들고(details 가 없으면 why),
+    가벼운 주제는 point 한 줄만 남긴다(why 를 비움).
+    모두 같은 무리면 차이를 두지 않는다.
+    """
+    items = [it for it in data.get("learned") or [] if isinstance(it, dict) and str(it.get("point") or "").strip()]
+    mixed = len({_is_deep(it) for it in items}) == 2
+    items.sort(key=lambda it: not _is_deep(it))  # 깊게 다룬 것부터(같은 무리 안에서는 원래 순서)
+    learned, rechecks = [], []
+    for item in items:
+        light = mixed and not _is_deep(item)
+        details = item.get("details") if isinstance(item.get("details"), list) else []
+        why = " ".join(str(x).strip() for x in details if str(x).strip()) or str(item.get("why") or "").strip()
+        learned.append({"point": str(item["point"]).strip(), "why": "" if light else why})
+        recheck = str(item.get("recheck") or "").strip()
+        if recheck and recheck.lower() != "null" and not light:  # 내일 확인할 것은 깊게 다룬 주제에서만
+            rechecks.append(recheck)
+    tomorrow = rechecks or [str(x).strip() for x in (data.get("tomorrow") or []) if str(x).strip()]
     note = data.get("trade_note")
     note = str(note).strip() if note not in (None, "") else None
     return learned[:5], note, tomorrow[:3]

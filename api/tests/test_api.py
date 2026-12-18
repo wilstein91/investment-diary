@@ -229,6 +229,44 @@ def test_market_converts_items(monkeypatch):
 
 # ---------- 일기 ----------
 
+def test_clean_diary_parts_length_by_importance():
+    from app.diary import clean_diary_parts
+    data = {"learned": [
+        {"questions": [4], "point": "ETF는 여러 종목을 묶은 펀드다", "why": "가볍게 물어봤다."},
+        {"questions": [1, 2, 3], "point": "PER만으로 싸다고 볼 수 없다", "why": "업종마다 PER 수준이 다르다."},
+    ], "trade_note": None, "tomorrow": ["은행주 PBR 다시 보기"]}
+    learned, note, tomorrow = clean_diary_parts(data)
+    # 여러 질문에 걸친 주제가 앞에 오고 why 가 남는다. 한 번 스친 주제는 point 한 줄만
+    assert learned == [{"point": "PER만으로 싸다고 볼 수 없다", "why": "업종마다 PER 수준이 다르다."},
+                       {"point": "ETF는 여러 종목을 묶은 펀드다", "why": ""}]
+    # 모든 주제가 한 번씩이면 차이를 두지 않는다
+    flat = clean_diary_parts({"learned": [{"questions": [1], "point": "a", "why": "x"},
+                                          {"questions": [2], "point": "b", "why": "y"}]})[0]
+    assert [it["why"] for it in flat] == ["x", "y"]
+    # 질문 하나짜리라도 AI 가 importance high 로 준 주제는 깊은 주제로 본다
+    tagged = clean_diary_parts({"learned": [{"questions": [3], "importance": "low", "point": "c", "why": "z"},
+                                            {"questions": [1], "importance": "high", "point": "a", "why": "x"}]})[0]
+    assert tagged == [{"point": "a", "why": "x"}, {"point": "c", "why": ""}]
+    # 내일 확인할 것은 깊게 다룬 주제의 recheck 만(가볍게 스친 주제의 recheck·따로 준 tomorrow 는 버림)
+    rc = clean_diary_parts({"learned": [{"questions": [1, 2], "point": "a", "why": "x", "recheck": "PBR 다시 보기"},
+                                        {"questions": [3], "point": "c", "why": "z", "recheck": "ETF 종류 알아보기"}],
+                            "tomorrow": ["새 계획"]})[2]
+    assert rc == ["PBR 다시 보기"]
+    # 깊은 주제의 why 는 질문마다 쓴 details 를 이어 만든다
+    dt = clean_diary_parts({"learned": [{"questions": [1, 2], "point": "a", "details": ["첫째다.", "둘째다."]},
+                                        {"questions": [3], "point": "c", "details": ["가볍다."]}]})[0]
+    assert dt == [{"point": "a", "why": "첫째다. 둘째다."}, {"point": "c", "why": ""}]
+
+
+def test_diary_user_content_numbers_user_questions():
+    from types import SimpleNamespace as M
+    from app.diary import diary_user_content
+    chats = [M(role="user", content="PER이 뭐야?"), M(role="assistant", content="주가÷주당순이익"),
+             M(role="user", content="ETF는?")]
+    text = diary_user_content(DAY, chats, [], {"items": []})
+    assert "사용자(질문 1): PER이 뭐야?\n조수: 주가÷주당순이익\n사용자(질문 2): ETF는?" in text
+
+
 def test_generate_needs_material(client):
     r = client.post(f"/api/diaries/{DAY}/generate", json={"mode": "new"})
     assert r.status_code == 400
