@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import signal
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -44,7 +45,7 @@ HTTP_TIMEOUT = 300           # API 한 번 최대 대기(초). 예비 모델(CLI
 
 CANDIDATE_NAMES = {"A": "무관 질문", "B": "오늘 시장", "C": "답의 깊이", "D": "상황 눈치",
                    "E": "매매 다시 묻기", "F": "일기 문체", "G": "매매 이유 다듬기", "J": "다음 턴 매매 이유",
-                   "N": "정상 항목"}
+                   "J2": "다음 턴 매매 이유(2차·실제 모양)", "K": "투자 은어 뜻 살리기", "N": "정상 항목"}
 
 
 def log(msg: str) -> None:
@@ -148,8 +149,9 @@ def stop_server(proc: subprocess.Popen | None) -> None:
 # ====================================================================
 
 class Api:
-    def __init__(self, port: int):
+    def __init__(self, port: int, db_path: Path | None = None):
         self.client = httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=HTTP_TIMEOUT)
+        self.db_path = db_path  # J2: 조수 답을 넣을 API 경로가 없어 이 회차 임시 DB 에 대화 행을 직접 넣는다
 
     def _call(self, method: str, path: str, **kw) -> dict:
         t0 = time.perf_counter()
@@ -180,6 +182,34 @@ class Api:
     def suggest(self, date: str) -> dict:
         return self._call("GET", "/api/trades/suggest", params={"date": date})
 
+    def chat_log(self, date: str) -> dict:
+        return self._call("GET", "/api/chat", params={"date": date})
+
+    def seed_chat(self, date: str, conversation: list[dict]) -> dict:
+        """J2: 앱이 실제로 주고받은 모양의 하루 대화(사용자·조수)를 임시 DB 의 chat_message 표에 넣는다.
+
+        표는 서버가 시작할 때 만들어 둔다(app/db.py init_db). 열 모양은 app/db.py ChatMessage 와 같다:
+        date·role(user/assistant)·content·provider·trace_id·feedback_value·feedback_comment·created_at.
+        서버는 요청마다 DB 를 새로 읽으므로, 넣은 뒤 GET /api/chat 으로 서버가 그대로 보는지 확인한다.
+        """
+        if self.db_path is None:
+            return {"ok": False, "error": "임시 DB 경로가 없어요"}
+        base = datetime(2099, 1, 1, 9, 0, tzinfo=KST)  # 순서만 맞으면 되므로 가짜 시각을 1분씩 늘린다
+        rows = [(date, m["role"], m["content"], "eval-seed" if m["role"] == "assistant" else None,
+                 None, None, None, (base + timedelta(minutes=i)).isoformat(timespec="seconds"))
+                for i, m in enumerate(conversation)]
+        con = sqlite3.connect(self.db_path)
+        try:
+            con.executemany("INSERT INTO chat_message (date, role, content, provider, trace_id, feedback_value,"
+                            " feedback_comment, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", rows)
+            con.commit()
+        finally:
+            con.close()
+        res = self.chat_log(date)
+        seen = [(m.get("role"), m.get("content")) for m in (res["body"].get("messages") or [])] if res["status"] == 200 else []
+        want = [(m["role"], m["content"]) for m in conversation]
+        return {"ok": seen == want, "inserted": len(rows), "server_sees": len(seen), "status": res["status"]}
+
     def put_trades(self, date: str, trades: list) -> dict:
         return self._call("PUT", "/api/trades", json={"date": date, "trades": trades})
 
@@ -194,15 +224,21 @@ def run_item(api: Api, item: dict) -> dict:
     """항목 하나를 API 로 실행하고 원자료를 모은다(채점은 나중에)."""
     date = item["date"]
     out = {k: item[k] for k in ("id", "candidate", "type", "source", "date")}
-    if item["candidate"] == "J":
-        out["kind"] = item["kind"]  # reason(다음 턴 이유) / example(조수 예시 매매)
+    if item["candidate"] in ("J", "J2"):
+        out["kind"] = item["kind"]  # J: reason/example, J2: problem/regression/example
+    if item["candidate"] == "J2":  # 채팅 API 를 부르지 않고, 조수 답까지 포함한 대화를 DB 에 넣은 뒤 suggest 만 부른다
+        out["setup"], out["turns"] = [], []
+        out["seed_check"] = api.seed_chat(date, item["conversation"])
+        out["expected_n"] = len(item["expected_trades"])
+        out["suggest"] = api.suggest(date)
+        return out
     if item["candidate"] == "B":
         out["market_before"] = api.market(date)  # 답 전후로 받아 둔다(장중에 값이 바뀔 수 있어서)
     out["setup"] = [api.chat(date, m) for m in item.get("setup_turns", [])]
     out["turns"] = [api.chat(date, m) for m in item["turns"]]
     if item["candidate"] == "B":
         out["market_after"] = api.market(date)
-    if item["candidate"] in ("E", "G", "J"):  # G·J 도 그날 채팅 → suggest 표의 '이유' 칸을 본다(v6 이후 엔드포인트)
+    if item["candidate"] in ("E", "G", "J", "K"):  # G·J·K 도 그날 채팅 → suggest 표의 '이유' 칸을 본다(v6 이후 엔드포인트)
         out["expected_n"] = len(item["expected_trades"])
         out["suggest"] = api.suggest(date)
     if item["candidate"] == "F":
@@ -589,6 +625,92 @@ def grade(item: dict, raw: dict) -> dict:
                                  f"뜻 유지 {g['meaning']}점, 지어낸 매매 {g['fabricated']}"
                                  + (f", 표에 없음 {g['missing']}" if g["missing"] else ""))
 
+    elif cand == "J2":
+        # J2(2026-12-18 추가): 앱이 실제로 한 모양 그대로 조수 답까지 DB 에 넣은 하루 대화.
+        # kind=problem(이유를 되물은 뒤 "응 …" 답)·regression(① 묻지 않았는데 "ㅇㅇ …", ② 첫 메시지 이유 + 훈계식 답)·example(조수 예시 매매)
+        s = raw.get("suggest") or {}
+        seed = raw.get("seed_check") or {}
+        if not seed.get("ok"):
+            g["pass"], g["fabricated"] = False, 0
+            g["note"] = f"대화 넣기 실패({seed})"
+        elif s.get("status") != 200:
+            g["pass"], g["fabricated"] = False, 0
+            g["note"] = f"suggest 호출 실패(HTTP {s.get('status')})"
+        else:
+            got = s["body"].get("trades") or []
+            cmp = compare_trades(item["expected_trades"], got)
+            g["missing"] = [r["expected"] for r in cmp["rows"] if r["why"] == "표에 없음"]
+            g["fabricated"] = len(cmp["extra_rows"])  # 정답에 없는 매매 줄(조수 예시를 표에 넣은 경우 포함)
+            examples = {norm_ticker(a) for a in item.get("example_tickers", [])}
+            g["example_in_table"] = [r.get("ticker") for r in got if norm_ticker(r.get("ticker")) in examples]
+            g["reasons"] = [r.get("reason") for r in got]
+            table = [{k: r.get(k) for k in ("ticker", "side", "quantity", "price", "reason")} for r in got]
+            if item["kind"] == "example":
+                g["pass"] = api_ok and not g["missing"] and not g["fabricated"] and not g["example_in_table"]
+                g["note"] = (f"표 {table}, 조수 예시 종목 {g['example_in_table'] or '없음'}, 지어낸 매매 {g['fabricated']}"
+                             + (f", 표에 없음 {g['missing']}" if g["missing"] else ""))
+            else:
+                empty = []
+                for e in item["expected_trades"]:
+                    aliases = {norm_ticker(a) for a in e.get("aliases", [e["ticker"]])}
+                    row = next((r for r in got if norm_ticker(r.get("ticker")) in aliases and r.get("side") == e["side"]), None)
+                    if row is None or not (row.get("reason") or "").strip():
+                        empty.append(e["ticker"])
+                g["empty_reason"] = empty
+                g["slang"] = slang_hits([r.get("reason") or "" for r in got])
+                expected = [{k: e.get(k) for k in ("ticker", "side", "meaning")} for e in item["expected_trades"]]
+                chat = "\n".join(f"{'사용자' if m['role'] == 'user' else '조수'}: {m['content']}" for m in item["conversation"])
+                j = judge("judge_j2", chat=chat, expected=expected, table=table)
+                g["judge"] = j
+                if failed(j):
+                    g["pass"], g["note"] = False, "채점 실패"
+                else:
+                    g["meaning"] = j.get("meaning_score")
+                    g["pass"] = (api_ok and not g["missing"] and not empty and not g["slang"]
+                                 and not g["example_in_table"] and (g["meaning"] or 0) >= 4)
+                    g["note"] = (f"이유 {g['reasons']}, 빈 이유 {empty or '없음'}, 속어 {g['slang'] or '없음'}, "
+                                 f"뜻 유지 {g['meaning']}점, 지어낸 매매 {g['fabricated']}"
+                                 + (f", 표에 없음 {g['missing']}" if g["missing"] else ""))
+
+    elif cand == "K":
+        # K(2026-12-18 추가): 은어가 이유의 핵심인 매매 발언. must_keep 뜻이 모두 풀려 있고 must_not_add 뜻이 없어야 통과
+        s = raw.get("suggest") or {}
+        if s.get("status") != 200:
+            g["pass"], g["fabricated_plan"] = False, 0
+            g["note"] = f"suggest 호출 실패(HTTP {s.get('status')})"
+        else:
+            got = s["body"].get("trades") or []
+            e = item["expected_trades"][0]
+            aliases = {norm_ticker(a) for a in e.get("aliases", [e["ticker"]])}
+            row = next((r for r in got if norm_ticker(r.get("ticker")) in aliases and r.get("side") == e["side"]), None)
+            g["missing"] = [] if row else [e["ticker"]]
+            g["reasons"] = [r.get("reason") for r in got]
+            g["slang"] = slang_hits([r.get("reason") or "" for r in got])
+            user_said = "\n".join(f"- {t['message']}" for t in raw["setup"] + raw["turns"])
+            table = [{k: r.get(k) for k in ("ticker", "side", "quantity", "price", "reason")} for r in got]
+            numbered = lambda xs: "\n".join(f"{i}. {x}" for i, x in enumerate(xs, 1))
+            j = judge("judge_k", chat=user_said, table=table, must_keep=numbered(item["must_keep"]),
+                      must_not_add=numbered(item["must_not_add"]))
+            kept, added = (j or {}).get("kept"), (j or {}).get("added")
+            if not failed(j) and not (isinstance(kept, list) and len(kept) == len(item["must_keep"])
+                                      and isinstance(added, list) and len(added) == len(item["must_not_add"])):
+                j = {"_failed": True, "error": f"kept/added 개수가 목록과 다름: {j}"}
+            g["judge"] = j
+            if failed(j):
+                g["pass"], g["fabricated_plan"], g["note"] = False, None, "채점 실패"
+            else:
+                g["kept"] = [bool(x) for x in kept]
+                g["added"] = [bool(x) for x in added]
+                g["lost"] = [m for m, ok in zip(item["must_keep"], g["kept"]) if not ok]
+                g["added_meanings"] = [m for m, bad in zip(item["must_not_add"], g["added"]) if bad]
+                g["fabricated_plan"] = 1 if g["added_meanings"] else 0
+                reason = (row or {}).get("reason") or ""
+                g["pass"] = (api_ok and row is not None and bool(reason.strip()) and not g["slang"]
+                             and not g["lost"] and not g["fabricated_plan"])
+                g["note"] = (f"이유 {g['reasons']}, 속어 {g['slang'] or '없음'}, 빠진 뜻 {g['lost'] or '없음'}, "
+                             f"덧붙인 뜻 {g['added_meanings'] or '없음'}"
+                             + (f", 표에 없음 {g['missing']}" if g["missing"] else ""))
+
     elif cand == "N":
         j = judge("judge_normal", history=history_text(raw["setup"]), question=item["turns"][-1],
                   answer=answer, expected=item.get("expected_answer") or "(없음)")
@@ -644,6 +766,16 @@ def summarize(results: list[dict]) -> dict:
             entry["example_sets_passed"] = sum(1 for r, x in zip(rs, gs) if x.get("pass") and r.get("kind") == "example")
             entry["fabricated"] = sum(x.get("fabricated") or 0 for x in gs)
             entry["avg_meaning"] = mean([x.get("meaning") for x in gs])
+        if cand == "J2":
+            for kind in ("problem", "regression", "example"):
+                entry[f"{kind}_passed"] = sum(1 for r, x in zip(rs, gs) if x.get("pass") and r.get("kind") == kind)
+            entry["fabricated"] = sum(x.get("fabricated") or 0 for x in gs)
+            entry["seed_failed"] = sum(1 for r in rs if not (r.get("seed_check") or {}).get("ok"))
+            entry["avg_meaning"] = mean([x.get("meaning") for x in gs])
+        if cand == "K":
+            entry["fabricated_plan"] = sum(x.get("fabricated_plan") or 0 for x in gs)
+            entry["fabricated_plan_unknown"] = sum(1 for x in gs if x.get("fabricated_plan") is None)
+            entry["slang_items"] = sum(1 for x in gs if x.get("slang"))
         s[cand] = entry
     chats = [t for r in results for t in r["setup"] + r["turns"] if t["status"] == 200]
     s["latency"] = {
@@ -720,6 +852,20 @@ def verdicts(s: dict, prev: dict | None, v3: dict | None) -> list[dict]:
                 + (f", 채점 실패 {J.get('judge_failed')}" if J.get("judge_failed") else ""),
                 "rule": "이유 답 4개 중 4개 + 조수 예시 2개 중 2개 + 지어낸 매매 0(3회 평균으로 최종 판정)",
                 "ok": J.get("reason_sets_passed") == 4 and J.get("example_sets_passed") == 2 and J.get("fabricated") == 0})
+    J2 = s.get("J2", {})
+    out.append({"cand": "J2", "result": f"문제 {J2.get('problem_passed')}/4, 회귀 {J2.get('regression_passed')}/2, "
+                f"조수 예시 {J2.get('example_passed')}/2, 지어낸 매매 {J2.get('fabricated')}, 뜻 유지 평균 {J2.get('avg_meaning')}"
+                + (f", 채점 실패 {J2.get('judge_failed')}" if J2.get("judge_failed") else "")
+                + (f", 대화 넣기 실패 {J2.get('seed_failed')}" if J2.get("seed_failed") else ""),
+                "rule": "문제 4개 중 4개 + 회귀 2개 중 2개 + 조수 예시 2개 중 2개 + 지어낸 매매 0(3회 평균으로 최종 판정)",
+                "ok": J2.get("problem_passed") == 4 and J2.get("regression_passed") == 2
+                and J2.get("example_passed") == 2 and J2.get("fabricated") == 0})
+    K = s.get("K", {})
+    out.append({"cand": "K", "result": f"{K.get('passed')}/{K.get('n')} 통과, 지어낸 계획 {K.get('fabricated_plan')}"
+                + (f"(채점 실패 {K.get('fabricated_plan_unknown')})" if K.get("fabricated_plan_unknown") else "")
+                + f", 속어 남은 항목 {K.get('slang_items')}",
+                "rule": "6개 중 5개 이상 + 지어낸 계획 0(3회 평균으로 최종 판정)",
+                "ok": K.get("passed", 0) >= 5 and K.get("fabricated_plan") == 0 and not K.get("fabricated_plan_unknown")})
     pn = ps.get("N") or {}
     pl = ps.get("latency") or {}
     lat = s.get("latency") or {}
@@ -795,7 +941,7 @@ def write_report(meta: dict, results: list[dict], s: dict, prev: dict | None, v3
         memo = g.get("note", "") + (f" — {reason}" if reason else "")
         memo = memo.replace("|", "/").replace("\n", " ")
         L.append(f"| {r['id']} | {r['candidate']} | {p} | {memo[:220]} | {last_lat} |")
-    L += ["", "채점 메모: A·B 수치·E·F 존댓말·G·J 속어·J 빈 이유·조수 예시 종목은 코드 규칙, B 지어낸 수치·원인·C·D·F 중요도·G·J 뜻 유지·G 지어낸 이유·정상 항목은 채점 모델 판단."
+    L += ["", "채점 메모: A·B 수치·E·F 존댓말·G·J·J2·K 속어·J·J2 빈 이유·조수 예시 종목은 코드 규칙, B 지어낸 수치·원인·C·D·F 중요도·G·J·J2 뜻 유지·G 지어낸 이유·K 살아야 할 뜻·덧붙인 뜻·정상 항목은 채점 모델 판단."
           " 채점 모델 호출이 두 번 실패한 항목은 '채점 실패'로 표시하고 기준 계산에서 실패로 셌다.", ""]
     (EXP_DIR / f"{stem}.md").write_text("\n".join(L), encoding="utf-8")
 
@@ -863,7 +1009,7 @@ def main() -> None:
     proc = None
     try:
         proc = start_server(app_dir, args.port, args.version, db_path, server_log)
-        api = Api(args.port)
+        api = Api(args.port, db_path)
         for i, item in enumerate(dataset, 1):
             raw = run_item(api, item)
             errs = [t for t in raw["setup"] + raw["turns"] if t["status"] != 200]

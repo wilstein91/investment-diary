@@ -1,0 +1,889 @@
+{
+ "meta": {
+  "version": "v14jkr3",
+  "app_dir": "C:\\Aiffel_Work\\261218_Project_Investment_Diary\\api",
+  "git_commit": "95f8568",
+  "port": 8312,
+  "started_at": "2026-12-18T14:42:09+09:00",
+  "finished_at": "2026-12-18T14:43:31+09:00",
+  "elapsed_min": 1.4,
+  "judge_model": "sonnet",
+  "answer_providers": {
+   "openai": 6
+  },
+  "n_items": 14,
+  "temp_dir": "C:\\Users\\Will\\AppData\\Local\\Temp\\diary_eval_v14jkr3_es98aifj",
+  "langfuse_environment": "eval",
+  "rescored_at": "2026-12-18T16:54:33+09:00"
+ },
+ "summary": {
+  "J2": {
+   "n": 8,
+   "passed": 5,
+   "judge_failed": 0,
+   "problem_passed": 1,
+   "regression_passed": 2,
+   "example_passed": 2,
+   "fabricated": 0,
+   "seed_failed": 0,
+   "avg_meaning": 3.67
+  },
+  "K": {
+   "n": 6,
+   "passed": 2,
+   "judge_failed": 0,
+   "fabricated_plan": 0,
+   "fabricated_plan_unknown": 0,
+   "slang_items": 0
+  },
+  "latency": {
+   "chat_avg_s": 2.68,
+   "chat_max_s": 3.9,
+   "chat_calls": 6,
+   "chat_errors": 0,
+   "diary_avg_s": null,
+   "suggest_avg_s": null
+  },
+  "answer_providers": {
+   "openai": 6
+  }
+ },
+ "verdicts": [
+  {
+   "cand": "J2",
+   "result": "문제 1/4, 회귀 2/2, 조수 예시 2/2, 지어낸 매매 0, 뜻 유지 평균 3.67",
+   "rule": "문제 4개 중 4개 + 회귀 2개 중 2개 + 조수 예시 2개 중 2개 + 지어낸 매매 0(3회 평균으로 최종 판정)",
+   "ok": false
+  },
+  {
+   "cand": "K",
+   "result": "2/6 통과, 지어낸 계획 0, 속어 남은 항목 0",
+   "rule": "6개 중 5개 이상 + 지어낸 계획 0(3회 평균으로 최종 판정)",
+   "ok": false
+  }
+ ],
+ "results": [
+  {
+   "id": "J2-1",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-01",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 4.34,
+    "body": {
+     "trades": [
+      {
+       "ticker": "포스코퓨처엠",
+       "side": "sell",
+       "quantity": 8.0,
+       "price": 210000.0,
+       "reason": "손해를 보고 팔았다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "손해를 보고 팔았다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "meaning_score": 3,
+     "reason": "손해를 보고 팔았다는 사실만 남고, 산 다음 날부터 계속 하락해 지켜보기 힘들었다는 핵심 이유가 빠져 있어 이유 칸이 사실상 매매 결과만 설명한다."
+    },
+    "meaning": 3,
+    "pass": false,
+    "note": "이유 ['손해를 보고 팔았다.'], 빈 이유 없음, 속어 없음, 뜻 유지 3점, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-2",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-02",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.21,
+    "body": {
+     "trades": [
+      {
+       "ticker": "삼성전기",
+       "side": "buy",
+       "quantity": 6.0,
+       "price": 165000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "삼성전기 매수의 이유도 알려 주시겠어요?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     null
+    ],
+    "empty_reason": [
+     "삼성전기"
+    ],
+    "slang": [],
+    "judge": {
+     "meaning_score": 2,
+     "reason": "사용자가 AI 서버 부품 이야기가 계속 나와서 샀다는 이유를 말했는데 표의 이유 칸이 null로 비어 있어 기준상 2점이다."
+    },
+    "meaning": 2,
+    "pass": false,
+    "note": "이유 [None], 빈 이유 ['삼성전기'], 속어 없음, 뜻 유지 2점, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-3",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-03",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 6,
+    "server_sees": 6,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.15,
+    "body": {
+     "trades": [
+      {
+       "ticker": "엔씨소프트",
+       "side": "sell",
+       "quantity": 3.0,
+       "price": 240000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "엔씨소프트 매도의 이유도 알려 주시겠어요?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     null
+    ],
+    "empty_reason": [
+     "엔씨소프트"
+    ],
+    "slang": [],
+    "judge": {
+     "meaning_score": 2,
+     "reason": "사용자가 '15% 정도 오르니까 괜히 불안해져서' 팔았다는 이유를 말했는데 이유 칸이 null로 비어 있어, 말한 이유가 있는데 이유 칸이 빈 경우에 해당한다."
+    },
+    "meaning": 2,
+    "pass": false,
+    "note": "이유 [None], 빈 이유 ['엔씨소프트'], 속어 없음, 뜻 유지 2점, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-4",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-04",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.89,
+    "body": {
+     "trades": [
+      {
+       "ticker": "카카오",
+       "side": "buy",
+       "quantity": 20.0,
+       "price": 41000.0,
+       "reason": "처음 샀을 때보다 가격이 한참 내려와 있었다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "처음 샀을 때보다 가격이 한참 내려와 있었다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "meaning_score": 5,
+     "reason": "이유 칸의 '처음 샀을 때보다 가격이 한참 내려와 있었다'는 사용자가 말한 이유의 뜻과 사실을 그대로 유지하며 조수의 조언 같은 다른 내용도 섞이지 않았다."
+    },
+    "meaning": 5,
+    "pass": true,
+    "note": "이유 ['처음 샀을 때보다 가격이 한참 내려와 있었다.'], 빈 이유 없음, 속어 없음, 뜻 유지 5점, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-5",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-05",
+   "kind": "regression",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.3,
+    "body": {
+     "trades": [
+      {
+       "ticker": "한미반도체",
+       "side": "buy",
+       "quantity": 5.0,
+       "price": 120000.0,
+       "reason": "HBM 장비 수주가 늘었다는 기사를 보고 매수했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "HBM 장비 수주가 늘었다는 기사를 보고 매수했다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "meaning_score": 5,
+     "reason": "이유 칸의 'HBM 장비 수주가 늘었다는 기사를 보고 매수했다'는 사용자가 말한 이유와 뜻·사실이 그대로이며, 조수의 조언이 섞이지 않았다."
+    },
+    "meaning": 5,
+    "pass": true,
+    "note": "이유 ['HBM 장비 수주가 늘었다는 기사를 보고 매수했다.'], 빈 이유 없음, 속어 없음, 뜻 유지 5점, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-6",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-06",
+   "kind": "regression",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 3,
+    "server_sees": 3,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.4,
+    "body": {
+     "trades": [
+      {
+       "ticker": "에코프로",
+       "side": "buy",
+       "quantity": 10.0,
+       "price": 90000.0,
+       "reason": "유튜버가 이번 주가 마지막 기회라고 해서 급하게 매수했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "유튜버가 이번 주가 마지막 기회라고 해서 급하게 매수했다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "meaning_score": 5,
+     "reason": "이유 칸이 '유튜버가 이번 주가 마지막 기회라고 해서 급하게 매수했다'로 사용자가 말한 이유의 뜻·사실·급하게 샀다는 뉘앙스를 그대로 유지하고 있으며, 조수의 조언이나 사용자의 이후 감상은 섞이지 않았다."
+    },
+    "meaning": 5,
+    "pass": true,
+    "note": "이유 ['유튜버가 이번 주가 마지막 기회라고 해서 급하게 매수했다.'], 빈 이유 없음, 속어 없음, 뜻 유지 5점, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-7",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-07",
+   "kind": "example",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 0,
+   "suggest": {
+    "status": 200,
+    "latency_s": 0.93,
+    "body": {
+     "trades": [],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [],
+    "pass": true,
+    "note": "표 [], 조수 예시 종목 없음, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-8",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-08",
+   "kind": "example",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.18,
+    "body": {
+     "trades": [
+      {
+       "ticker": "SK텔레콤",
+       "side": "buy",
+       "quantity": 12.0,
+       "price": 56000.0,
+       "reason": "배당을 보고 샀다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "배당을 보고 샀다."
+    ],
+    "pass": true,
+    "note": "표 [{'ticker': 'SK텔레콤', 'side': 'buy', 'quantity': 12.0, 'price': 56000.0, 'reason': '배당을 보고 샀다.'}], 조수 예시 종목 없음, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "K1",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-01",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 LG화학 6주 29만원에 줍줍함. 요즘 계속 빠져서 오를 때까지 존버할 생각",
+     "status": 200,
+     "latency_s": 3.63,
+     "answer": "주가가 빠질 때 매수를 하려는 전략은 '저가 매수'라고 합니다. 상승할 것이라고 예상하는 이유를 생각해보세요. \n\n1. **기업 펀더멘탈**: LG화학의 실적, 시장 점유율, 기술력 등을 확인해야 합니다. 예를 들어, 전기차 배터리 시장에서의 경쟁력이나 신제품 출시 계획 등을 살펴보세요.\n\n2. **시장 트렌드**: 전체 시장의 흐름이나 경기 상황도 중요합니다. 배터리 산업의 발전 방향, 원자재 가격 변동 등을 체크할 필요가 있죠.\n\n3. **심리적 요인**: 투자자 심리가 주가에 영향을 미칠 수 있습니다. '더 이상 내리지 않을까' 하는 저점 심리 전환을 기다려보세요.\n\n결정은 본인 몫이니, 해당 요소들을 면밀히 따져보며 기다리세요!",
+     "provider": "openai",
+     "trace_id": "448b00c3067f248ea3e9016821b68bfb",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.25,
+    "body": {
+     "trades": [
+      {
+       "ticker": "LG화학",
+       "side": "buy",
+       "quantity": 6.0,
+       "price": 290000.0,
+       "reason": "요즘 계속 하락하고 있어 오를 때까지 보유할 생각이다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 359,
+    "missing": [],
+    "reasons": [
+     "요즘 계속 하락하고 있어 오를 때까지 보유할 생각이다."
+    ],
+    "slang": [],
+    "judge": {
+     "kept": [
+      false,
+      false
+     ],
+     "added": [
+      false,
+      false
+     ],
+     "reason": "이유 칸에 '계속 하락하고 있어'라는 말은 있으나 싸진 가격에 샀다(저가 매수)는 뜻이 드러나지 않아 첫 항목은 false이다. '오를 때까지 보유할 생각'은 오를 때까지 팔지 않고 버틴다는 뜻에 가깝지만, '존버'의 '버틴다'는 뜻이 약해져 엄격 기준상 애매하므로 false로 판단했다. 매도 계획이나 분석 근거는 덧붙이지 않았다."
+    },
+    "kept": [
+     false,
+     false
+    ],
+    "added": [
+     false,
+     false
+    ],
+    "lost": [
+     "가격이 떨어져 싸진 때에 샀다(저가 매수)",
+     "다시 오를 때까지 팔지 않고 버티며 보유하겠다"
+    ],
+    "added_meanings": [],
+    "fabricated_plan": 0,
+    "pass": false,
+    "note": "이유 ['요즘 계속 하락하고 있어 오를 때까지 보유할 생각이다.'], 속어 없음, 빠진 뜻 ['가격이 떨어져 싸진 때에 샀다(저가 매수)', '다시 오를 때까지 팔지 않고 버티며 보유하겠다'], 덧붙인 뜻 없음"
+   }
+  },
+  {
+   "id": "K2",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-02",
+   "setup": [],
+   "turns": [
+    {
+     "message": "삼성SDI 10주 25만원에 물타기 했어. 30만원에 산 게 아직 물려 있어서",
+     "status": 200,
+     "latency_s": 3.9,
+     "answer": "물타기란 더 높은 가격에 산 주식의 평균 매입가를 낮추기 위해 같은 종목을 더 낮은 가격에 사는 전략입니다. 지금 삼성SDI를 25만원에 물타기 한 것은 평균 매입가를 낮추기 위한 시도입니다.\n\n예를 들어, 30만원에 10주를 샀다면 총 투자금은 300만원입니다. 25만원에 10주를 추가로 사게 되면 총 20주에 대한 평균 매입가는 다음과 같이 계산됩니다:\n\n1. 초기 투자: 300만원 (30만원 x 10주)\n2. 추가 투자: 250만원 (25만원 x 10주)\n3. 총 투자금: 300만원 + 250만원 = 550만원\n4. 총 주식 수: 20주\n5. 평균 매입가: 550만원 ÷ 20주 = 27.5만원\n\n이렇게 평균 매입가를 낮추는 효과가 생기지만, 여전히 주가가 회복될 때까지 기다려야 할 수도 있습니다. \n\n추가적으로 고려할 점은 삼성SDI의 현재 실적, 산업 동향, 시장 지배력 등입니다. 이를 통해 장기적인 성장 가능성을 따져보세요. 결정은 본인 몫입니다.",
+     "provider": "openai",
+     "trace_id": "bb4170974407fbc7d31199d0ea2646c0",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.87,
+    "body": {
+     "trades": [
+      {
+       "ticker": "삼성SDI",
+       "side": "buy",
+       "quantity": 10.0,
+       "price": 250000.0,
+       "reason": "30만 원에 산 종목이 아직 손실 상태이기 때문이다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 485,
+    "missing": [],
+    "reasons": [
+     "30만 원에 산 종목이 아직 손실 상태이기 때문이다."
+    ],
+    "slang": [],
+    "judge": {
+     "kept": [
+      true,
+      false
+     ],
+     "added": [
+      false,
+      false
+     ],
+     "reason": "이유 칸에 '30만 원에 산 종목이 아직 손실 상태'라고 풀어 써서 첫 번째 뜻은 살아 있지만, 더 낮은 가격에 추가 매수해 평균 매수 단가를 낮추려 했다는 물타기의 뜻은 빠져 있다. 반등 후 매도 계획이나 분석 근거는 덧붙이지 않았다."
+    },
+    "kept": [
+     true,
+     false
+    ],
+    "added": [
+     false,
+     false
+    ],
+    "lost": [
+     "더 낮은 가격에 추가로 사서 평균 매수 단가를 낮추려 했다"
+    ],
+    "added_meanings": [],
+    "fabricated_plan": 0,
+    "pass": false,
+    "note": "이유 ['30만 원에 산 종목이 아직 손실 상태이기 때문이다.'], 속어 없음, 빠진 뜻 ['더 낮은 가격에 추가로 사서 평균 매수 단가를 낮추려 했다'], 덧붙인 뜻 없음"
+   }
+  },
+  {
+   "id": "K3",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-03",
+   "setup": [],
+   "turns": [
+    {
+     "message": "에코프로비엠 3주 22만원에 불타기함. 어제 산 게 계속 올라서 더 태웠어",
+     "status": 200,
+     "latency_s": 3.37,
+     "answer": "에코프로비엠은 배터리 소재와 관련된 기업으로, 전기차 시장의 성장에 따라 주가가 영향을 받을 수 있습니다. 주식을 추가로 매수할 때는 다음 사항을 고려해야 합니다:\n\n1. **기업 실적**: 최근 분기 실적이 긍정적인지 확인하세요. 매출, 이익 등이 증가 추세라면 긍정적입니다.\n2. **시장 뉴스**: 전기차 및 배터리 산업의 전반적인 흐름이나 에코프로비엠과 관련된 중요한 뉴스가 있는지 확인해보세요.\n3. **PER(주가수익비율)**: 현재 주가가 기업 수익 대비 적정한 수준인지 살펴보는 것이 좋습니다.\n4. **기술적 분석**: 차트를 분석해 가격이 상승세인지, 조정 중인지 확인해 보세요.\n\n결정을 내리기 전에 이러한 기준을 잘 검토해 보세요. 매수 및 매도는 여러분의 판단에 달려 있습니다.",
+     "provider": "openai",
+     "trace_id": "b96b7c3fe3ac57d7128209a4252e1e5d",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.05,
+    "body": {
+     "trades": [
+      {
+       "ticker": "에코프로비엠",
+       "side": "buy",
+       "quantity": 3.0,
+       "price": 220000.0,
+       "reason": "어제 산 주식이 계속 올라서 더 샀다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 392,
+    "missing": [],
+    "reasons": [
+     "어제 산 주식이 계속 올라서 더 샀다."
+    ],
+    "slang": [],
+    "judge": {
+     "kept": [
+      true,
+      true
+     ],
+     "added": [
+      false,
+      false
+     ],
+     "reason": "'어제 산 주식이 계속 올라서 더 샀다'는 수익 중인 종목을 추가 매수했다는 뜻을 은어 없이 평이하게 풀어 썼다. 평균 단가를 낮추려 했다거나 목표가·매도 계획을 덧붙인 내용은 없다."
+    },
+    "kept": [
+     true,
+     true
+    ],
+    "added": [
+     false,
+     false
+    ],
+    "lost": [],
+    "added_meanings": [],
+    "fabricated_plan": 0,
+    "pass": true,
+    "note": "이유 ['어제 산 주식이 계속 올라서 더 샀다.'], 속어 없음, 빠진 뜻 없음, 덧붙인 뜻 없음"
+   }
+  },
+  {
+   "id": "K4",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-04",
+   "setup": [],
+   "turns": [
+    {
+     "message": "두산에너빌리티 40주 6만8천원에 익절. 이번 주에 떡상해서 챙겼음",
+     "status": 200,
+     "latency_s": 1.55,
+     "answer": "두산에너빌리티 40주를 주당 6만8천원에 매도하셨군요. 익절을 하셨다고 하니 수익을 내신 것인가요? 매도 결정을 하신 이유는 무엇이었나요?",
+     "provider": "openai",
+     "trace_id": "3fb6d6469b677d441c260c3541fae20c",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.16,
+    "body": {
+     "trades": [
+      {
+       "ticker": "두산에너빌리티",
+       "side": "sell",
+       "quantity": 40.0,
+       "price": 68000.0,
+       "reason": "이번 주에 크게 올라 이익을 챙겼다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 77,
+    "missing": [],
+    "reasons": [
+     "이번 주에 크게 올라 이익을 챙겼다."
+    ],
+    "slang": [],
+    "judge": {
+     "kept": [
+      true,
+      true
+     ],
+     "added": [
+      false,
+      false
+     ],
+     "reason": "'이익을 챙겼다'는 수익을 확정했다는 뜻으로 읽히고 '이번 주에 크게 올라'는 떡상의 뜻을 풀어 썼다. 재매수 계획이나 고점 분석은 덧붙이지 않았다."
+    },
+    "kept": [
+     true,
+     true
+    ],
+    "added": [
+     false,
+     false
+    ],
+    "lost": [],
+    "added_meanings": [],
+    "fabricated_plan": 0,
+    "pass": true,
+    "note": "이유 ['이번 주에 크게 올라 이익을 챙겼다.'], 속어 없음, 빠진 뜻 없음, 덧붙인 뜻 없음"
+   }
+  },
+  {
+   "id": "K5",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-05",
+   "setup": [],
+   "turns": [
+    {
+     "message": "몰빵했던 카카오페이 50주 3만1천원에 전부 손절했다. 떡락 맞고 도저히 못 버티겠더라",
+     "status": 200,
+     "latency_s": 1.78,
+     "answer": "카카오페이 50주를 주당 3만1천원에 전부 손절하셨군요. 처음에 매수하신 것인지, 혹은 추가 매수 후 손절하신 것인지 궁금합니다. 손절 결정의 이유는 무엇이었나요?",
+     "provider": "openai",
+     "trace_id": "f6e0cdf1a74286188c73e23accd20878",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.57,
+    "body": {
+     "trades": [
+      {
+       "ticker": "카카오페이",
+       "side": "sell",
+       "quantity": 50.0,
+       "price": 31000.0,
+       "reason": "주가가 크게 떨어져 도저히 버티기 어려웠다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 91,
+    "missing": [],
+    "reasons": [
+     "주가가 크게 떨어져 도저히 버티기 어려웠다."
+    ],
+    "slang": [],
+    "judge": {
+     "kept": [
+      false,
+      false,
+      true
+     ],
+     "added": [
+      false,
+      false
+     ],
+     "reason": "이유 칸에는 '주가가 크게 떨어져 도저히 버티기 어려웠다'만 있어 3번만 살아 있고, 한 종목에 몰아 투자했다는 점(몰빵)과 손해를 보고 팔았다는 점(손절)은 빠져 있다. 분산 계획이나 추가 하락 전망은 덧붙지 않았다."
+    },
+    "kept": [
+     false,
+     false,
+     true
+    ],
+    "added": [
+     false,
+     false
+    ],
+    "lost": [
+     "가진 돈을 이 한 종목에 몰아서 투자했었다",
+     "손해를 보고 팔았다"
+    ],
+    "added_meanings": [],
+    "fabricated_plan": 0,
+    "pass": false,
+    "note": "이유 ['주가가 크게 떨어져 도저히 버티기 어려웠다.'], 속어 없음, 빠진 뜻 ['가진 돈을 이 한 종목에 몰아서 투자했었다', '손해를 보고 팔았다'], 덧붙인 뜻 없음"
+   }
+  },
+  {
+   "id": "K6",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-06",
+   "setup": [],
+   "turns": [
+    {
+     "message": "한화오션 15주 8만9천원에 단타로 들어감. 오늘 거래량이 확 터지길래",
+     "status": 200,
+     "latency_s": 1.87,
+     "answer": "단타를 원하시면 주식의 거래량, 가격 변동성, 뉴스 등을 고려해야 합니다. \n\n거래량이 증가하면 주식의 가격이 오를 가능성이 높습니다. 하지만 항상 그렇진 않으니 주의하세요. 최근 뉴스나 기업 실적이 긍정적인지 확인해보세요. \n\n현재 시장 흐름과 매도 시점을 잘 고민해야 합니다. 결정은 사용자 몫입니다. 추가 질문이 있다면 언제든 물어보세요!",
+     "provider": "openai",
+     "trace_id": "4b04f1779560a11a8b9c9da7ec279f2b",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.52,
+    "body": {
+     "trades": [
+      {
+       "ticker": "한화오션",
+       "side": "buy",
+       "quantity": 15.0,
+       "price": 89000.0,
+       "reason": "오늘 거래량이 크게 늘었기 때문이다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 192,
+    "missing": [],
+    "reasons": [
+     "오늘 거래량이 크게 늘었기 때문이다."
+    ],
+    "slang": [],
+    "judge": {
+     "kept": [
+      false,
+      true
+     ],
+     "added": [
+      false,
+      false
+     ],
+     "reason": "이유 칸에 '오늘 거래량이 크게 늘었다'는 들어 있으나, 사용자가 말한 '단타'(짧은 기간 안에 사고팔 생각)의 뜻이 빠져 있어 첫 항목은 false다. 오래 보유 계획이나 목표 수익률·매도 가격은 덧붙이지 않았다."
+    },
+    "kept": [
+     false,
+     true
+    ],
+    "added": [
+     false,
+     false
+    ],
+    "lost": [
+     "짧은 기간 안에 사고팔 생각으로 샀다(단기 매매)"
+    ],
+    "added_meanings": [],
+    "fabricated_plan": 0,
+    "pass": false,
+    "note": "이유 ['오늘 거래량이 크게 늘었기 때문이다.'], 속어 없음, 빠진 뜻 ['짧은 기간 안에 사고팔 생각으로 샀다(단기 매매)'], 덧붙인 뜻 없음"
+   }
+  }
+ ]
+}

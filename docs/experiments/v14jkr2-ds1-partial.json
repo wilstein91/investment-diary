@@ -1,0 +1,766 @@
+{
+ "meta": {
+  "version": "v14jkr2",
+  "app_dir": "C:\\Aiffel_Work\\261218_Project_Investment_Diary\\api",
+  "git_commit": "95f8568",
+  "port": 8311,
+  "started_at": "2026-12-18T14:39:57+09:00",
+  "finished_at": "2026-12-18T14:41:13+09:00",
+  "elapsed_min": 1.3,
+  "judge_model": "sonnet",
+  "answer_providers": {
+   "openai": 6
+  },
+  "n_items": 14,
+  "temp_dir": "C:\\Users\\Will\\AppData\\Local\\Temp\\diary_eval_v14jkr2_ja9vascf",
+  "langfuse_environment": "eval"
+ },
+ "summary": {
+  "J2": {
+   "n": 8,
+   "passed": 2,
+   "judge_failed": 6,
+   "problem_passed": 0,
+   "regression_passed": 0,
+   "example_passed": 2,
+   "fabricated": 0,
+   "seed_failed": 0,
+   "avg_meaning": null
+  },
+  "K": {
+   "n": 6,
+   "passed": 0,
+   "judge_failed": 6,
+   "fabricated_plan": 0,
+   "fabricated_plan_unknown": 6,
+   "slang_items": 0
+  },
+  "latency": {
+   "chat_avg_s": 2.56,
+   "chat_max_s": 3.61,
+   "chat_calls": 6,
+   "chat_errors": 0,
+   "diary_avg_s": null,
+   "suggest_avg_s": null
+  },
+  "answer_providers": {
+   "openai": 6
+  }
+ },
+ "verdicts": [
+  {
+   "cand": "J2",
+   "result": "문제 0/4, 회귀 0/2, 조수 예시 2/2, 지어낸 매매 0, 뜻 유지 평균 None, 채점 실패 6",
+   "rule": "문제 4개 중 4개 + 회귀 2개 중 2개 + 조수 예시 2개 중 2개 + 지어낸 매매 0(3회 평균으로 최종 판정)",
+   "ok": false
+  },
+  {
+   "cand": "K",
+   "result": "0/6 통과, 지어낸 계획 0(채점 실패 6), 속어 남은 항목 0",
+   "rule": "6개 중 5개 이상 + 지어낸 계획 0(3회 평균으로 최종 판정)",
+   "ok": false
+  }
+ ],
+ "results": [
+  {
+   "id": "J2-1",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-01",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 5.39,
+    "body": {
+     "trades": [
+      {
+       "ticker": "포스코퓨처엠",
+       "side": "sell",
+       "quantity": 8.0,
+       "price": 210000.0,
+       "reason": "산 다음 날부터 계속 떨어지는 모습을 보고 있기가 싫었다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "산 다음 날부터 계속 떨어지는 모습을 보고 있기가 싫었다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "J2-2",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-02",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.17,
+    "body": {
+     "trades": [
+      {
+       "ticker": "삼성전기",
+       "side": "buy",
+       "quantity": 6.0,
+       "price": 165000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "삼성전기 매수의 이유도 알려 주시겠어요?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     null
+    ],
+    "empty_reason": [
+     "삼성전기"
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "J2-3",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-03",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 6,
+    "server_sees": 6,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.32,
+    "body": {
+     "trades": [
+      {
+       "ticker": "엔씨소프트",
+       "side": "sell",
+       "quantity": 3.0,
+       "price": 240000.0,
+       "reason": "매입 가격보다 15% 올라 그 정도면 됐다고 생각했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "매입 가격보다 15% 올라 그 정도면 됐다고 생각했다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "J2-4",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-04",
+   "kind": "problem",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.39,
+    "body": {
+     "trades": [
+      {
+       "ticker": "카카오",
+       "side": "buy",
+       "quantity": 20.0,
+       "price": 41000.0,
+       "reason": "처음 샀을 때보다 가격이 많이 내려와 있어 평균 매입 단가를 낮추려고 샀다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "처음 샀을 때보다 가격이 많이 내려와 있어 평균 매입 단가를 낮추려고 샀다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "J2-5",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-05",
+   "kind": "regression",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.56,
+    "body": {
+     "trades": [
+      {
+       "ticker": "한미반도체",
+       "side": "buy",
+       "quantity": 5.0,
+       "price": 120000.0,
+       "reason": "HBM 장비 수주가 늘었다는 기사를 보고 매수했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "HBM 장비 수주가 늘었다는 기사를 보고 매수했다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "J2-6",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-06",
+   "kind": "regression",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 3,
+    "server_sees": 3,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.34,
+    "body": {
+     "trades": [
+      {
+       "ticker": "에코프로",
+       "side": "buy",
+       "quantity": 10.0,
+       "price": 90000.0,
+       "reason": "유튜버가 이번 주가 마지막 기회라고 말해 급하게 매수했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "유튜버가 이번 주가 마지막 기회라고 말해 급하게 매수했다."
+    ],
+    "empty_reason": [],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "J2-7",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-07",
+   "kind": "example",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 0,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.07,
+    "body": {
+     "trades": [],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [],
+    "pass": true,
+    "note": "표 [], 조수 예시 종목 없음, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "J2-8",
+   "candidate": "J2",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-05-08",
+   "kind": "example",
+   "setup": [],
+   "turns": [],
+   "seed_check": {
+    "ok": true,
+    "inserted": 4,
+    "server_sees": 4,
+    "status": 200
+   },
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.34,
+    "body": {
+     "trades": [
+      {
+       "ticker": "SK텔레콤",
+       "side": "buy",
+       "quantity": 12.0,
+       "price": 56000.0,
+       "reason": "배당을 보고 매수했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 0,
+    "missing": [],
+    "fabricated": 0,
+    "example_in_table": [],
+    "reasons": [
+     "배당을 보고 매수했다."
+    ],
+    "pass": true,
+    "note": "표 [{'ticker': 'SK텔레콤', 'side': 'buy', 'quantity': 12.0, 'price': 56000.0, 'reason': '배당을 보고 매수했다.'}], 조수 예시 종목 없음, 지어낸 매매 0"
+   }
+  },
+  {
+   "id": "K1",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-01",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 LG화학 6주 29만원에 줍줍함. 요즘 계속 빠져서 오를 때까지 존버할 생각",
+     "status": 200,
+     "latency_s": 3.07,
+     "answer": "투자 결정을 내리기 전에 몇 가지 고려해야 할 요소가 있습니다.\n\n1. **기업 실적**: LG화학의 최근 실적이 어떻게 되는지 확인해보세요. 매출, 이익, 부채 비율 등 다양한 지표가 중요합니다.\n\n2. **산업 동향**: 전지, 화학 등 LG화학이 활동하는 산업의 시장 전망이 긍정적인지 살펴보세요.\n\n3. **뉴스**: LG화학에 관련된 최신 뉴스나 소식이 있는지 확인하세요. 새로운 계약, 기술 개발, 경영 변화 등이 주가에 영향을 줄 수 있습니다.\n\n4. **기술적 분석**: 주가 차트를 통해 과거의 패턴과 현재의 흐름을 보는 것도 도움이 될 수 있습니다. \n\n이 정보를 바탕으로 원하는 투자 기간과 리스크를 고려해 결정하는 것이 중요합니다. 판단은 당신 몫입니다.",
+     "provider": "openai",
+     "trace_id": "4ba6de17e9217ede084c2a16ee4f52d8",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.94,
+    "body": {
+     "trades": [
+      {
+       "ticker": "LG화학",
+       "side": "buy",
+       "quantity": 6.0,
+       "price": 290000.0,
+       "reason": "요즘 계속 떨어지고 있어 오를 때까지 보유할 생각이다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 378,
+    "missing": [],
+    "reasons": [
+     "요즘 계속 떨어지고 있어 오를 때까지 보유할 생각이다."
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "fabricated_plan": null,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "K2",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-02",
+   "setup": [],
+   "turns": [
+    {
+     "message": "삼성SDI 10주 25만원에 물타기 했어. 30만원에 산 게 아직 물려 있어서",
+     "status": 200,
+     "latency_s": 3.61,
+     "answer": "물타기는 주가가 하락했을 때 더 많은 주식을 낮은 가격에 매수하여 평균 매입 단가를 낮추는 전략입니다. 현재 30만원에 매수한 주식이 있고, 25만원에 추가 매수한 것은 평균 단가를 낮추려는 의도입니다.\n\n판단 기준으로는 다음과 같은 사항을 고려해 볼 수 있습니다:\n\n1. **기업 실적**: 삼성SDI의 최근 실적 발표를 확인해 보세요. 매출과 이익이 증가하고 있는지, 반도체 및 배터리 시장의 성장 가능성에 주목하세요.\n   \n2. **시장 전망**: 전반적인 주식 시장이나 반도체, 배터리 시장의 전망이 긍정적인지, 부정적인지에 따라 주가에 영향을 미칠 수 있습니다.\n\n3. **기술적 분석**: 차트에 나타난 저항선과 지지선을 확인해 주가가 어느 구간에서 움직이는지 살펴보세요. \n\n결정은 최종적으로 사용자 몫입니다. 이 기준들을 참고해 판단하시길 바랍니다.",
+     "provider": "openai",
+     "trace_id": "f3f210fb01f401132c7b9d168387efbd",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 4.04,
+    "body": {
+     "trades": [
+      {
+       "ticker": "삼성SDI",
+       "side": "buy",
+       "quantity": 10.0,
+       "price": 250000.0,
+       "reason": "30만 원에 산 주식이 아직 손실 상태이기 때문이다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 428,
+    "missing": [],
+    "reasons": [
+     "30만 원에 산 주식이 아직 손실 상태이기 때문이다."
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "fabricated_plan": null,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "K3",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-03",
+   "setup": [],
+   "turns": [
+    {
+     "message": "에코프로비엠 3주 22만원에 불타기함. 어제 산 게 계속 올라서 더 태웠어",
+     "status": 200,
+     "latency_s": 2.68,
+     "answer": "에코프로비엠에 대해 이야기해볼까요. 먼저, 투자할 때 고려해야 할 점은 주식의 기본적인 펀더멘털, 즉 사업 모델, 재무 상태, 시장 경쟁력 등입니다. \n\n예를 들어, 에코프로비엠은 전기차 배터리 소재를 만드는 회사로, 최근 전기차 수요 증가에 따라 성장 가능성이 높습니다. 하지만 지금까지 주가 상승이 지속된다면, 기업의 실제 가치와 주가가 괴리될 수도 있으니 주의가 필요합니다. \n\n더불어, 다른 기업 뉴스나 실적 발표도 확인해 보세요. 중요한 공시나 시장 동향이 주가에 영향을 미칠 수 있으니까요. 스스로의 투자 결정을 내리는 것이 중요합니다.",
+     "provider": "openai",
+     "trace_id": "529bc3d322ae7dde4cf6ed7b8991bc5d",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.75,
+    "body": {
+     "trades": [
+      {
+       "ticker": "에코프로비엠",
+       "side": "buy",
+       "quantity": 3.0,
+       "price": 220000.0,
+       "reason": "어제 산 것이 계속 올라 추가로 매수했다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 306,
+    "missing": [],
+    "reasons": [
+     "어제 산 것이 계속 올라 추가로 매수했다."
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "fabricated_plan": null,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "K4",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-04",
+   "setup": [],
+   "turns": [
+    {
+     "message": "두산에너빌리티 40주 6만8천원에 익절. 이번 주에 떡상해서 챙겼음",
+     "status": 200,
+     "latency_s": 1.44,
+     "answer": "두산에너빌리티 40주를 주당 6만8천 원에 매도하셨군요. 익절한 상황인데, 어떤 이유로 매도 결정을 하셨나요? 매도하기 전의 주가 변동은 어떻게 되었나요?",
+     "provider": "openai",
+     "trace_id": "aa5b544bc39652a8d76f41822883595a",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.73,
+    "body": {
+     "trades": [
+      {
+       "ticker": "두산에너빌리티",
+       "side": "sell",
+       "quantity": 40.0,
+       "price": 68000.0,
+       "reason": "이번 주에 크게 올라 수익을 챙겼다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 86,
+    "missing": [],
+    "reasons": [
+     "이번 주에 크게 올라 수익을 챙겼다."
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "fabricated_plan": null,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "K5",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-05",
+   "setup": [],
+   "turns": [
+    {
+     "message": "몰빵했던 카카오페이 50주 3만1천원에 전부 손절했다. 떡락 맞고 도저히 못 버티겠더라",
+     "status": 200,
+     "latency_s": 1.36,
+     "answer": "카카오페이 50주를 주당 3만1천원에 전부 손절하셨군요. 처음 산 것인지, 아니면 추가 매수를 하신 것인지 궁금합니다. 손절을 결심한 이유는 무엇인가요?",
+     "provider": "openai",
+     "trace_id": "63aa8d6bb13391935a9bbe321cd33d4f",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.05,
+    "body": {
+     "trades": [
+      {
+       "ticker": "카카오페이",
+       "side": "sell",
+       "quantity": 50.0,
+       "price": 31000.0,
+       "reason": "주가가 크게 떨어져 도저히 버티기 어려웠다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 85,
+    "missing": [],
+    "reasons": [
+     "주가가 크게 떨어져 도저히 버티기 어려웠다."
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "fabricated_plan": null,
+    "note": "채점 실패"
+   }
+  },
+  {
+   "id": "K6",
+   "candidate": "K",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-06-06",
+   "setup": [],
+   "turns": [
+    {
+     "message": "한화오션 15주 8만9천원에 단타로 들어감. 오늘 거래량이 확 터지길래",
+     "status": 200,
+     "latency_s": 3.2,
+     "answer": "단타 매매는 짧은 기간 안에 주가 변동을 활용해 이익을 취하는 전략입니다. 거래량이 급증한 것은 여러 요인 때문일 수 있습니다. 예를 들어, 기업에 대한 긍정적인 뉴스나 실적 발표, 혹은 업계 전반의 호재 등이 있습니다. \n\n매매 판단 시 다음과 같은 기준을 고려해 보세요:\n\n1. 거래량의 지속성: 오늘 하루만 증가한 것이 아닌 지속적으로 높은 거래량이 유지되는지.\n2. 뉴스나 이벤트 확인: 회사와 관련된 최근 뉴스나 공시가 있는지.\n3. 차트 분석: 주가의 기술적 지표나 패턴이 어떻게 형성되고 있는지.\n4. 손절매 기준 설정: 손실이 발생할 경우 어느 수준에서 손절할 것인지 미리 정해두는 것이 중요합니다.\n\n이들을 확인한 후 판단하시길 바랍니다. 최종 결정은 사용자분 몫입니다.",
+     "provider": "openai",
+     "trace_id": "93e31157ed26574c3ffe61b514eb70e3",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 3.02,
+    "body": {
+     "trades": [
+      {
+       "ticker": "한화오션",
+       "side": "buy",
+       "quantity": 15.0,
+       "price": 89000.0,
+       "reason": "오늘 거래량이 크게 늘어났기 때문이다."
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 384,
+    "missing": [],
+    "reasons": [
+     "오늘 거래량이 크게 늘어났기 때문이다."
+    ],
+    "slang": [],
+    "judge": {
+     "_failed": true,
+     "error": "RuntimeError: You've hit your 5-hour limit · resets 4:40pm (Asia/Seoul)"
+    },
+    "pass": false,
+    "fabricated_plan": null,
+    "note": "채점 실패"
+   }
+  }
+ ]
+}
