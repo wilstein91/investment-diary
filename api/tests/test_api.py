@@ -69,6 +69,46 @@ def test_chat_fallback_records_provider(client, monkeypatch):
     assert r.json()["assistant_message"]["provider"] == "claude-cli"
 
 
+@pytest.mark.parametrize("text, expected", [
+    ("삼성전자 200주, 오늘 주당 18만원에 매수했어.", True),
+    ("오늘 에코프로 30주 손절했어.", True),
+    ("물려 있던 LG에너지솔루션 오늘 절반 정리했다.", True),
+    ("처음으로 미국 주식 샀어. 테슬라 3주.", True),
+    ("오늘 계좌가 -8% 찍혔어.", True),
+    ("삼성전자 살까 고민 중인데 PER부터 봐야 해?", False),   # 계획·질문
+    ("친구는 어제 테슬라 샀다는데 나는 안 샀어", False),     # 남 이야기·안 샀음
+    ("손절은 언제 하는 게 좋아?", False),
+    ("PER이 뭐예요?", False),
+])
+def test_is_trade_talk(text, expected):
+    from app.main import is_trade_talk
+    assert is_trade_talk(text) is expected
+
+
+def test_drop_judgement():
+    from app.main import TRADE_TALK_FALLBACK, drop_judgement
+    assert drop_judgement("힘드셨겠어요. 에코프로 30주를 손절하셨군요. 어떤 이유였나요?") == \
+        "에코프로 30주를 손절하셨군요. 어떤 이유였나요?"
+    assert drop_judgement("축하합니다! 정말 잘하셨어요.") == TRADE_TALK_FALLBACK
+
+
+def test_chat_trade_talk_uses_addendum_and_filter(client, monkeypatch):
+    seen = []
+
+    class Praising(llm.FakeProvider):
+        def complete(self, system, messages, json_mode, task):
+            seen.append(system)
+            return "축하해요! 테슬라 3주를 사셨군요. 처음 산 건가요?", None
+
+    use_providers(monkeypatch, Praising())
+    r = client.post("/api/chat", json={"date": DAY, "message": "처음으로 미국 주식 샀어. 테슬라 3주."})
+    assert r.json()["assistant_message"]["content"] == "테슬라 3주를 사셨군요. 처음 산 건가요?"
+    assert seen[0] == prompts.CHAT_SYSTEM + prompts.CHAT_TRADE_TALK_ADDENDUM
+    r = client.post("/api/chat", json={"date": DAY, "message": "PER이 뭐예요?"})
+    assert seen[1] == prompts.CHAT_SYSTEM  # 매매 이야기가 아니면 지시문·답 그대로
+    assert r.json()["assistant_message"]["content"].startswith("축하해요!")
+
+
 def test_call_reports_fallback_from(monkeypatch):
     use_providers(monkeypatch, FailingProvider("openai"), FailingProvider("claude-cli"), llm.FakeProvider("codex-cli"))
     result = llm.call("sys", [{"role": "user", "content": "질문"}], task="chat-turn")
