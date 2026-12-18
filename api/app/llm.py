@@ -214,8 +214,9 @@ class FakeProvider:
                         "missing_question": "삼성전자를 얼마에 사셨나요?"}
             return json.dumps(data, ensure_ascii=False), None
         if task == "trade-suggest":
-            # 사용자 말에 '샀'·'팔았'이 있으면 매매 한 줄(가격·이유 빈 칸), 없으면 빈 표
-            found = any(w in last for w in ("샀", "팔았"))
+            # 사용자 말에 '샀'·'팔았'이 있으면 매매 한 줄(가격·이유 빈 칸), 없으면 빈 표([조수] 말은 보지 않음)
+            user_lines = [ln for ln in last.splitlines() if "[조수]" not in ln]
+            found = any(w in ln for ln in user_lines for w in ("샀", "팔았"))
             data = {"trades": [{"ticker": "삼성전자", "side": "buy", "quantity": 10, "price": None, "reason": None}]
                     if found else [], "missing_question": None}
             return json.dumps(data, ensure_ascii=False), None

@@ -301,13 +301,15 @@ def parse_trades(body: TradeParseIn):
 def suggest_trades(date: str | None = None, session: Session = Depends(get_session)):
     """그날 채팅에서 사용자가 말한 매매를 찾아 표 초안을 만든다. 저장하지 않는다."""
     d = day(date)
-    # 사용자 말만 본다(조수가 든 예시 매매를 실제 매매로 착각하지 않게)
-    said = [m.content for m in session.exec(
-        select(ChatMessage).where(ChatMessage.date == d, ChatMessage.role == "user").order_by(ChatMessage.id))]
-    if not said:  # 그날 대화가 없으면 AI 를 부르지 않는다
+    # v15(J): 조수의 말도 '[조수]' 표시로 대화 순서대로 함께 보낸다. 이유를 조수 되묻기의 다음 턴 답으로
+    # 말하면 사용자 말만으로는 어느 매매의 이유인지 알 수 없어서. 조수 말에서 매매를 만들지 않는 건 지시문이 막는다.
+    rows = list(session.exec(select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id)))
+    said = [(m.role, m.content) for m in rows]
+    user_count = sum(1 for role, _ in said if role == "user")
+    if not user_count:  # 그날 사용자 말이 없으면 AI 를 부르지 않는다
         return {"trades": [], "missing_question": None}
 
-    with observability.trace("trade-suggest", d, {"date": d, "user_message_count": len(said)}) as t:
+    with observability.trace("trade-suggest", d, {"date": d, "user_message_count": user_count}) as t:
         try:
             result = llm.call(prompts.TRADE_SUGGEST_SYSTEM,
                               [{"role": "user", "content": trade_suggest_user_content(d, said)}],

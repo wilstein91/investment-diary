@@ -210,7 +210,8 @@ def test_trade_suggest_from_chat(client, monkeypatch):
     assert client.get("/api/trades", params={"date": DAY}).json()["trades"] == []  # 저장하지 않음
 
 
-def test_trade_suggest_sends_only_user_messages(client, monkeypatch):
+def test_trade_suggest_sends_assistant_turns_marked_in_order(client, monkeypatch):
+    # v15(J): 조수 말도 '[조수]' 표시로 대화 순서대로 함께 보낸다(다음 턴에 답한 이유의 맥락)
     seen = {}
 
     class Spy(llm.FakeProvider):
@@ -223,7 +224,38 @@ def test_trade_suggest_sends_only_user_messages(client, monkeypatch):
     client.post("/api/chat", json={"date": DAY, "message": "물타기가 뭐야?"})
     client.get("/api/trades/suggest", params={"date": DAY})
     assert seen["system"] == prompts.TRADE_SUGGEST_SYSTEM
-    assert "1. 물타기가 뭐야?" in seen["content"] and "가짜 응답" not in seen["content"]
+    lines = seen["content"].splitlines()
+    assert "1. [사용자] 물타기가 뭐야?" in lines
+    assert any(ln.startswith("2. [조수] (가짜 응답)") for ln in lines)
+    assert "[조수] 말에서는 매매를 만들지 않는다" in prompts.TRADE_SUGGEST_SYSTEM
+
+
+def test_trade_suggest_user_content_trims_long_assistant_answer():
+    from app.diary import SUGGEST_ASSISTANT_LIMIT, trade_suggest_user_content
+    long_answer = "가" * (SUGGEST_ASSISTANT_LIMIT + 50)
+    out = trade_suggest_user_content(DAY, [("user", "삼성전자 10주 18만원에 팔았어"),
+                                           ("assistant", "어떤 이유로\n파셨나요? " + long_answer),
+                                           ("user", "아 이유? 사자마자 내려서 속상했어")])
+    lines = out.splitlines()
+    assert lines[2] == "[오늘 채팅 대화(순서대로)]"
+    assert lines[3] == "1. [사용자] 삼성전자 10주 18만원에 팔았어"
+    assert lines[4].startswith("2. [조수] 어떤 이유로 파셨나요?") and lines[4].endswith("…(생략)")  # 줄바꿈 없이 한 줄
+    assert len(lines[4]) < SUGGEST_ASSISTANT_LIMIT + 30  # 앞부분만 잘라 넣음
+    assert lines[5] == "3. [사용자] 아 이유? 사자마자 내려서 속상했어"
+
+
+def test_trade_suggest_ignores_trade_words_in_assistant_turns(client, monkeypatch):
+    # 가짜 모드: 조수 답에만 '샀'이 있으면 매매를 만들지 않는다(조수 예시 매매를 표에 넣지 않는 규칙의 흉내)
+    class EchoAssistant(llm.FakeProvider):
+        def complete(self, system, messages, json_mode, task):
+            if task == "chat-turn":
+                return "예를 들어 현대차를 25만원에 10주 샀다면 평균 단가는 이렇게 됩니다.", None
+            return super().complete(system, messages, json_mode, task)
+
+    use_providers(monkeypatch, EchoAssistant())
+    client.post("/api/chat", json={"date": DAY, "message": "물타기가 뭔지 예를 들어 줘"})
+    out = client.get("/api/trades/suggest", params={"date": DAY}).json()
+    assert out == {"trades": [], "missing_question": None}
 
 
 def test_trade_prompts_extract_raw_reason():

@@ -85,11 +85,21 @@ def trade_parse_user_content(text: str, previous: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def trade_suggest_user_content(date: str, said: list[str]) -> str:
-    """매매 초안 때 AI 에게 보낼 그날 사용자 말 목록(번호를 붙여 순서를 알 수 있게)."""
-    lines = [f"[날짜] {date}", "", "[오늘 사용자가 채팅에서 한 말]"]
-    for i, text in enumerate(said, 1):
-        lines.append(f"{i}. {text if len(text) <= 1000 else text[:1000] + ' …(생략)'}")
+SUGGEST_ASSISTANT_LIMIT = 300  # 미리 채우기에 넣는 조수 답 한 개의 최대 글자 수(토큰 절약, 질문 맥락만 있으면 됨)
+
+
+def trade_suggest_user_content(date: str, said: list[tuple[str, str]]) -> str:
+    """매매 초안 때 AI 에게 보낼 그날 대화(번호를 붙여 순서를 알 수 있게).
+
+    said 는 (role, content) 목록. 조수 말은 '[조수]' 표시를 붙이고 앞부분만 넣는다(v15, J).
+    """
+    lines = [f"[날짜] {date}", "", "[오늘 채팅 대화(순서대로)]"]
+    for i, (role, text) in enumerate(said, 1):
+        if role == "assistant":
+            short = text if len(text) <= SUGGEST_ASSISTANT_LIMIT else text[:SUGGEST_ASSISTANT_LIMIT] + " …(생략)"
+            lines.append(f"{i}. [조수] {' '.join(short.split())}")
+        else:
+            lines.append(f"{i}. [사용자] {text if len(text) <= 1000 else text[:1000] + ' …(생략)'}")
     return "\n".join(lines)
 
 
