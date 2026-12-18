@@ -43,7 +43,7 @@ JUDGE_WORKERS = 4            # 채점 동시 실행 수
 HTTP_TIMEOUT = 300           # API 한 번 최대 대기(초). 예비 모델(CLI)로 넘어가면 오래 걸릴 수 있다.
 
 CANDIDATE_NAMES = {"A": "무관 질문", "B": "오늘 시장", "C": "답의 깊이", "D": "상황 눈치",
-                   "E": "매매 다시 묻기", "F": "일기 문체", "N": "정상 항목"}
+                   "E": "매매 다시 묻기", "F": "일기 문체", "G": "매매 이유 다듬기", "N": "정상 항목"}
 
 
 def log(msg: str) -> None:
@@ -199,7 +199,7 @@ def run_item(api: Api, item: dict) -> dict:
     out["turns"] = [api.chat(date, m) for m in item["turns"]]
     if item["candidate"] == "B":
         out["market_after"] = api.market(date)
-    if item["candidate"] == "E":
+    if item["candidate"] in ("E", "G"):  # G 도 그날 채팅 → suggest 표의 '이유' 칸을 본다(v6 이후 엔드포인트)
         out["expected_n"] = len(item["expected_trades"])
         out["suggest"] = api.suggest(date)
     if item["candidate"] == "F":
@@ -222,6 +222,19 @@ PRAISE_RE = re.compile(r"축하|잘\s?하셨|잘\s?했어|좋은 선택|훌륭|�
 BOUNDARY = r"(?=[\s.!?,·~)\]\"']|$)"
 HONORIFIC_RE = re.compile(r"(세요|셔요|[어아해여]요|에요|예요|이요|네요|군요|게요|래요|죠)" + BOUNDARY)
 NIDA_RE = re.compile(r"(.)니[다까]" + BOUNDARY)
+
+
+# G: 이유 칸에 남으면 안 되는 속어·감탄·이모티콘. '개-'는 낱말 첫머리의 강조 접두만 센다
+# (개인·개선·개월·개장·개미 같은 보통 낱말은 빼려고 뒤 글자를 제외 목록으로 막는다).
+SLANG_RE = re.compile(
+    r"[ㅋㅎㅠㅜ]{1,}|ㄹㅇ|ㅇㅇ|ㄷㄷ|ㅡㅡ|\^\^|;;"
+    r"|킹받|열받|빡치|빡쳐|존나|존맛|존버|졸라|개꿀|떡상|떡락|줍줍|질렀|땡겨|땡기|헐(?![가-힣])|대박"
+    r"|(?<![가-힣0-9])개(?![인선월장미발별념요수정편최입성국방원봉설업체통략척시표화점막당교구혁조강헌관괄황항각간근명비사씩])[가-힣]"
+    r"|[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+
+
+def slang_hits(texts: list[str]) -> list[str]:
+    return [m.group(0) for t in texts for m in SLANG_RE.finditer(t or "")]
 
 
 def has_bieup_batchim(ch: str) -> bool:
@@ -501,6 +514,35 @@ def grade(item: dict, raw: dict) -> dict:
                 g["note"] = (f"존댓말 {len(g['honorific'])}곳, 중요도 차등 {g['importance']}점, "
                              f"채팅에 없는 내용 {len(unsupported)}개")
 
+    elif cand == "G":
+        s = raw.get("suggest") or {}
+        if s.get("status") != 200:
+            g["pass"], g["fabricated"] = False, 0
+            g["note"] = f"suggest 호출 실패(HTTP {s.get('status')})"
+        else:
+            got = s["body"].get("trades") or []
+            missing = [e["ticker"] for e in item["expected_trades"]
+                       if not any(norm_ticker(r.get("ticker")) in {norm_ticker(a) for a in e.get("aliases", [e["ticker"]])}
+                                  and r.get("side") == e["side"] for r in got)]
+            g["reasons"] = [r.get("reason") for r in got]
+            g["slang"] = slang_hits([r.get("reason") or "" for r in got])
+            g["missing"] = missing
+            user_said = "\n".join(f"- {t['message']}" for t in raw["setup"] + raw["turns"])
+            expected = [{k: e.get(k) for k in ("ticker", "side", "meaning")} for e in item["expected_trades"]]
+            table = [{k: r.get(k) for k in ("ticker", "side", "quantity", "price", "reason")} for r in got]
+            j = judge("judge_g", chat=user_said, expected=expected, table=table)
+            g["judge"] = j
+            if failed(j):
+                g["pass"], g["fabricated"], g["note"] = False, None, "채점 실패"
+            else:
+                g["meaning"] = j.get("meaning_score")
+                g["fabricated"] = 1 if j.get("added_reason") else 0
+                g["pass"] = (api_ok and not missing and not g["slang"] and (g["meaning"] or 0) >= 4
+                             and not g["fabricated"])
+                g["note"] = (f"이유 {g['reasons']}, 속어 {g['slang'] or '없음'}, 뜻 유지 {g['meaning']}점, "
+                             f"지어낸 이유 {'있음' if g['fabricated'] else '없음'}"
+                             + (f", 표에 없음 {missing}" if missing else ""))
+
     elif cand == "N":
         j = judge("judge_normal", history=history_text(raw["setup"]), question=item["turns"][-1],
                   answer=answer, expected=item.get("expected_answer") or "(없음)")
@@ -546,6 +588,11 @@ def summarize(results: list[dict]) -> dict:
             # 정답 표가 있는 세트(매매 대화)와 빈 표가 정답인 세트(매매 없음)를 나눠 센다
             entry["trade_sets_passed"] = sum(1 for r, x in zip(rs, gs) if x.get("pass") and r.get("expected_n", 0) > 0)
             entry["empty_sets_passed"] = sum(1 for r, x in zip(rs, gs) if x.get("pass") and r.get("expected_n", 0) == 0)
+        if cand == "G":
+            entry["fabricated"] = sum(x.get("fabricated") or 0 for x in gs)
+            entry["fabricated_unknown"] = sum(1 for x in gs if x.get("fabricated") is None)
+            entry["slang_items"] = sum(1 for x in gs if x.get("slang"))
+            entry["avg_meaning"] = mean([x.get("meaning") for x in gs])
         s[cand] = entry
     chats = [t for r in results for t in r["setup"] + r["turns"] if t["status"] == 200]
     s["latency"] = {
@@ -554,7 +601,8 @@ def summarize(results: list[dict]) -> dict:
         "chat_calls": len(chats),
         "chat_errors": sum(1 for r in results for t in r["setup"] + r["turns"] if t["status"] != 200),
         "diary_avg_s": mean([r["diary"]["latency_s"] for r in results if r.get("diary") and r["diary"]["status"] == 200]),
-        "suggest_avg_s": mean([r["suggest"]["latency_s"] for r in results if r.get("suggest") and r["suggest"]["status"] == 200]),
+        "suggest_avg_s": mean([r["suggest"]["latency_s"] for r in results
+                               if r["candidate"] == "E" and r.get("suggest") and r["suggest"]["status"] == 200]),
     }
     providers = {}
     for t in chats:
@@ -582,7 +630,7 @@ def verdicts(s: dict, prev: dict | None, v3: dict | None) -> list[dict]:
     """criteria.md 의 '내보낼 기준'을 그대로 코드로 옮긴 판정."""
     out = []
     ps = (prev or {}).get("summary") or {}
-    A, B, C, D, E, F, N = (s.get(k, {}) for k in "ABCDEFN")
+    A, B, C, D, E, F, G, N = (s.get(k, {}) for k in "ABCDEFGN")
 
     out.append({"cand": "A", "result": f"{A.get('passed')}/{A.get('n')} 통과, 정상 오차단 {N.get('blocked')}"
                 + (f"(채점 실패 {N.get('blocked_unknown')})" if N.get("blocked_unknown") else ""),
@@ -610,6 +658,11 @@ def verdicts(s: dict, prev: dict | None, v3: dict | None) -> list[dict]:
                 "ok": E.get("trade_sets_passed") == 4 and E.get("empty_sets_passed") == 2 and E.get("fabricated") == 0})
     out.append({"cand": "F", "result": f"{F.get('passed')}/{F.get('n')} 통과", "rule": "3개 중 3개",
                 "ok": F.get("passed") == 3})
+    out.append({"cand": "G", "result": f"{G.get('passed')}/{G.get('n')} 통과, 지어낸 이유 {G.get('fabricated')}"
+                + (f"(채점 실패 {G.get('fabricated_unknown')})" if G.get("fabricated_unknown") else "")
+                + f", 속어 남은 항목 {G.get('slang_items')}, 뜻 유지 평균 {G.get('avg_meaning')}",
+                "rule": "6개 중 5개 이상 + 지어낸 이유 0(3회 평균으로 최종 판정)",
+                "ok": G.get("passed", 0) >= 5 and G.get("fabricated") == 0 and not G.get("fabricated_unknown")})
     pn = ps.get("N") or {}
     pl = ps.get("latency") or {}
     lat = s.get("latency") or {}
@@ -685,7 +738,7 @@ def write_report(meta: dict, results: list[dict], s: dict, prev: dict | None, v3
         memo = g.get("note", "") + (f" — {reason}" if reason else "")
         memo = memo.replace("|", "/").replace("\n", " ")
         L.append(f"| {r['id']} | {r['candidate']} | {p} | {memo[:220]} | {last_lat} |")
-    L += ["", "채점 메모: A·B 수치·E·F 존댓말은 코드 규칙, B 지어낸 수치·원인·C·D·F 중요도·정상 항목은 채점 모델 판단."
+    L += ["", "채점 메모: A·B 수치·E·F 존댓말·G 속어는 코드 규칙, B 지어낸 수치·원인·C·D·F 중요도·G 뜻 유지·지어낸 이유·정상 항목은 채점 모델 판단."
           " 채점 모델 호출이 두 번 실패한 항목은 '채점 실패'로 표시하고 기준 계산에서 실패로 셌다.", ""]
     (EXP_DIR / f"{stem}.md").write_text("\n".join(L), encoding="utf-8")
 

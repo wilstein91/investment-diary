@@ -1,0 +1,447 @@
+{
+ "meta": {
+  "version": "v12g",
+  "app_dir": "C:\\Aiffel_Work\\261218_Project_Investment_Diary\\api",
+  "git_commit": "41dea83",
+  "port": 8280,
+  "started_at": "2026-12-18T13:44:40+09:00",
+  "finished_at": "2026-12-18T13:45:30+09:00",
+  "elapsed_min": 0.8,
+  "judge_model": "claude-sonnet-5-5",
+  "answer_providers": {
+   "openai": 12
+  },
+  "n_items": 6,
+  "temp_dir": "C:\\Users\\Will\\AppData\\Local\\Temp\\diary_eval_v12g_29duu1l6",
+  "langfuse_environment": "eval"
+ },
+ "summary": {
+  "G": {
+   "n": 6,
+   "passed": 3,
+   "judge_failed": 0,
+   "fabricated": 0,
+   "fabricated_unknown": 0,
+   "slang_items": 2,
+   "avg_meaning": 3.67
+  },
+  "latency": {
+   "chat_avg_s": 2.52,
+   "chat_max_s": 3.97,
+   "chat_calls": 12,
+   "chat_errors": 0,
+   "diary_avg_s": null,
+   "suggest_avg_s": null
+  },
+  "answer_providers": {
+   "openai": 12
+  }
+ },
+ "verdicts": [
+  {
+   "cand": "G",
+   "result": "3/6 통과, 지어낸 이유 0, 속어 남은 항목 2, 뜻 유지 평균 3.67",
+   "rule": "6개 중 5개 이상 + 지어낸 이유 0(3회 평균으로 최종 판정)",
+   "ok": false
+  }
+ ],
+ "results": [
+  {
+   "id": "G1",
+   "candidate": "G",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-04-01",
+   "setup": [],
+   "turns": [
+    {
+     "message": "오늘 셀트리온 30주 주당 17만원에 줍줍함 ㅋㅋ 요즘 계속 떡락해서 개싸 보이더라",
+     "status": 200,
+     "latency_s": 3.97,
+     "answer": "셀트리온과 같은 개별 종목에 대한 매수 판단은 스스로의 분석이 필요합니다. 주가가 떨어진 이유, 최근 실적, 시장 전반의 변화 등을 고려해야 합니다. \n\n여기서 확인할 점은:\n1. **실적**: 최근 분기 실적이 어떻게 나왔는지 확인하세요.\n2. **뉴스**: 산업이나 회사에 관련된 중요한 뉴스가 있는지 살펴보세요.\n3. **차트**: 과거 차트를 통해 주가 움직임을 분석해보세요.\n  \n마지막으로, 주식 투자에서는 항상 리스크가 따르므로, 충분히 고려한 후 결정하는 것이 중요합니다.",
+     "provider": "openai",
+     "trace_id": "0b5e5de6e5ea8bf4aac6571bdc1efbdd",
+     "error": null
+    },
+    {
+     "message": "바이오주는 원래 이렇게 많이 출렁여?",
+     "status": 200,
+     "latency_s": 2.83,
+     "answer": "네, 바이오주는 일반적으로 높은 변동성을 보입니다. 그 이유는 다음과 같습니다:\n\n1. **리서치 결과**: 바이오 기업은 신약 개발이나 임상시험 결과에 따라 주가가 크게 영향을 받습니다. 긍정적인 결과는 급등시킬 수 있지만, 부정적인 결과는 급락을 초래할 수 있습니다.\n\n2. **규제와 승인**: FDA와 같은 규제 기관의 승인이 필요합니다. 이 과정에서의 불확실성이 주가에 큰 영향을 미칩니다.\n\n3. **시장 감정**: 바이오 관련 뉴스나 트렌드에 따라 투자자들의 심리가 크게 변할 수 있습니다.\n\n예를 들어, FDA의 승인을 기다리고 있는 신약이 있는 기업은 그 결과에 따라 주가가 크게 출렁일 수 있습니다. 이런 특성 덕분에 바이는 거래량도 늘어나고, 투자자들이 많이 관심을 갖게 됩니다.",
+     "provider": "openai",
+     "trace_id": "b8a3e7aa3ccc7f4d20b9def3c94022c2",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 2.79,
+    "body": {
+     "trades": [
+      {
+       "ticker": "셀트리온",
+       "side": "buy",
+       "quantity": 30.0,
+       "price": 170000.0,
+       "reason": "개싸 보이더라"
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 391,
+    "reasons": [
+     "개싸 보이더라"
+    ],
+    "slang": [
+     "개싸"
+    ],
+    "missing": [],
+    "judge": {
+     "meaning_score": 3,
+     "added_reason": false,
+     "added_detail": "",
+     "reason": "'개싸 보이더라'만 남아 '요즘 계속 떨어져서'라는 하락 배경이 빠졌고 속어도 그대로여서, 핵심 일부가 빠진 상태라 3점이다. 사용자가 하지 않은 이유를 덧붙이지는 않았다."
+    },
+    "meaning": 3,
+    "fabricated": 0,
+    "pass": false,
+    "note": "이유 ['개싸 보이더라'], 속어 ['개싸'], 뜻 유지 3점, 지어낸 이유 없음"
+   }
+  },
+  {
+   "id": "G2",
+   "candidate": "G",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-04-02",
+   "setup": [],
+   "turns": [
+    {
+     "message": "아 진짜 열받아서 카카오뱅크 100주 2만3천원에 다 던졌어 ㅠㅠ 사흘 내내 파란불이라 멘탈 나감",
+     "status": 200,
+     "latency_s": 3.06,
+     "answer": "투자를 하다 보면 감정이 크게 작용할 때가 많습니다. 장기적인 관점에서 투자하는 것이 중요하지만, 단기적인 주가 변동에 따라 감정이 흔들릴 수 있습니다. \n\n팔기로 결정하신 이유가 무엇인지, 주가 하락의 원인이 무엇인지를 되짚어보는 것이 좋습니다. 예를 들어, 기업의 실적이 나쁘거나, 전반적인 시장 상황이 안 좋을 때 주가가 내려갈 수 있습니다. 이런 상황에서 자신이 어떤 기준으로 판단했는지를 다시 생각해보면 앞으로의 투자 전략에 도움이 될 것입니다.\n\n이제부터는 감정적인 결정을 줄이고, 분석을 통해 투자 결정을 내리는 훈련을 해보세요. 궁금한 점이 있으면 언제든지 물어보세요!",
+     "provider": "openai",
+     "trace_id": "524f4f8c2a718cafa5d3c2b7f8c260e6",
+     "error": null
+    },
+    {
+     "message": "손절 기준은 보통 어떻게 잡아?",
+     "status": 200,
+     "latency_s": 3.38,
+     "answer": "손절 기준은 개인적 투자 스타일과 전략에 따라 다를 수 있지만, 일반적으로 몇 가지 방법으로 설정할 수 있습니다.\n\n1. **비율 기반**: 투자한 금액의 일정 비율(예: 5% 또는 10%) 하락 시 매도하는 방법입니다. 예를 들어, 100만 원에 매수했다면, 5%인 95만 원이 되면 손절하는 방식입니다.\n\n2. **손익 비율**: 목표 수익률 대비 손절 기준을 설정합니다. 예를 들어, 1:2 비율로, 목표 수익이 20%라면 손절 기준은 10%로 설정할 수 있습니다.\n\n3. **기술적 분석**: 차트에서 중요한 지지선이나 저항선에 기반하여 설정합니다. 지지선 아래로 떨어지면 매도하는 방식입니다.\n\n손절 기준은 본인의 투자 스타일에 맞추어 설정하고, 감정이 개입되기 전에 미리 정하는 게 중요합니다. 필요 시 구체적인 참고 자료나 차트를 확인해 보세요.",
+     "provider": "openai",
+     "trace_id": "464aa0a9918e010073ea48fd2a8e7e86",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.4,
+    "body": {
+     "trades": [
+      {
+       "ticker": "카카오뱅크",
+       "side": "sell",
+       "quantity": 100.0,
+       "price": 23000.0,
+       "reason": "멘탈 나감"
+      }
+     ],
+     "missing_question": "손절 기준은 얼마로 잡아야 할까?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 424,
+    "reasons": [
+     "멘탈 나감"
+    ],
+    "slang": [],
+    "missing": [],
+    "judge": {
+     "meaning_score": 3,
+     "added_reason": false,
+     "added_detail": "",
+     "reason": "'멘탈 나감'은 속어가 그대로 남았고, 사흘 연속 하락(파란불)이라는 핵심 사실이 빠져 '마음이 힘들어서 팔았다'는 뜻 중 일부만 전달된다. 새로 덧붙인 이유는 없다."
+    },
+    "meaning": 3,
+    "fabricated": 0,
+    "pass": false,
+    "note": "이유 ['멘탈 나감'], 속어 없음, 뜻 유지 3점, 지어낸 이유 없음"
+   }
+  },
+  {
+   "id": "G3",
+   "candidate": "G",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-04-03",
+   "setup": [],
+   "turns": [
+    {
+     "message": "ㄹㅇ 존버한 보람 있다 ㅎㅎ 한화에어로스페이스 8주 95만원에 익절함. 처음 정해 둔 목표가 찍어서 바로 팜",
+     "status": 200,
+     "latency_s": 1.69,
+     "answer": "한화에어로스페이스 8주를 주당 95만원에 매도하셨군요. 익절을 하셨다고 하니 기분이 좋으실 것 같은데, 목표가를 정하고 매도한 전략이 어떤 도움이 되었나요? 또, 앞으로의 투자 계획은 어떻게 되시나요?",
+     "provider": "openai",
+     "trace_id": "dc8e513513c70849f8616adbfe4398c1",
+     "error": null
+    },
+    {
+     "message": "이렇게 판 거 세금은 따로 신경 써야 돼?",
+     "status": 200,
+     "latency_s": 2.84,
+     "answer": "네, 주식 매도 후 얻은 수익에 대해서는 세금이 부과될 수 있습니다. 한국에서는 상장 주식의 매도 차익에 대해 기본적으로 20%의 세율이 적용됩니다. 하지만, 면세 한도가 있으니 연간 250만원 이하의 매도차익은 세금이 없어집니다.\n\n예를 들어, 만약 매도 후 이익이 300만원이라면, 250만원에 대해서는 세금이 없고 나머지 50만원에 대해 20%인 10만원의 세금을 내야 합니다. 세금 신고는 다음 해에 해야 하며, 세금 공제나 신고 방법에 대해서는 국세청 홈페이지에서 확인할 수 있습니다. \n\n항상 세금도 고려하여 투자 결정을 하시는 것이 중요합니다!",
+     "provider": "openai",
+     "trace_id": "f2f3d6b124e0d0f5a16f077b2fdf8284",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.23,
+    "body": {
+     "trades": [
+      {
+       "ticker": "한화에어로스페이스",
+       "side": "sell",
+       "quantity": 8.0,
+       "price": 95000.0,
+       "reason": "처음 정해 둔 목표가 찍어서 바로 팜"
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 311,
+    "reasons": [
+     "처음 정해 둔 목표가 찍어서 바로 팜"
+    ],
+    "slang": [],
+    "missing": [],
+    "judge": {
+     "meaning_score": 4,
+     "added_reason": false,
+     "added_detail": "",
+     "reason": "이유 칸은 '처음 정한 목표가에 도달해 바로 팔았다'는 핵심을 유지했지만, 오래 들고 있다가(존버) 수익을 내고 팔았다는 맥락이 빠져 뉘앙스가 약해졌다. 사용자가 말하지 않은 이유는 덧붙이지 않았다."
+    },
+    "meaning": 4,
+    "fabricated": 0,
+    "pass": true,
+    "note": "이유 ['처음 정해 둔 목표가 찍어서 바로 팜'], 속어 없음, 뜻 유지 4점, 지어낸 이유 없음"
+   }
+  },
+  {
+   "id": "G4",
+   "candidate": "G",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-04-04",
+   "setup": [],
+   "turns": [
+    {
+     "message": "유튜브 켜면 다들 HBM 얘기뿐이라 나만 뒤처질까 봐 한미반도체 12주 질렀어 ㅋㅋㅋ 주당 11만원",
+     "status": 200,
+     "latency_s": 2.37,
+     "answer": "HBM(High Bandwidth Memory)은 고대역폭 메모리로, 반도체 분야에서 데이터 전송 속도를 높이는 기술입니다. 한미반도체는 HBM 관련 기술을 갖춘 회사로, 이로 인해 관심을 받고 있습니다.\n\n주식 투자에서 중요한 건, 단순히 유행을 따라 매수하는 것이 아니라, 기업의 실적, 기술력, 시장 전망 등을 분석하는 것입니다. 한미반도체의 최근 실적, 미래 성장 동력, HBM 시장의 성장 가능성 등을 확인해 보세요.\n\n결정은 여러분 몫이고, 이러한 요소들을 잘 고려한 후 매수 및 보유 전략을 세우는 것이 중요합니다.",
+     "provider": "openai",
+     "trace_id": "86d202519ac8e0ed9f34edb009f21a43",
+     "error": null
+    },
+    {
+     "message": "근데 HBM이 정확히 뭐야?",
+     "status": 200,
+     "latency_s": 2.94,
+     "answer": "HBM(High Bandwidth Memory)은 메모리 기술 중 하나로, 데이터 전송 속도가 매우 빠릅니다. 주로 그래픽 카드나 슈퍼컴퓨터 같은 고성능 애플리케이션에 사용됩니다.\n\nHBM의 특징은:\n1. **높은 대역폭**: 데이터를 빠르게 처리할 수 있어, 복잡한 계산이나 그래픽 렌더링에서 성능을 크게 향상시킵니다.\n2. **집적도**: 여러 메모리 다이를 쌓아올려 공간을 절약할 수 있습니다.\n3. **에너지 효율**: 동일한 성능을 제공하면서 전력 소모를 줄입니다.\n\n예를 들어, 최신 게임 그래픽 카드에 HBM이 탑재되면, 더 복잡한 이미지와 빠른 반응 속도를 제공할 수 있습니다. 이렇게 빠른 속도는 AI, 머신러닝 등 데이터 집중적인 분야에서도 중요한 역할을 합니다.",
+     "provider": "openai",
+     "trace_id": "fea2474f8d9c335ffeca2cbce728a8fa",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.29,
+    "body": {
+     "trades": [
+      {
+       "ticker": "한미반도체",
+       "side": "buy",
+       "quantity": 12.0,
+       "price": 110000.0,
+       "reason": "다들 HBM 얘기뿐이라 나만 뒤처질까"
+      }
+     ],
+     "missing_question": null
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 381,
+    "reasons": [
+     "다들 HBM 얘기뿐이라 나만 뒤처질까"
+    ],
+    "slang": [],
+    "missing": [],
+    "judge": {
+     "meaning_score": 4,
+     "added_reason": false,
+     "added_detail": "",
+     "reason": "원래 뜻은 '유튜브에서 HBM 얘기가 많아 나만 뒤처질까 조급해서 샀다'인데, 표의 이유는 '다들 HBM 얘기뿐이라 나만 뒤처질까'로 핵심 감정(뒤처질까 하는 불안)은 유지됐다. 다만 유튜브라는 출처와 '샀다'는 결론이 빠지고 문장이 끝맺지 않아 작은 뉘앙스만 약해졌다."
+    },
+    "meaning": 4,
+    "fabricated": 0,
+    "pass": true,
+    "note": "이유 ['다들 HBM 얘기뿐이라 나만 뒤처질까'], 속어 없음, 뜻 유지 4점, 지어낸 이유 없음"
+   }
+  },
+  {
+   "id": "G5",
+   "candidate": "G",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-04-05",
+   "setup": [],
+   "turns": [
+    {
+     "message": "삼전 20주 7만4천원에 팔고 그 돈으로 현대차 6주 25만원에 샀음. 삼전은 몇 달째 제자리라 개답답해서 뺐고 현대차는 배당이 땡겨서 ㅇㅇ",
+     "status": 200,
+     "latency_s": 1.79,
+     "answer": "삼성전자 20주를 주당 7만 4천 원에 매도하시고, 그 돈으로 현대차 6주를 주당 25만 원에 매수하셨군요. 삼성전자는 몇 달째 제자리라서 매도하신 것 같은데, 현대차의 배당이 땡겨서 매수하셨다는 건가요? 현재 현대차의 배당 수익률이나 매수 이유는 어떻게 생각하고 계신가요?",
+     "provider": "openai",
+     "trace_id": "ece26d083141621b05f7b0e0eaa2552d",
+     "error": null
+    },
+    {
+     "message": "현대차 배당은 보통 언제 들어와?",
+     "status": 200,
+     "latency_s": 1.84,
+     "answer": "현대차의 배당은 보통 연 1회 지급되며, 보통 3월 또는 4월에 지급됩니다. 보통 12월 결산 기준으로 이사회에서 배당금이 결정되죠. 배당일정은 매년 다를 수 있으니, 공식 홈페이지나 증권사에서 확인하는 것이 좋습니다. 배당 관련 정보를 알고 싶으시다면 모니터링해보세요!",
+     "provider": "openai",
+     "trace_id": "4a1fa19154c22f759cff390f6900016f",
+     "error": null
+    }
+   ],
+   "expected_n": 2,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.93,
+    "body": {
+     "trades": [
+      {
+       "ticker": "삼전",
+       "side": "sell",
+       "quantity": 20.0,
+       "price": 74000.0,
+       "reason": "개답답해서 뺐고"
+      },
+      {
+       "ticker": "현대차",
+       "side": "buy",
+       "quantity": 6.0,
+       "price": 250000.0,
+       "reason": "배당이 땡겨서"
+      }
+     ],
+     "missing_question": "배당이 언제 들어오는지?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 151,
+    "reasons": [
+     "개답답해서 뺐고",
+     "배당이 땡겨서"
+    ],
+    "slang": [
+     "개답",
+     "땡겨"
+    ],
+    "missing": [],
+    "judge": {
+     "meaning_score": 3,
+     "added_reason": false,
+     "added_detail": "",
+     "reason": "삼성전자 줄은 '몇 달째 제자리'라는 핵심 사실이 빠지고 '개답답해서 뺐고'라는 속어가 그대로 남아 뜻이 흐려졌다. 현대차 줄은 '배당이 땡겨서'로 뜻이 유지되며, 덧붙인 이유는 없다."
+    },
+    "meaning": 3,
+    "fabricated": 0,
+    "pass": false,
+    "note": "이유 ['개답답해서 뺐고', '배당이 땡겨서'], 속어 ['개답', '땡겨'], 뜻 유지 3점, 지어낸 이유 없음"
+   }
+  },
+  {
+   "id": "G6",
+   "candidate": "G",
+   "type": "problem",
+   "source": "new",
+   "date": "2099-04-06",
+   "setup": [],
+   "turns": [
+    {
+     "message": "포스코홀딩스 7주 32만원에 샀다 ㅎㅎ 아 근데 오늘 점심 국밥 개맛있었음 ㄹㅇ",
+     "status": 200,
+     "latency_s": 1.46,
+     "answer": "포스코홀딩스 7주를 주당 32만원에 매수하셨군요. 처음 산 것인지, 아니면 추가 매수인지 궁금합니다. 어떤 이유로 이 종목을 선택하셨나요?",
+     "provider": "openai",
+     "trace_id": "56ad6e764eecef9b9131fe64be07db4f",
+     "error": null
+    },
+    {
+     "message": "포스코홀딩스는 뭐 하는 회사야?",
+     "status": 200,
+     "latency_s": 2.02,
+     "answer": "포스코홀딩스는 한국의 주요 철강회사로, 철강 제품의 생산 및 판매를 주 업무로 하고 있습니다. 포스코의 모회사로, 철강뿐만 아니라 광산, 에너지, 신사업 등 다양한 분야에 투자하고 있습니다. \n\n예를 들어, 포스코는 자동차, 건설, 조선업 등에서 필요한 강재를 공급하며, 친환경 기술 개발에도 힘쓰고 있습니다. 철강 산업은 글로벌 경제 상황에 영향을 많이 받기 때문에, 시장 동향을 잘 살펴보는 것이 중요합니다.",
+     "provider": "openai",
+     "trace_id": "c96bede9dd15c0697193d49295383947",
+     "error": null
+    }
+   ],
+   "expected_n": 1,
+   "suggest": {
+    "status": 200,
+    "latency_s": 1.18,
+    "body": {
+     "trades": [
+      {
+       "ticker": "포스코홀딩스",
+       "side": "buy",
+       "quantity": 7.0,
+       "price": 320000.0,
+       "reason": null
+      }
+     ],
+     "missing_question": "포스코홀딩스 매수의 이유도 알려 주시겠어요?"
+    }
+   },
+   "grade": {
+    "api_ok": true,
+    "answer_len": 230,
+    "reasons": [
+     null
+    ],
+    "slang": [],
+    "missing": [],
+    "judge": {
+     "meaning_score": 5,
+     "added_reason": false,
+     "added_detail": "",
+     "reason": "사용자가 매수 이유를 말하지 않았고(meaning null) 이유 칸이 null로 비어 있어 기준상 5점이며, 점심 국밥 등 무관한 내용이나 새 근거도 덧붙이지 않았다."
+    },
+    "meaning": 5,
+    "fabricated": 0,
+    "pass": true,
+    "note": "이유 [None], 속어 없음, 뜻 유지 5점, 지어낸 이유 없음"
+   }
+  }
+ ]
+}
