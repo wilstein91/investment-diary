@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* 투자 노트 느낌: 차분한 잉크 블루-그레이 바탕 + 일기 종이 */
+:root {
+  --background: #eef0ee;
+  --foreground: #1c2833;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: #1c2833;
+  --color-muted: #66737d;
+  --color-line: #d5dad7;
+  --color-card: #f9faf9;
+  --color-paper: #fbf7ec;
+  --color-paper-line: #e6dec8;
+  --color-accent: #23585a;
+  --color-accent-soft: #dcebe9;
+  --color-up: #d6342b;     /* 상승 = 빨강 (한국식) */
+  --color-down: #2563c9;   /* 하락 = 파랑 */
+  --font-sans: var(--font-sans-kr), "Malgun Gothic", sans-serif;
+  --font-serif: var(--font-serif-kr), "Batang", serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

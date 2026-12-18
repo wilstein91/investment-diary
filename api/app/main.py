@@ -1,0 +1,328 @@
+# TODO: 로그인(현준님 결정으로 보류, 2026-12-18)
+"""투자일기 서버(FastAPI).
+
+화면(web/)과 주고받는 약속은 docs/API.md 에 있다. 경로·필드 이름은 그 문서를 그대로 따른다.
+실행(api 폴더에서): uv run uvicorn app.main:app --host 127.0.0.1 --port 8100
+"""
+import json
+import logging
+import re
+from contextlib import asynccontextmanager
+from typing import Literal
+
+from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
+from sqlmodel import Session, select
+
+from app import llm, observability, prompts
+from app.config import app_version, check_date, now_iso
+from app.db import ChatMessage, Diary, DiaryArchive, Trade, get_session, init_db
+from app.diary import (build_body_markdown, clean_diary_parts, clean_trades, diary_user_content,
+                       missing_question_for, trade_parse_user_content)
+from app.market import fetch_market
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+log = logging.getLogger("diary")
+
+LLM_FAILED = "AI 모델이 모두 응답하지 않아요(OpenAI → Claude → ChatGPT 순서로 시도). 잠시 뒤 다시 시도해 주세요."
+CHAT_HISTORY_LIMIT = 20  # 채팅 때 함께 보내는 그날의 이전 메시지 수
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+    observability.shutdown()  # 꺼질 때 남은 Langfuse 기록을 보낸다
+
+
+app = FastAPI(title="투자일기 API", lifespan=lifespan)
+
+
+# ---------------- 요청 모양 ----------------
+
+class TradeIn(BaseModel):
+    id: int | None = None
+    ticker: str
+    side: Literal["buy", "sell"]
+    quantity: float | None = None
+    price: float | None = None
+    reason: str | None = None
+
+
+class ChatIn(BaseModel):
+    date: str | None = None
+    message: str
+
+
+class FeedbackIn(BaseModel):
+    target: Literal["chat", "diary"]
+    target_id: int | str
+    value: Literal[0, 1]
+    comment: str | None = None
+
+
+class TradeParseIn(BaseModel):
+    date: str | None = None
+    text: str
+    trades: list[TradeIn] | None = None  # 이전 표(되묻기 답을 보낼 때 함께 보내면 합친다)
+
+
+class TradesPutIn(BaseModel):
+    date: str
+    trades: list[TradeIn]
+
+
+class GenerateIn(BaseModel):
+    mode: Literal["new", "overwrite", "archive"] = "new"
+
+
+# ---------------- 변환 도우미 ----------------
+
+def day(value: str | None) -> str:
+    """날짜를 확인한다. 비면 오늘(한국 시간), 형식이 틀리면 400."""
+    try:
+        return check_date(value)
+    except ValueError:
+        raise HTTPException(400, "날짜는 YYYY-MM-DD 형식으로 보내 주세요.")
+
+
+def feedback_of(row) -> dict | None:
+    if row.feedback_value is None:
+        return None
+    return {"value": row.feedback_value, "comment": row.feedback_comment}
+
+
+def message_out(m: ChatMessage) -> dict:
+    return {"id": m.id, "date": m.date, "role": m.role, "content": m.content, "provider": m.provider,
+            "trace_id": m.trace_id, "feedback": feedback_of(m), "created_at": m.created_at}
+
+
+def trade_out(t: Trade) -> dict:
+    return {"id": t.id, "ticker": t.ticker, "side": t.side, "quantity": t.quantity, "price": t.price,
+            "reason": t.reason}
+
+
+def diary_out(d: Diary | DiaryArchive) -> dict:
+    out = {
+        "date": d.date, "market": json.loads(d.market_json), "learned": json.loads(d.learned_json),
+        "trades": json.loads(d.trades_json), "trade_note": d.trade_note, "tomorrow": json.loads(d.tomorrow_json),
+        "body_markdown": d.body_markdown, "provider": d.provider, "trace_id": d.trace_id, "version": d.version,
+        "feedback": feedback_of(d), "created_at": d.created_at,
+    }
+    if isinstance(d, DiaryArchive):
+        out["archived_at"] = d.archived_at
+    return out
+
+
+def day_trades(session: Session, date: str) -> list[Trade]:
+    return list(session.exec(select(Trade).where(Trade.date == date).order_by(Trade.id)))
+
+
+# ---------------- 엔드포인트 ----------------
+
+@app.get("/api/health")
+def health():
+    return {"ok": True, "version": app_version()}
+
+
+@app.get("/api/chat")
+def get_chat(date: str | None = None, session: Session = Depends(get_session)):
+    d = day(date)
+    rows = session.exec(select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id))
+    return {"date": d, "messages": [message_out(m) for m in rows]}
+
+
+@app.post("/api/chat")
+def post_chat(body: ChatIn, session: Session = Depends(get_session)):
+    d = day(body.date)
+    text = body.message.strip()
+    if not text:
+        raise HTTPException(400, "질문을 입력해 주세요.")
+    history = list(session.exec(
+        select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id.desc()).limit(CHAT_HISTORY_LIMIT)
+    ))[::-1]
+    messages = [{"role": m.role, "content": m.content} for m in history] + [{"role": "user", "content": text}]
+
+    with observability.trace("chat-turn", d, {"message": text}) as t:
+        try:
+            result = llm.call(prompts.CHAT_SYSTEM, messages, task="chat-turn", trace=t)
+        except llm.AllProvidersFailed as exc:
+            log.warning("채팅 모델 모두 실패: %s", exc)
+            t.finish({"error": exc.errors}, None, "all")
+            raise HTTPException(503, LLM_FAILED)
+        t.finish(result.text, result.provider, result.fallback_from)
+
+    # 성공했을 때만 질문과 답을 함께 저장한다(실패하면 다시 보내면 됨)
+    user_msg = ChatMessage(date=d, role="user", content=text, created_at=now_iso())
+    bot_msg = ChatMessage(date=d, role="assistant", content=result.text, provider=result.provider,
+                          trace_id=t.trace_id, created_at=now_iso())
+    session.add(user_msg)
+    session.add(bot_msg)
+    session.commit()
+    session.refresh(user_msg)
+    session.refresh(bot_msg)
+    return {"user_message": message_out(user_msg), "assistant_message": message_out(bot_msg)}
+
+
+@app.post("/api/feedback")
+def post_feedback(body: FeedbackIn, session: Session = Depends(get_session)):
+    comment = (body.comment or "").strip() or None
+    if body.target == "chat":
+        try:
+            row = session.get(ChatMessage, int(body.target_id))
+        except (TypeError, ValueError):
+            row = None
+    else:
+        row = session.get(Diary, day(str(body.target_id)))
+    if row is None:
+        raise HTTPException(404, "피드백을 남길 대상을 찾지 못했어요.")
+    row.feedback_value, row.feedback_comment = body.value, comment
+    session.add(row)
+    session.commit()
+    observability.score_feedback(row.trace_id, body.value, comment)
+    return {"ok": True}
+
+
+@app.get("/api/trades")
+def get_trades(date: str | None = None, session: Session = Depends(get_session)):
+    d = day(date)
+    return {"date": d, "trades": [trade_out(t) for t in day_trades(session, d)]}
+
+
+@app.post("/api/trades/parse")
+def parse_trades(body: TradeParseIn):
+    d = day(body.date)
+    text = body.text.strip()
+    if not text:
+        raise HTTPException(400, "매매 내용을 입력해 주세요.")
+    previous = [t.model_dump(exclude={"id"}) for t in (body.trades or [])]
+    user_content = trade_parse_user_content(text, previous)
+
+    with observability.trace("trade-parse", d, {"text": text, "previous_trades": previous}) as t:
+        try:
+            result = llm.call(prompts.TRADE_PARSE_SYSTEM, [{"role": "user", "content": user_content}],
+                              task="trade-parse", json_mode=True, trace=t)
+        except llm.AllProvidersFailed as exc:
+            log.warning("매매 정리 모델 모두 실패: %s", exc)
+            t.finish({"error": exc.errors}, None, "all")
+            raise HTTPException(503, LLM_FAILED)
+        trades = clean_trades(result.data.get("trades"))
+        question = result.data.get("missing_question")
+        question = str(question).strip() if question not in (None, "") else None
+        if trades and question is None:
+            question = missing_question_for(trades)
+        if not trades:
+            question = None
+        out = {"trades": trades, "missing_question": question}
+        t.finish(out, result.provider, result.fallback_from)
+    return out
+
+
+@app.put("/api/trades")
+def put_trades(body: TradesPutIn, session: Session = Depends(get_session)):
+    d = day(body.date)
+    for old in day_trades(session, d):  # 그날 매매를 통째로 바꾼다
+        session.delete(old)
+    for t in body.trades:
+        ticker = t.ticker.strip()
+        if not ticker:
+            raise HTTPException(400, "종목 이름이 빈 줄이 있어요.")
+        session.add(Trade(date=d, ticker=ticker, side=t.side, quantity=t.quantity, price=t.price,
+                          reason=(t.reason or "").strip() or None))
+    session.commit()
+    return {"date": d, "trades": [trade_out(t) for t in day_trades(session, d)]}
+
+
+@app.get("/api/market")
+def get_market(date: str | None = None):
+    return fetch_market(day(date))
+
+
+@app.get("/api/diaries")
+def list_diaries(session: Session = Depends(get_session)):
+    rows = session.exec(select(Diary).order_by(Diary.date.desc()))
+    out = []
+    for d in rows:
+        learned = json.loads(d.learned_json)
+        out.append({"date": d.date, "title": learned[0]["point"] if learned else f"{d.date} 투자일기"})
+    return {"diaries": out}
+
+
+@app.get("/api/calendar")
+def calendar(month: str | None = Query(default=None), session: Session = Depends(get_session)):
+    m = month or day(None)[:7]
+    if not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", m):
+        raise HTTPException(400, "달은 YYYY-MM 형식으로 보내 주세요.")
+    rows = session.exec(select(Diary.date).where(Diary.date.startswith(m + "-")).order_by(Diary.date))
+    return {"month": m, "days": list(rows)}
+
+
+@app.get("/api/diaries/{date}")
+def get_diary(date: str, session: Session = Depends(get_session)):
+    row = session.get(Diary, day(date))
+    if row is None:
+        raise HTTPException(404, "이 날의 일기가 없어요.")
+    return diary_out(row)
+
+
+@app.get("/api/diaries/{date}/archives")
+def get_archives(date: str, session: Session = Depends(get_session)):
+    d = day(date)
+    rows = session.exec(select(DiaryArchive).where(DiaryArchive.date == d).order_by(DiaryArchive.id.desc()))
+    return {"archives": [diary_out(a) for a in rows]}
+
+
+@app.post("/api/diaries/{date}/generate")
+def generate_diary(date: str, body: GenerateIn | None = None, session: Session = Depends(get_session)):
+    d = day(date)
+    mode = body.mode if body else "new"
+    existing = session.get(Diary, d)
+    if existing is not None and mode == "new":
+        # 화면이 "덮어쓰기 / 기존 유지 / 이전 것 보관 후 새로 쓰기" 를 묻게 한다
+        return JSONResponse(status_code=409, content={"detail": "이 날의 일기가 이미 있어요.", "exists": True})
+
+    chats = list(session.exec(select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id)))
+    trades = [trade_out(t) for t in day_trades(session, d)]
+    for t in trades:
+        t.pop("id")
+    if not chats and not trades:
+        raise HTTPException(400, "이 날은 채팅도 매매 기록도 없어서 일기를 만들 수 없어요.")
+    market = fetch_market(d)  # 만드는 시점의 시장 값을 일기와 함께 저장한다
+
+    with observability.trace("diary-generate", d, {"date": d, "mode": mode, "chat_count": len(chats),
+                                                   "trade_count": len(trades)}) as t:
+        try:
+            result = llm.call(prompts.DIARY_SYSTEM,
+                              [{"role": "user", "content": diary_user_content(d, chats, trades, market)}],
+                              task="diary-generate", json_mode=True, trace=t)
+        except llm.AllProvidersFailed as exc:
+            log.warning("일기 생성 모델 모두 실패: %s", exc)
+            t.finish({"error": exc.errors}, None, "all")
+            raise HTTPException(503, LLM_FAILED)
+        learned, note, tomorrow = clean_diary_parts(result.data)
+        if not trades:
+            note = None  # 매매가 없는데 AI 가 메모를 지어내지 않게
+        body_md = build_body_markdown(d, market, learned, trades, note, tomorrow)
+        t.finish(body_md, result.provider, result.fallback_from)
+
+    fields = dict(
+        date=d, market_json=json.dumps(market, ensure_ascii=False),
+        learned_json=json.dumps(learned, ensure_ascii=False), trades_json=json.dumps(trades, ensure_ascii=False),
+        trade_note=note, tomorrow_json=json.dumps(tomorrow, ensure_ascii=False), body_markdown=body_md,
+        provider=result.provider, trace_id=t.trace_id, version=app_version(),
+        feedback_value=None, feedback_comment=None, created_at=now_iso(),
+    )
+    if existing is not None:
+        if mode == "archive":  # 기존 일기를 보관본으로 옮긴다
+            old = {k: getattr(existing, k) for k in Diary.model_fields}
+            session.add(DiaryArchive(**old, archived_at=now_iso()))
+        for k, v in fields.items():  # overwrite·archive 모두 오늘 칸은 새 일기로 바꾼다
+            setattr(existing, k, v)
+        row = existing
+    else:
+        row = Diary(**fields)
+    session.add(row)
+    session.commit()
+    session.refresh(row)
+    return diary_out(row)
