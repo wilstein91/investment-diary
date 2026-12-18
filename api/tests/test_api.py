@@ -310,6 +310,21 @@ def test_trade_suggest_prompt_links_reason_to_context():
     assert "직전 매매와 이어 판단한다" in system
 
 
+def test_trade_suggest_observation_answer_after_reason_question(client, monkeypatch):
+    # v16b(J 3차): 이유를 물은 직후 원인 어미 없이 관찰만 답한 경우 — 질문 줄이 그 답 바로 앞에 붙고,
+    # 지시문에는 '이유를 물은 직후의 관찰형 답도 이유'라는 규칙이 있다
+    lines, _ = suggest_input_for(client, monkeypatch, [
+        ("현대모비스 4주 23만원에 샀어", "현대모비스 4주를 23만원에 사셨네요. 왜 사셨는지 알려 주실래요?"),
+        ("음 요새 자동차 부품 수출 기사가 자주 보이던데", "수출 기사를 보셨군요."),
+    ])
+    assert lines[3:] == ["1. 현대모비스 4주 23만원에 샀어",
+                         "   [조수 질문] 왜 사셨는지 알려 주실래요?",
+                         "2. 음 요새 자동차 부품 수출 기사가 자주 보이던데"]
+    system = prompts.TRADE_SUGGEST_SYSTEM
+    assert "관찰·소식·느낌만 말해도 그 매매의 이유로 보고" in system
+    assert "조수가 이유를 묻지 않았을 때는 이 규칙을 쓰지 않고" in system
+
+
 def test_trade_prompts_extract_raw_reason():
     # v14(G 2차): 추출 단계는 이유 원문만 뽑고, 다듬기는 전용 지시문이 따로 맡는다
     for system in (prompts.TRADE_PARSE_SYSTEM, prompts.TRADE_SUGGEST_SYSTEM):
