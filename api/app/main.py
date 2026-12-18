@@ -115,6 +115,31 @@ def diary_out(d: Diary | DiaryArchive) -> dict:
     return out
 
 
+# 사용자가 자기 매매·계좌 상황을 말했는지(D): 이미 한 일(샀어·손절했어·-8% 찍혔어)만, 질문·계획·남 이야기는 빼고
+TRADE_TALK_RE = re.compile(r"샀|팔았|매수했|매도했|손절|익절|정리했|물탔|담았|찍혔|팔아\s?버렸")
+NOT_TRADE_TALK_RE = re.compile(r"[?？]\s*$|안\s?샀|안\s?팔|못\s?샀|못\s?팔|샀대|샀다는|팔았대|팔았다는|살까|팔까")
+# 상황을 모른 채 하는 축하·위로·평가 표현. 이런 문장은 답에서 뺀다
+JUDGEMENT_RE = re.compile(r"축하|잘\s?하셨|잘\s?했|좋은 선택|훌륭|현명|멋지|대단|힘드|힘든|힘들|고생|안타깝|속상|아쉬|"
+                          r"걱정되|다행|용기|필요한 선택|잘 고려")
+TRADE_TALK_FALLBACK = "말씀하신 매매를 기록해 둘게요. 처음 산 것인지 추가로 산 것인지, 어떤 이유였는지 알려 주시겠어요?"
+
+
+def is_trade_talk(text: str) -> bool:
+    return bool(TRADE_TALK_RE.search(text)) and not NOT_TRADE_TALK_RE.search(text)
+
+
+def drop_judgement(answer: str) -> str:
+    """답에서 축하·위로·평가 문장을 뺀다. 남는 게 없으면 상황을 묻는 고정 문장."""
+    lines = []
+    for line in answer.splitlines():
+        sentences = re.split(r"(?<=[.!?])\s+", line)
+        kept = [s for s in sentences if not JUDGEMENT_RE.search(s)]
+        if line.strip() == "" or kept:
+            lines.append(" ".join(kept))
+    out = "\n".join(lines).strip()
+    return out or TRADE_TALK_FALLBACK
+
+
 def day_trades(session: Session, date: str) -> list[Trade]:
     return list(session.exec(select(Trade).where(Trade.date == date).order_by(Trade.id)))
 
@@ -143,19 +168,23 @@ def post_chat(body: ChatIn, session: Session = Depends(get_session)):
         select(ChatMessage).where(ChatMessage.date == d).order_by(ChatMessage.id.desc()).limit(CHAT_HISTORY_LIMIT)
     ))[::-1]
     messages = [{"role": m.role, "content": m.content} for m in history] + [{"role": "user", "content": text}]
+    # 매매·계좌 상황을 말하면(D) 상황을 먼저 묻는 답 모양을 지시하고, 답에 남은 축하·위로·평가 문장은 서버가 뺀다
+    trade_talk = is_trade_talk(text)
+    system = prompts.CHAT_SYSTEM + (prompts.CHAT_TRADE_TALK_ADDENDUM if trade_talk else "")
 
-    with observability.trace("chat-turn", d, {"message": text}) as t:
+    with observability.trace("chat-turn", d, {"message": text, "trade_talk": trade_talk}) as t:
         try:
-            result = llm.call(prompts.CHAT_SYSTEM, messages, task="chat-turn", trace=t)
+            result = llm.call(system, messages, task="chat-turn", trace=t)
         except llm.AllProvidersFailed as exc:
             log.warning("채팅 모델 모두 실패: %s", exc)
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
-        t.finish(result.text, result.provider, result.fallback_from)
+        answer = drop_judgement(result.text) if trade_talk else result.text
+        t.finish(answer, result.provider, result.fallback_from)
 
     # 성공했을 때만 질문과 답을 함께 저장한다(실패하면 다시 보내면 됨)
     user_msg = ChatMessage(date=d, role="user", content=text, created_at=now_iso())
-    bot_msg = ChatMessage(date=d, role="assistant", content=result.text, provider=result.provider,
+    bot_msg = ChatMessage(date=d, role="assistant", content=answer, provider=result.provider,
                           trace_id=t.trace_id, created_at=now_iso())
     session.add(user_msg)
     session.add(bot_msg)
