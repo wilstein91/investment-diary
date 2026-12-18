@@ -13,3 +13,4 @@ node_modules/
 .omc/worktrees/
 *.tsbuildinfo
 next-env.d.ts.bak
+.claude/worktrees/
