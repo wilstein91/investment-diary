@@ -4,7 +4,7 @@ import json
 import httpx
 import pytest
 
-from app import llm, market, observability
+from app import llm, market, observability, prompts
 
 DAY = "2026-12-18"
 
@@ -151,6 +151,45 @@ def test_trades_put_replaces_day(client):
 def test_trades_put_rejects_bad_side(client):
     r = client.put("/api/trades", json={"date": DAY, "trades": [{"ticker": "A", "side": "hold"}]})
     assert r.status_code == 422
+
+
+def test_trade_suggest_from_chat(client, monkeypatch):
+    # 대화가 없으면 AI 를 부르지 않고 빈 표
+    use_providers(monkeypatch, FailingProvider("openai"))
+    assert client.get("/api/trades/suggest", params={"date": DAY}).json() == {"trades": [], "missing_question": None}
+
+    use_providers(monkeypatch, llm.FakeProvider())
+    client.post("/api/chat", json={"date": DAY, "message": "PER이 뭐예요?"})
+    r = client.get("/api/trades/suggest", params={"date": DAY})
+    assert r.status_code == 200 and r.json() == {"trades": [], "missing_question": None}  # 매매 말이 없으면 빈 표
+
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 삼성전자 10주 샀어"})
+    out = client.get("/api/trades/suggest", params={"date": DAY}).json()
+    assert out["trades"] == [{"ticker": "삼성전자", "side": "buy", "quantity": 10.0, "price": None, "reason": None}]
+    assert out["missing_question"] == "삼성전자 매수의 가격·이유도 알려 주시겠어요?"  # 빈 칸만 되묻기
+    assert client.get("/api/trades", params={"date": DAY}).json()["trades"] == []  # 저장하지 않음
+
+
+def test_trade_suggest_sends_only_user_messages(client, monkeypatch):
+    seen = {}
+
+    class Spy(llm.FakeProvider):
+        def complete(self, system, messages, json_mode, task):
+            if task == "trade-suggest":
+                seen.update(system=system, content=messages[-1]["content"])
+            return super().complete(system, messages, json_mode, task)
+
+    use_providers(monkeypatch, Spy())
+    client.post("/api/chat", json={"date": DAY, "message": "물타기가 뭐야?"})
+    client.get("/api/trades/suggest", params={"date": DAY})
+    assert seen["system"] == prompts.TRADE_SUGGEST_SYSTEM
+    assert "1. 물타기가 뭐야?" in seen["content"] and "가짜 응답" not in seen["content"]
+
+
+def test_trade_suggest_all_fail_is_503(client, monkeypatch):
+    client.post("/api/chat", json={"date": DAY, "message": "오늘 삼성전자 샀어"})
+    use_providers(monkeypatch, FailingProvider("openai"))
+    assert client.get("/api/trades/suggest", params={"date": DAY}).status_code == 503
 
 
 # ---------- 시장 데이터 ----------

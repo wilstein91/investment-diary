@@ -80,6 +80,14 @@ export async function mockRequest(method: string, path: string, body: unknown): 
     trades = (b.trades as Trade[]) ?? [];
     return { date: b.date, trades };
   }
+  if (p === "/api/trades/suggest") {
+    // 그날 목업 채팅에 '샀'·'팔았'이 있으면 매매 한 줄 초안, 없으면 빈 표
+    const date = q.get("date") ?? today();
+    const said = chat.some((m) => m.date === date && m.role === "user" && /샀|팔았/.test(m.content));
+    return said
+      ? { trades: [{ ticker: "삼성전자", side: "buy", quantity: 10, price: null, reason: null }], missing_question: "삼성전자를 얼마에 사셨나요?" }
+      : { trades: [], missing_question: null };
+  }
   if (p === "/api/trades/parse") {
     const text = String(b.text ?? "");
     if (/없/.test(text) && text.length < 12) return { trades: [], missing_question: null };

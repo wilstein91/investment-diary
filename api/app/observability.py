@@ -1,7 +1,7 @@
 """Langfuse 기록.
 
 Langfuse 는 AI 호출을 '트레이스'(한 번의 요청 기록)로 모아 보여 주는 도구다.
-- 트레이스 이름: chat-turn, trade-parse, diary-generate
+- 트레이스 이름: chat-turn, trade-parse, trade-suggest, diary-generate
 - 모든 트레이스에 user_id, session_id(날짜), version(APP_VERSION), metadata {provider, fallback_from}
 - 모델 호출 한 번은 트레이스 안의 generation(모델 호출 기록)으로 남긴다.
 - 👍/👎 는 해당 트레이스에 점수 user-feedback(1/0)로 붙인다.
