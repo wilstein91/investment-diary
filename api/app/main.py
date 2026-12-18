@@ -20,7 +20,7 @@ from app.config import app_version, check_date, now_iso
 from app.db import ChatMessage, Diary, DiaryArchive, Trade, get_session, init_db
 from app.diary import (build_body_markdown, clean_diary_parts, clean_trades, diary_user_content,
                        missing_question_for, trade_parse_user_content, trade_suggest_user_content)
-from app.market import fetch_market
+from app.market import fetch_market, market_for_chat, market_quote, market_targets
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("diary")
@@ -144,18 +144,26 @@ def post_chat(body: ChatIn, session: Session = Depends(get_session)):
     ))[::-1]
     messages = [{"role": m.role, "content": m.content} for m in history] + [{"role": "user", "content": text}]
 
-    with observability.trace("chat-turn", d, {"message": text}) as t:
+    # 오늘 시장 값을 묻는 질문이면(B) 서버가 그 지표의 값 줄을 만들어 답 맨 앞에 붙이고, AI 에게는 숫자를 다시 쓰지 말라고 한다
+    system, quote = prompts.CHAT_SYSTEM, None
+    targets = market_targets(text)
+    if targets:
+        quote = market_quote(market_for_chat(d), targets)
+        system += prompts.CHAT_MARKET_ADDENDUM.format(quote=quote) if quote else prompts.CHAT_MARKET_UNAVAILABLE
+
+    with observability.trace("chat-turn", d, {"message": text, "market_targets": targets}) as t:
         try:
-            result = llm.call(prompts.CHAT_SYSTEM, messages, task="chat-turn", trace=t)
+            result = llm.call(system, messages, task="chat-turn", trace=t)
         except llm.AllProvidersFailed as exc:
             log.warning("채팅 모델 모두 실패: %s", exc)
             t.finish({"error": exc.errors}, None, "all")
             raise HTTPException(503, LLM_FAILED)
-        t.finish(result.text, result.provider, result.fallback_from)
+        answer = f"{quote}\n\n{result.text}" if quote else result.text
+        t.finish(answer, result.provider, result.fallback_from)
 
     # 성공했을 때만 질문과 답을 함께 저장한다(실패하면 다시 보내면 됨)
     user_msg = ChatMessage(date=d, role="user", content=text, created_at=now_iso())
-    bot_msg = ChatMessage(date=d, role="assistant", content=result.text, provider=result.provider,
+    bot_msg = ChatMessage(date=d, role="assistant", content=answer, provider=result.provider,
                           trace_id=t.trace_id, created_at=now_iso())
     session.add(user_msg)
     session.add(bot_msg)
