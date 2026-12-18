@@ -233,6 +233,16 @@ def test_trade_prompts_extract_raw_reason():
     assert "덧붙이지 않는다" in prompts.REASON_REWRITE_SYSTEM and "{found}" in prompts.REASON_REWRITE_RETRY
 
 
+
+def test_reason_rewrite_prompt_has_invest_slang_glossary():
+    # v17(K): 은어는 지우지 말고 뜻으로 풀고, 말하지 않은 계획은 덧붙이지 않게 뜻풀이 목록을 지시문에 넣는다
+    system = prompts.REASON_REWRITE_SYSTEM
+    for word in ("줍줍", "존버", "물타기", "불타기", "익절", "손절", "떡상", "떡락", "몰빵", "단타", "장투",
+                 "추매", "평단", "손절각", "개미", "세력", "상따"):
+        assert f"- {word}: {prompts.INVEST_SLANG_GLOSSARY[word]}" in system
+    assert "지우지 말고" in system and "반등하면 매도" in system
+    assert "줍줍 → 샀다" not in system  # 뜻을 버리던 옛 예시는 뺐다
+
 class ReasonSpy(llm.FakeProvider):
     """매매 초안은 속어 섞인 이유 원문을 주고, 이유 다듬기 호출은 정해 둔 답을 차례로 준다."""
 
